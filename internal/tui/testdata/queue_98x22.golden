@@ -1,0 +1,22 @@
+ fixture.dll × │ PE32+ │ x86-64 │ 2 KB
+ ◂ Back  Fwd ▸ │ Open… │ Status !  Analysis  Rules  Agent  Queue  ⚙ │ ? Keys  Explain  Ask ›1
+▸┌─ Queue ──────────────────────────────────────────────────────────────────────────────────────┐◂
+E│QUEUE  ~/cases/folder  · 38 files in 1.5 s: 31 triaged, 5 skipped, 2 … [Open folder…] [again] ┃I
+v│ show [all 38]  [new 29]  [known 2]  [hits 15]  [not triaged 7]  sorted by rarest             ┃n
+i│  file             format       prod hits            rarest▾                        known     ┃s
+d│▸ f0007.bin        data         —                    1m 0g test.own=7               new       ┃p
+e│  f0000.bin        data         Beta, Alpha          3m 0g prod/Beta                new       │e
+n│  f0005.bin        data         Beta                 3m 0g prod/Beta                new       │c
+c│  f0010.bin        data         Beta                 3m 0g prod/Beta                new       │t
+e│  f0015.bin        data         Beta, Alpha          3m 0g prod/Beta                new       │o
+││  f0020.bin        data         Beta                 3m 0g prod/Beta                new       │r
+││  f0025.bin        data         Beta                 3m 0g prod/Beta                new       ││
+││  f0003.bin        data         Alpha                40m 0g prod/Alpha              mal       ││
+││  f0006.bin        data         Alpha                40m 0g prod/Alpha              new       ││
+││  f0009.bin        data         Alpha                40m 0g prod/Alpha              new       ││
+││  f0012.bin        data         Alpha                40m 0g prod/Alpha              new       ││
+││  f0018.bin        data         Alpha                40m 0g prod/Alpha              new       ││
+│└──────────────────────────────────────────────────────────────────────────────────────────────┘│
+ QUEUE  enter open in a tab  / filter  s sort  ] b next show chip                   ▾ all actions
+ Cart 0 │ [:] palette  [ctrl+k] jump
+ NORMAL  Queue │ row 1/38 · f0007.bin · 66ee6bdcbfe2… · new · rarest feature:test.own=7 │ theme m…

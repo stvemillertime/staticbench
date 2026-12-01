@@ -1,0 +1,22 @@
+ fixture.dll × │ PE32+ │ x86-64 │ 2 KB
+ ◂ Back  Fwd ▸ │ Open… │ Status !  Analysis  Rules  Agent  Queue  ⚙ │ ? Keys  Explain  Ask ›1
+┌─ g … ─────────────────────────────────────────────── press a key or click a row · Esc cancels ─┐
+│ >    Hidden tabs        s    Save as a new pr… ·B    XOR brute force…… ·c    Find this code e… │
+│ a    Analysis page      f    Edit the profile…  Z    Scan for XOR-enc… ·y    Copy masked code… │
+│·t    Next sample tab …  d    Disassemble sele… ·K    Carve the object… ·v    Mark or unmark b… │
+│·T    Previous sample …  F    Disassemble func… ·E    Expand archive ·… ·L    New rule from th… │
+│ 1–9  Go to sample tab… ·x    List xrefs to he… ·P    Archive password… ·z    Show or collapse… │
+│ q    Close sample tab  ·I    Which rules matc… ·A    Select the open … ·r    Open the xref's … │
+│·j    History list · n…  C    Add as masked hex  M    Commonality find… ·h    Hide this eviden… │
+│ m    Context menu       i    Interesting func… ·,    Copy selection a… ·=    Diff: both → fin… │
+│ ?    Keys for every v… ·n    Add neighborhood…  O    Agent CLI on or … ·w    Save as a new ve… │
+│ g    Top of view       ·p    Go to source in …  J    Import rules…     ·W    Update the publi… │
+│ o    Jump to offset…   ·X    Transform… (reci…  l    Check the plugins ·k    Show the other v… │
+│ u    Crumb up, this t… ·R    Apply a saved re… ·Y    Next plugin view… ·e    Open the rule in… │
+│ -    Fold all sections ·.    Apply the last r… ·H    Plugin: draw aga… ·}    Default drawer h… │
+│·N    Pin / unpin the … ·^    Decode base64 · … ·V    Unmark all · no … ·U    Move the rule ba… │
+│·G    Show the rule in… ·S    Scan this derive… ·b    Follow branch ta… ·D    Discard the draf… │
+└────────────────────────────────────────────────────────────────────────────────────────────────┘
+ BYTES  v select  c add to cart  g F disassemble  / search                          ▾ all actions
+ Cart 0 │ [:] palette  [ctrl+k] jump
+ NORMAL  Hex │ 0x0 │ g … │ theme mono

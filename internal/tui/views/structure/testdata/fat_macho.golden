@@ -1,0 +1,31 @@
+native parsers + module features
+▾ Mach-O universal (2 slices)
+    fat header    0x0     48 B
+  ▾ slice x86_64  0x4000  856 B  Mach-O 64
+      entry                            0x1000001f0  file offset 0x41f0
+      image base                       0x100000000
+      Mach-O header and load commands  0x4000       496 B
+    ▾ sections (2)        perm  entropy  offset   size
+        __TEXT,__text     --x       1.0  0x41f0  256 B
+        __TEXT,__cstring  ---       3.9  0x42f0   17 B
+    ▾ imports (2 libs, 2 fns)
+        /usr/lib/libobjc.A.dylib    0 fns
+      ▾ /usr/lib/libSystem.B.dylib  2 fns
+          _malloc
+          _free
+    ▾ exports (1)
+        _sb_main
+    ▸ features (20)
+  ▾ slice arm64   0x8000  680 B  Mach-O 64
+      entry                            0x100000170  file offset 0x8170
+      image base                       0x100000000
+      Mach-O header and load commands  0x8000       360 B
+    ▾ sections (1)     perm  entropy  offset   size
+        __TEXT,__text  --x       1.0  0x8170  256 B
+    ▾ imports (1 libs, 1 fns)
+      ▾ /usr/lib/libSystem.B.dylib  1 fns
+          _malloc
+    ▾ exports (1)
+        _sb_arm
+    ▸ features (16)
+  ▸ features (2)

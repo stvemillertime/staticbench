@@ -1,0 +1,2 @@
+go test fuzz v1
+string("RXXXXXBA0000000000_")

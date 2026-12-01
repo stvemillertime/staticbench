@@ -1,0 +1,22 @@
+ fix┌─ yara_rule SB_Condition ──────────────────────────────────────────────────────────────────┐
+ ◂ B│ EVIDENCE                                        │ GO                                      │
+┌─ E│ ▸Jump to first match                      enter │ ·Back                            ctrl+o │┐
+│/ s│ ·Next match                                 tab │ ·Forward                            ] ] ││
+│YAR│ ·Previous match                       shift+tab │ ·History list…                      g j ││
+│ SB│  Show this rule in Rules                    g G │  Jump to offset…                    g o ││
+│ SB│ ·Disassemble function                       g F │  Jump to anything…               ctrl+k ││
+│ SB│  Copy as YARA-X                               y │  Analysis (the sample's views)      g a ││
+│CAP│  Copy the whole value                         I │  Interesting functions              g i ││
+│ ca│  Mark this row (shift+click: a run)       space │ ·Next view                          ] v ││
+│FEA│  Mark the section's rows                      a │ ·Plugin views                       g Y ││
+│ fe│  Next evidence                                n │ ·Close this view               ctrl+w c ││
+│ ba│  Previous evidence                            N │ ·Next sample tab                    g t ││
+│ ch│  Next section                               ] h │  Open file…                           o ││
+│ ch│  Fold or unfold all sections                g - │  Open folder… (the Queue)      ctrl+w o ││
+│ da│  Search this panel (type to find)…            / │  Close sample tab                   g q ││
+│ da│  Hide via profile                           g h │ COMPARE                                 ││
+│↓ S│ ·Ask the LLM…                                 Q │ ·Pivot (who else has this)            p ││
+└───│ ·Ask the LLM a question…                    q q │  Common (commonality finder)        g M │┘
+ EVI├───────────────────────────────────────────────────────────────────────────────────────────┤
+ Car│ · Jump to first match: a file-level match has no bytes                                    │
+ NOR└──────────────────────────────────────────────────────────── rows 1–18 of 42 · j/k scroll ─┘

@@ -1,0 +1,48 @@
+ fixture.dll × │ PE32+ │ x86-64 │ 2 KB
+ ◂ Back  Fwd ▸  History │ Open… │ Status !  Analysis  Rules  Agent  Queue  ⚙ │ ? Keys  Explain  Ask
+┌─ Evidence ───────────────┐┌─ Hex │ Str │ Struct │ Fns │ Dis │ Xr ┃ Com │ Diff ───────────┐┌─ Inspector ──────────────────────────────────────────────────────┐
+│/ search: type to find    ││fixture.dll › SB_Loader › $s1 › 0x408                         ││SAMPLE UNDER THE CURSOR ──────────────────────────────────────────│
+│YARA-X  [all]            3││/ search: text, or bytes as {4d 5a}                           ││name   817749                                                     │
+│ SB_Condition        0m 0g││offset   00 01 02 03 04 05 06 07  ascii                       ││folder x                                                          │
+│ SB_Loader           5m 0g││00000340 00 00 00 00 00 00 00 00  ........                    ││sha256                                                            │
+│ SB_Stale          ~12m 0g││00000348 00 00 00 00 00 00 00 00  ........                    ││ 817749686d46dd0156e7bfa356ed0e538574559bee3cdc079250d465671e15a1 │
+│CAPA  [all]              0││00000350 00 00 00 00 00 00 00 00  ........                    ││size   2 KB                                                       │
+│ capa: not enabled        ││00000358 00 00 00 00 00 00 00 00  ........                    ││format pe                                                         │
+│FEATURES  [all]         69││00000360 00 00 00 00 00 00 00 00  ........                    ││built  2024-04-10 00:00:00 UTC                                    │
+│ features: YARA-X modules…││00000368 00 00 00 00 00 00 00 00  ........                    ││kind   mal                                                        │
+│ base_of_code 4096  15m 0g││00000370 00 00 00 00 00 00 00 00  ........                    ││corpus malware                                                    │
+│ chr 8226           14m 0g││00000378 00 00 00 00 00 00 00 00  ........                    ││EVIDENCE ─────────────────────────────────────────────────────────│
+│ checksum 0          7m 0g││00000380 00 00 00 00 00 00 00 00  ........                    ││ yara  SB_Loader · prod                                           │
+│ data_dir.size 0    32m 3g││00000388 00 00 00 00 00 00 00 00  ........                    ││yara:prod/SB_Loader                                               │
+│ data_dir.size 24   28m 0g││00000390 00 00 00 00 00 00 00 00  ........                    ││PREVALENCE ───────────────────────────────────────────────────────│
+│ data_dir.size 40   14m 0g││00000398 00 00 00 00 00 00 00 00  ........                    ││mal  5 / 50,000                                                   │
+│ dll_chr 33120       8m 0g││000003a0 00 00 00 00 00 00 00 00  ........                    ││good 0 / 50,000                                                   │
+│ entry_point 512    20m 0g││000003a8 00 00 00 00 00 00 00 00  ........                    ││MATCHES 2 ────────────────────────────────────────────────────────│
+│ …y_point_raw 4096  14m 0g││000003b0 00 00 00 00 00 00 00 00  ........                    ┃│▸$s1 1/2 @0x408 +10                                               │
+│ …le_alignment 512  14m 1g││000003b8 00 00 00 00 00 00 00 00  ........                    ┃│ $s2 2/2 @0x416 +14                                               │
+│ image_base 644…44  30m 0g││000003c0 00 00 00 00 00 00 00 00  ........                    ┃│META ─────────────────────────────────────────────────────────────│
+│ image_ver.major 0   6m 0g││000003c8 00 00 00 00 00 00 00 00  ........                    ┃│author=sb                                                         │
+│ +57 more                 ││000003d0 00 00 00 00 00 00 00 00  ........                    ┃│PIVOT ────────────────────────────────────────────────────────────│
+│STRINGS  [all]          13││000003d8 00 00 00 00 00 00 00 00  ........                    ││[pinned] 5 mal / 0 good       1 ticked  [all 6] [mal 5] [good 1]  │
+│ ".text"                  ││000003e0 00 00 00 00 00 00 00 00  ........                    ││ pivot from: yara:prod/SB_Loader                                  │
+│ "`.rdata"                ││000003e8 00 00 00 00 00 00 00 00  ........                    ││     sha256    pol  built▾                  size    tlsh  shared  │
+│ "@.idata"                ││000003f0 00 00 00 00 00 00 00 00  ........                    ││▸[ ] 8177…15a1 mal  2024-04-10 00:00:00 UTC 2 KB    183   0       │
+│ "krnl32.dll"             ││000003f8 00 00 00 00 00 00 00 00  ........                    ││ [ ] 78d2…0200 mal  2024-03-02 00:00:00 UTC 2 KB    89    0       │
+│ "GetProcAddress"         ││00000400 00 00 00 00 00 00 00 00  ........                    ││ [ ] f7f7…f24f mal  2024-02-19 00:00:00 UTC 2 KB    214   0       │
+│ "Global\{4F1C-77A2}"     ││00000408 6b 72 6e 6c 33 32 2e 64  krnl32.d                    ││ [ ] ff88…c29d mal  2023-11-14 22:13:20 UTC 1 KB    214   0       │
+│ "cmd.exe /c %s"          ││00000410 6c 6c 00 00 00 00 47 65  ll....Ge                    ││ [ ] 9131…7ff3 good 2020-09-13 12:26:40 UTC 1 KB    248   0       │
+│ "http://203.0.113.7/gate…││00000418 74 50 72 6f 63 41 64 64  tProcAdd                    ││ [x] 5057…f16a mal  (this)                  2 KB    —     —       │
+│ +5 more                  ││00000420 72 65 73 73 00 00 00 00  ress....                    ││                                                                  │
+│                          ││00000428 47 6c 6f 62 61 6c 5c 7b  Global\{                    ││                                                                  │
+│                          ││00000430 34 46 31 43 2d 37 37 41  4F1C-77A                    ││                                                                  │
+│                          ││00000438 32 7d 00 00 00 00 63 6d  2}....cm                    ││                                                                  │
+│                          ││00000440 64 2e 65 78 65 20 2f 63  d.exe /c                    ││                                                                  │
+│                          ││00000448 20 25 73 00 00 00 00 68   %s....h                    ││                                                                  │
+│                          ││00000450 74 74 70 3a 2f 2f 32 30  ttp://20                    ││                                                                  │
+│                          ││00000458 33 2e 30 2e 31 31 33 2e  3.0.113.                    ││                                                                  │
+│                          ││00000460 37 2f 67 61 74 65 2e 70  7/gate.p                    ││                                                                  │
+│                          ││00000468 68 70 00 00 00 00 53 00  hp....S.                    ││                                                                  │
+└──────────────────────────┘└──────────────────────────────────────────────────────────────┘└──────────────────────────────────────────────────────────────────┘
+ SAMPLE  enter open  d diff with this  space tick  a tick all  g M finder (what they share)  t mal/good  O open in tab                            ▾ all actions
+ Cart 0 │ [:] palette  [ctrl+k] jump
+ NORMAL  Inspector │ row 1/6 · malware/x/817749 │ pivot on yara:prod/SB_Loader · pinned (g N lets the list follow the selection again) │ theme mono

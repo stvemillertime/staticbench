@@ -1,0 +1,48 @@
+ fixture.dll × │ PE32+ │ x86-64 │ 2 KB
+ ◂ Back  Fwd ▸  History │ Open… │ Status !  Analysis  Rules  Agent  Queue  ⚙ │ ? Keys  Explain  Ask
+┌─ Evidence ───────────────┐┌─ Hex │ Strings │ Structures │ Functions │ Dis │ Xrefs ┃ compare Common │ Diff ─────────────────────────┐┌─ Inspector ────────────┐
+│/ search: type to find    ││fixture.dll › SB_Loader › $s1 › 0x408                                                                   ││THIS FILE ──────────────│
+│YARA-X  [all]            3││Pivot ▸ Common ▸ Diff   5 picked · [common] [diff] [clear]                                              ││name fixture.dll        │
+│ SB_Condition        0m 0g││/ search: type to find                                                                                  ││folder /samples         │
+│ SB_Loader           5m 0g││commonality  4 selected · 24 rows · goodware scan: 51 dropped                                           ││EVIDENCE ───────────────│
+│ SB_Stale          ~12m 0g││     score cover  good item                                                                             ││ yara  SB_Loader · prod │
+│CAPA  [all]              0││ [x] 1.00  4/4    0    string "Global\\{4F1C-77A2}-sbdrift-mutex"                                       ││yara:prod/SB_Loader     │
+│ capa: not enabled        ││ [ ] 1.00  4/4    0    string "sbksa: schedule %d rounds over %s"                                       ││PREVALENCE ─────────────│
+│FEATURES  [all]         69││▸[x] 1.00  4/4    0    string "\\\\.\\pipe\\sbdrift_ctl_77a2"  (wide)                                   ││mal  5 / 50,000         │
+│ features: YARA-X modules…││ [ ] 0.90  4/4    0    feature sb.pe.rich.hash=51e0aa3b51e0aa3b51e0aa3b51e0aa3b                         ││good 0 / 50,000         │
+│ base_of_code 4096  15m 0g││ [ ] 0.87  4/4    0    string "CreateNamedPipeW"                                                        ││MATCHES 2 ──────────────│
+│ chr 8226           14m 0g││ [ ] 0.80  4/4    0    rule prod/MAL_Win_Drift_Loader                                                   ││▸$s1 1/2 @0x408 +10     │
+│ checksum 0          7m 0g││ [ ] 0.75  3/4    0    string "sbdrift: beacon interval %u jitter %u"                                   ││ $s2 2/2 @0x416 +14     │
+│ data_dir.size 0    32m 3g││ [ ] 0.74  4/4    0    string "CreateMutexW"                                                            ││META ───────────────────│
+│ data_dir.size 24   28m 0g││ [ ] 0.74  4/4    0    string "kernel32.dll"                                                            ││author=sb               │
+│ data_dir.size 40   14m 0g││ [ ] 0.52  4/4    0    hex {53 48 31 DB 41 0F B6 04 1A 41 02 04 19 40 00 C6 40 0F B6 F6 41 8A 0C 32}  (…││                        │
+│ dll_chr 33120       8m 0g││ [ ] 0.48  3/4    0    capa: encrypt data using RC4 KSA                                                 ││                        │
+│ entry_point 512    20m 0g││ [ ] 0.40  4/4    0    hex {41 B8 ?? ?? ?? ?? 48 31 C8 48 05 ?? ?? ?? ?? 4C 31 C0 48 0F AF C1}  (disasm…││                        │
+│ …y_point_raw 4096  14m 0g││ [ ] 0.22  2/4    0    hex {55 48 89 E5 48 83 EC ?? C7 44 24 [5] 85 C0 75 ?? 48 8B 65}  (disasm-masked) ││                        │
+│ …le_alignment 512  14m 1g││ [ ] 0.20  2/4    0    hex {48 89 E5 48 83 EC ?? 48 8D 0D ?? ?? ?? ?? 31 C0 C7 44 24}  (disasm-masked)  ││                        │
+│ image_base 644…44  30m 0g││ [ ] 0.17  2/4    0    hex {C7 44 24 [5] 48 8D 0D ?? ?? ?? ?? 48 8B 45 ?? 48 89 EC 5D C3}  (disasm-mask…││                        │
+│ image_ver.major 0   6m 0g││ [ ] 0.17  2/4    0    hex {31 C0 48 8B 65 ?? 48 89 EC 5D C3 CC}  (disasm-masked)                       ││                        │
+│ +57 more                 ││ [ ] 0.17  2/4    0    hex {55 48 89 E5 48 83 EC ?? B8 ?? ?? ?? ?? C7 44 24}  (disasm-masked)           ││                        │
+│STRINGS  [all]          13││ [ ] 0.17  2/4    0    hex {48 8B 55 ?? 31 C0 48 89 EC 5D C3 CC}  (disasm-masked)                       ││                        │
+│ ".text"                  ││ [ ] 0.16  2/4    0    hex {C7 44 24 [5] C7 44 24 [5] 48 89 65 ?? 48 89 EC 5D}  (disasm-masked)         ││                        │
+│ "`.rdata"                ││ [ ] 0.16  2/4    0    hex {75 ?? 48 8B 55 ?? 48 89 EC 5D C3 CC}  (disasm-masked)                       ││PIVOT ──────────────────│
+│ "@.idata"                ││ [ ] 0.16  2/4    0    hex {48 8B 55 ?? 48 89 EC 5D C3 CC 55}  (disasm-masked)                          ││[pinned] 5 mal / 0 good │
+│ "krnl32.dll"             ││ [ ] 0.14  2/4    0    hex {C7 44 24 [5] E8 ?? ?? ?? ?? 48 8D 0D ?? ?? ?? ?? 48 89 EC 5D}  (disasm-mask…││ yara:prod/SB_Loader    │
+│ "GetProcAddress"         ││ [ ] 0.14  2/4    0    hex {31 C0 48 8D 0D ?? ?? ?? ?? 48 8D 0D ?? ?? ?? ?? C7 44 24}  (disasm-masked)  ││     sha256    pol      │
+│ "Global\{4F1C-77A2}"     ││ [ ] 0.13  2/4    0    hex {48 89 6D ?? 85 C0 75 ?? 48 89 EC 5D}  (disasm-masked)                       ││▸[x] 8177…15a1 mal      │
+│ "cmd.exe /c %s"          ││                                                                                                        ││ 2024-04-10 00:00:00 UTC│
+│ "http://203.0.113.7/gate…││                                                                                                        ││ [x] 78d2…0200 mal      │
+│ +5 more                  ││                                                                                                        ││ 2024-03-02 00:00:00 UTC│
+│                          ││                                                                                                        ││ [x] f7f7…f24f mal      │
+│                          ││                                                                                                        ││ 2024-02-19 00:00:00 UTC│
+│                          ││                                                                                                        ││ [x] ff88…c29d mal      │
+│                          ││                                                                                                        ││ 2023-11-14 22:13:20 UTC│
+│                          ││                                                                                                        ││ [x] 9131…7ff3 good     │
+│                          ││                                                                                                        ││ 2020-09-13 12:26:40 UTC│
+│                          ││                                                                                                        ││ [x] 5057…f16a mal      │
+│                          ││                                                                                                        ││ (this)                 │
+│                          ││                                                                                                        ││                        │
+└──────────────────────────┘└────────────────────────────────────────────────────────────────────────────────────────────────────────┘└────────────────────────┘
+ SHARED ITEM  space tick  a tick all  c ticked → cart  W rule wizard  enter go to it  p pivot                                                     ▾ all actions
+ Cart 0 │ [:] palette  [ctrl+k] jump
+ NORMAL  Common │ row 3/24 · string in 4 of 4 · 2 marked │ theme mono

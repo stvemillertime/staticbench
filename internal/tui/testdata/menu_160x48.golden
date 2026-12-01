@@ -1,0 +1,48 @@
+ fixture.dll × │ PE32+ │ x86-64 │ 2 KB
+ ◂ Back  Fwd ▸  History │ Open… │ Status !  Analysis  Rules  Agent  Queue  ⚙ │ ? Keys  Explain  Ask
+┌─ E┌─ yara_rule SB_Condition ──────────────────────────────────────────────────────────────────┐mon │ Diff ─────────────────────────┐┌─ Inspector ────────────┐
+│/ s│ EVIDENCE                                        │ GO                                      │                                    ││THIS FILE ──────────────│
+│YAR│ ▸Jump to first match                      enter │ ·Back                            ctrl+o │                                    ││name fixture.dll        │
+│ SB│ ·Next match                                 tab │ ·Forward                            ] ] │                                    ┃│folder /samples         │
+│ SB│ ·Previous match                       shift+tab │ ·History list…                      g j │.......                             ┃│EVIDENCE ───────────────│
+│ SB│  Show this rule in Rules                    g G │  Jump to offset…                    g o │.......                             ┃│ yara  SB_Condition · p…│
+│CAP│ ·Disassemble function                       g F │  Jump to anything…               ctrl+k │.......                             ┃│yara:prod/SB_Condition  │
+│ ca│  Copy as YARA-X                               y │  Analysis (the sample's views)      g a │.......                             ┃│PREVALENCE ─────────────│
+│FEA│  Copy the whole value                         I │  Interesting functions              g i │.......                             ┃│unique: in no file of a…│
+│ fe│  Mark this row (shift+click: a run)       space │ ·Next view                          ] v │.......                             ┃│MATCHES 0 ──────────────│
+│ ba│  Mark the section's rows                      a │ ·Plugin views                       g Y │.......                             ┃│file-level: no bytes to…│
+│ ch│  Next evidence                                n │ ·Close this view               ctrl+w c │.......                             ┃│                        │
+│ ch│  Previous evidence                            N │ ·Next sample tab                    g t │.......                             ┃│                        │
+│ da│  Next section                               ] h │  Open file…                           o │.......                             ┃│                        │
+│ da│  Fold or unfold all sections                g - │  Open folder… (the Queue)      ctrl+w o │.......                             ││                        │
+│ da│  Search this panel (type to find)…            / │  Close sample tab                   g q │.......                             ││                        │
+│ dl│  Hide via profile                           g h │ COMPARE                                 │.......                             ││                        │
+│ en│ ·Ask the LLM…                                 Q │ ·Pivot (who else has this)            p │.....`.                             ││                        │
+│ …y│ ·Ask the LLM a question…                    q q │  Common (commonality finder)        g M │.......                             ││                        │
+│ …l│ ·Ask the LLM for a rule for this            q h │ ·Diff two samples                     d │.......                             ││                        │
+│ im│ ·Ask the LLM for a recipe to decode this    q d │ ·Diff: both → Common                g = │.......                             ││                        │
+│ im│ ·Ask the LLM to draft a parser for this…    q n │ ·Empty the sample selection         g V │.......                             ││                        │
+│ +5│  Next filter                                ] P │ RULE                                    │.......                             ││                        │
+│STR│  Previous filter                            [ P │  New rule (blank, no sample)     ctrl+n │.......                             ││                        │
+│ ".│  List this section's filters in the palette…  % │  New rule from mutations…           w M │.......                             ││                        │
+│ "`│  Edit the filter…                           g f │ ·New rule from this function        g L │.......                             ││                        │
+│ "@│  Save as a new profile…                     g s │  Detection cart                       C │0......                             ││                        │
+│ "k│ ·This section: back to its profile          \ \ │  Rule wizard                          W │.......                             ││                        │
+│ "G│ ·Clear the search                           \ s │ ·Agent page                         q p │text...                             ││                        │
+│ "G│                                                 │ ·Publish                              P │.......                             ││                        │
+│ "c│                                                 │  Rules (every rule)                   L │... ..`                             ││                        │
+│ "h│                                                 │ PANEL                                   │.... ..                             ││                        │
+│ +5│                                                 │  Pivot list (Inspector pane)   ctrl+w p │.......                             ││                        │
+│   │                                                 │  Settings (corpora, rules, theme)     , │idata..                             ││                        │
+│   │                                                 │  Copy line as plain text              K │.......                             ││                        │
+│   │                                                 │  Copy: add this line                  J │...@...                             ││                        │
+│   │                                                 │  Copy every line shown as plain text  V │.......                             ││                        │
+│   │                                                 │  Select text to copy             ctrl+t │.......                             ││                        │
+│   │                                                 │  Zoom panel                           z │.......                             ││                        │
+│   │                                                 │  Reset the borders             ctrl+w 0 │.......                             ││                        │
+│   │                                                 │  Quit staticbench                ctrl+q │.......                             ││                        │
+│   │                                                 │  Explain this view                   f1 │.......                             ││pivot: no index (static…│
+└───│                                                 │  Keys for this view                   ? │────────────────────────────────────┘└────────────────────────┘
+ EVI├───────────────────────────────────────────────────────────────────────────────────────────┤                                                 ▾ all actions
+ Car│ · Jump to first match: a file-level match has no bytes                                    │
+ NOR└───────────────────────────────────────── j/k move · h/l column · Enter runs · Esc closes ─┘

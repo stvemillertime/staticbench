@@ -1,0 +1,14 @@
+name    = "hidden-pe"
+version = "0.1.0"
+about   = "Finds a Windows program kept as text inside a file: its DOS stub message as Base64, as hex digits or reversed"
+kind    = "engine"
+runtime = "exec"
+entry   = "hidden-pe"
+api     = "1"
+
+[limits]
+memory_mb  = 128
+timeout_ms = 60000           # one file, read 1 MiB at a time
+
+# No [engine] table: every file is analyzed, since a dropper can be a script,
+# a document or an archive as well as a program.

@@ -1,0 +1,22 @@
+ fixture.dll × │ PE32+ │ x86-64 │ 2 KB
+ ◂ Back  Fwd ▸ │ Open… │ Status !  Analysis  Rules  Agent  Queue  ⚙ │ ? Keys  Explain  Ask ›1
+┌─ Evidence ───────────────┐┌─ Hex│Str│Struct│Fns│Dis│Xr┃Com│Diff ─────┐┌─ Inspector ────────────┐
+│┌─ Recipe · 5057…f16a @0x40+0x80 ──────────────────────────────────────────────────────────────┐│
+││  slice(0x40,0x80) |                                                                          ││
+││▸ xor(key=0x41) | reverse | take(0x30)▏                                                       ││
+││  take(n) · keep the first n bytes (all of them when there are fewer)                         ││
+││    n   number                                                                                ││
+│├──────────────────────────────────────────────────────────────────────────────────────────────┤│
+││  1 slice(0x40,0x80)                                                 128 B  H 1.16  text   4% ││
+││  2 xor(key=0x41)                                                    128 B  H 1.16  text  96% ││
+││  3 reverse                                                          128 B  H 1.16  text  96% ││
+││  4 take(0x30)                                                  48 B  H 1.78  text  96%  data ││
+││  000000  41 41 43 41 41 41 51 41  41 41 41 40 c1 41 41 41  AACAAAQAAAA@.AAA                  ││
+││  000010  41 41 51 41 41 41 51 41  41 41 41 41 41 41 45 41  AAQAAAQAAAAAAAEA                  ││
+││  000020  41 41 43 41 41 4f 43 4a  61 63 41 b1 41 41 41 41  AACAAOCJacA.AAAA                  ││
+│├──────────────────────────────────────────────────────────────────────────────────────────────┤│
+││  save as —    scan [on]                                                                      ││
+└│  [enter] open  [ctrl+s] save  [esc] cancel  tab: next field  @offset+len reads the parent    │┘
+ └──────────────────────────────────────────────────────────────────────────────────────────────┘
+ Cart 0 │ [:] palette  [ctrl+k] jump
+ VISUAL  Hex │ sel 0x40+128 │ jumped to 0x40 │ theme mono

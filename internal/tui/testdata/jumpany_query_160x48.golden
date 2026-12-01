@@ -1,0 +1,48 @@
+ fixture.dll × │ PE32+ │ x86-64 │ 2 KB
+ ◂ Back  Fwd ▸  History │ Open… │ Status !  Analysis  Rules  Agent  Queue  ⚙ │ ? Keys  Explain  Ask
+┌─ Evidence ───────────────┐┌─ Hex │ Strings │ Structures │ Functions │ Dis │ Xrefs ┃ compare Common │ Diff ─────────────────────────┐┌─ Inspector ────────────┐
+│/ search: type to find    ││fix┌─ Jump to anything ───────────────────────────────────────────────────────────────── 9 found ─┐     ││THIS FILE ──────────────│
+│YARA-X  [all]            3││/ s│> dll▏                                                                                        │     ││name fixture.dll        │
+│ SB_Condition        0m 0g││off│ all 9   sec 0   fn 0   sym 2   ev 4   rule 0   file 0   str 3                                │     ┃│folder /samples         │
+│ SB_Loader           5m 0g││000│▸ sym  kernel32.dll!VirtualAlloc                                                        0x640 │     ┃│size 2 KB (2,048 bytes) │
+│ SB_Stale          ~12m 0g││000│  sym  kernel32.dll!LoadLibraryA                                                        0x648 │     ┃│format PE32+            │
+│CAPA  [all]              0││000│  ev   pe.dll_characteristics=33120                                                           │     ┃│sha256                  │
+│ capa: not enabled        ││000│  ev   pe.imports=kernel32.dll!VirtualAlloc                                                   │     ┃│ 5057250eb095054df7ff7bf│
+│FEATURES  [all]         69││000│  ev   pe.imports=kernel32.dll!LoadLibraryA                                                   │     ┃│ f64ae04fc88edb52bf6714c│
+│ features: YARA-X modules…││000│  ev   pe.import_details.library_name=kernel32.dll                                            │     ┃│ ef9ed0f353f981f16a     │
+│ base_of_code 4096  15m 0g││000│  str  krnl32.dll                                                                       0x408 │     ┃│EVIDENCE ───────────────│
+│ chr 8226           14m 0g││000│  str  stager.dll                                                                       0x4a6 │     ┃│none selected: click a  │
+│ checksum 0          7m 0g││000│  str  kernel32.dll                                                                     0x678 │     ┃│row in Evidence, or n   │
+│ data_dir.size 0    32m 3g││000├──────────────────────────────────────────────────────────────────────────────────────────────┤     ┃│                        │
+│ data_dir.size 24   28m 0g││000│ Enter shows it in Hex · Tab: next kind · F1 explains                                         │     ││                        │
+│ data_dir.size 40   14m 0g││000└──────────────────────────────────────────────────────────────────────────────────────────────┘     ││                        │
+│ dll_chr 33120       8m 0g││000000c0 06 00 00 00 00 00 00 00  06 00 00 00 00 00 00 00  ................                             ││                        │
+│ entry_point 512    20m 0g││000000d0 00 40 00 00 00 02 00 00  00 00 00 00 03 00 60 81  .@............`.                             ││                        │
+│ …y_point_raw 4096  14m 0g││000000e0 00 00 10 00 00 00 00 00  00 10 00 00 00 00 00 00  ................                             ││                        │
+│ …le_alignment 512  14m 1g││000000f0 00 00 10 00 00 00 00 00  00 10 00 00 00 00 00 00  ................                             ││                        │
+│ image_base 644…44  30m 0g││00000100 00 00 00 00 10 00 00 00  00 00 00 00 00 00 00 00  ................                             ││                        │
+│ image_ver.major 0   6m 0g││00000110 00 30 00 00 28 00 00 00  00 00 00 00 00 00 00 00  .0..(...........                             ││                        │
+│ +57 more                 ││00000120 00 00 00 00 00 00 00 00  00 00 00 00 00 00 00 00  ................                             ││                        │
+│STRINGS  [all]          13││00000130 00 00 00 00 00 00 00 00  00 00 00 00 00 00 00 00  ................                             ││                        │
+│ ".text"                  ││00000140 00 00 00 00 00 00 00 00  00 00 00 00 00 00 00 00  ................                             ││                        │
+│ "`.rdata"                ││00000150 00 00 00 00 00 00 00 00  00 00 00 00 00 00 00 00  ................                             ││                        │
+│ "@.idata"                ││00000160 00 00 00 00 00 00 00 00  40 30 00 00 18 00 00 00  ........@0......                             ││                        │
+│ "krnl32.dll"             ││00000170 00 00 00 00 00 00 00 00  00 00 00 00 00 00 00 00  ................                             ││                        │
+│ "GetProcAddress"         ││00000180 00 00 00 00 00 00 00 00  2e 74 65 78 74 00 00 00  .........text...                             ││                        │
+│ "Global\{4F1C-77A2}"     ││00000190 00 01 00 00 00 10 00 00  00 02 00 00 00 02 00 00  ................                             ││                        │
+│ "cmd.exe /c %s"          ││000001a0 00 00 00 00 00 00 00 00  00 00 00 00 20 00 00 60  ............ ..`                             ││                        │
+│ "http://203.0.113.7/gate…││000001b0 2e 72 64 61 74 61 00 00  c6 00 00 00 00 20 00 00  .rdata....... ..                             ││                        │
+│ +5 more                  ││000001c0 00 02 00 00 00 04 00 00  00 00 00 00 00 00 00 00  ................                             ││                        │
+│                          ││000001d0 00 00 00 00 40 00 00 40  2e 69 64 61 74 61 00 00  ....@..@.idata..                             ││                        │
+│                          ││000001e0 85 00 00 00 00 30 00 00  00 02 00 00 00 06 00 00  .....0..........                             ││                        │
+│                          ││000001f0 00 00 00 00 00 00 00 00  00 00 00 00 40 00 00 c0  ............@...                             ││                        │
+│                          ││00000200 cc cc cc cc cc cc cc cc  07 00 00 00 00 00 00 00  ................                             ││                        │
+│                          ││00000210 cc cc cc cc cc cc cc cc  07 00 00 00 00 00 00 00  ................                             ││                        │
+│                          ││00000220 cc cc cc cc cc cc cc cc  07 00 00 00 00 00 00 00  ................                             ││                        │
+│                          ││00000230 cc cc cc cc cc cc cc cc  07 00 00 00 00 00 00 00  ................                             ││                        │
+│                          ││00000240 cc cc cc cc cc cc cc cc  07 00 00 00 00 00 00 00  ................                             ││                        │
+│                          ││00000250 cc cc cc cc cc cc cc cc  07 00 00 00 00 00 00 00  ................                             ││pivot: no index (static…│
+└──────────────────────────┘└────────────────────────────────────────────────────────────────────────────────────────────────────────┘└────────────────────────┘
+ BYTES  v select  c add to cart  g F disassemble  / search                                                                                        ▾ all actions
+ Cart 0 │ [:] palette  [ctrl+k] jump
+ NORMAL  Hex │ 0x0 │ theme mono

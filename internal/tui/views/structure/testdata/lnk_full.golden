@@ -1,0 +1,31 @@
+native parsers + module features
+▾ Windows shortcut (LNK)
+  ▸ header                    0x0    76 B
+  ▾ target ID list (4 items)  0x4c   233 B  C:\Windows\notepad.exe
+      root folder  0x4e  20 B  My Computer {20d04fe0-3aea-1069-a2d8-08002b30309d} · class 0x1f
+      volume       0x62  25 B  C:\ · class 0x2f
+      directory    0x7b  86 B  Windows · 8.3 name WINDOWS · modified 2023-11-14 22:13:20 · created 2023-11-13 22:13:20 …
+      file         0xd1  98 B  notepad.exe · 8.3 name NOTEPAD.EXE · 360448 bytes · modified 2023-11-14 22:13:20 · creat…
+  ▾ link info                 0x135  148 B  C:\Windows\notepad.exe · VolumeIDAndLocalBasePath
+      volume           FIXED  serial 1234-ABCD · label "sbgen-vol"
+      local base path  C:\Windows\notepad.exe
+  ▾ strings (5)
+      name           22  sbgen notepad shortcut
+      relative path  25  ..\..\Windows\notepad.exe
+      working dir    10  C:\Windows
+      arguments      25  C:\Users\Public\sbgen.txt
+      icon location  24  %SystemRoot%\notepad.exe
+  ▾ extra data (11 blocks)    0x2a7  2 KB
+      environment        0x2a7  788 B  %windir%\notepad.exe
+      console            0x5bb  204 B  window 120×30 · buffer 120×9001 · font Consolas 16 · colours 0x07
+      console code page  0x687  12 B  code page 1252
+    ▸ tracker            0x693  96 B  machine sbgen-host · MAC 02:5b:00:11:22:33 · 2023-11-14 22:13:20 UTC
+      special folder     0x6f3  16 B  WINDOWS · at ID list offset 0x22
+      known folder       0x703  28 B  Windows · at ID list offset 0x22
+    ▸ property store     0x71f  81 B  1 property
+      shim               0x770  136 B  sbgen_layer
+      icon environment   0x7f8  788 B  %SystemRoot%\notepad.exe
+      darwin             0xb0c  788 B  sbgen-darwin-id
+    ▸ Vista ID list      0xe20  30 B  1 item
+    terminal block            0xe3e  4 B
+  ▸ features (78)

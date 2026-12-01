@@ -1,0 +1,219 @@
+-- user_version 12
+
+-- table common_key on common_key
+CREATE TABLE common_key (key_id INTEGER PRIMARY KEY);
+
+-- table corpus on corpus
+CREATE TABLE corpus (
+  id INTEGER PRIMARY KEY,
+  name TEXT UNIQUE NOT NULL,           -- 'malware', 'goodware', 'vt-2026q3'
+  polarity TEXT NOT NULL CHECK (polarity IN ('mal','good','unknown')),
+  root TEXT NOT NULL,                  -- absolute corpus folder, symlinks resolved
+  created INTEGER NOT NULL             -- unix seconds
+);
+
+-- index sqlite_autoindex_corpus_1 on corpus
+(automatic);
+
+-- table corpus_member on corpus_member
+CREATE TABLE corpus_member (
+  corpus_id INTEGER REFERENCES corpus(id),
+  sample_id INTEGER REFERENCES sample(id),
+  source TEXT,                         -- relative path under the corpus root
+  os TEXT,                             -- goodware: top-level directory, e.g. 'win11'
+  PRIMARY KEY (corpus_id, sample_id)
+) WITHOUT ROWID;
+
+-- index corpus_member_by_sample on corpus_member
+CREATE INDEX corpus_member_by_sample ON corpus_member(sample_id);
+
+-- table dirty_key on dirty_key
+CREATE TABLE dirty_key (key_id INTEGER PRIMARY KEY);
+
+-- table engine on engine
+CREATE TABLE engine (
+  id INTEGER PRIMARY KEY,
+  name TEXT NOT NULL,                  -- 'yara-x', 'capa', 'sb-parsers'
+  version TEXT NOT NULL, slot TEXT,
+  UNIQUE (name, version)
+);
+
+-- index sqlite_autoindex_engine_1 on engine
+(automatic);
+
+-- table evidence_key on evidence_key
+CREATE TABLE "evidence_key" (
+  id INTEGER PRIMARY KEY,
+  key TEXT NOT NULL,
+  kind INTEGER NOT NULL,
+  source TEXT NOT NULL,
+  engine_id INTEGER REFERENCES engine(id)
+);
+
+-- table generation on generation
+CREATE TABLE generation (
+  gen INTEGER PRIMARY KEY,
+  started INTEGER, finished INTEGER,
+  reason TEXT                          -- 'ingest', 'ruleset prod changed', 'capa rules 9.3'
+);
+
+-- table key_hash on key_hash
+CREATE TABLE key_hash (
+  h INTEGER NOT NULL,
+  id INTEGER NOT NULL,
+  PRIMARY KEY (h, id)
+) WITHOUT ROWID;
+
+-- table lone on lone
+CREATE TABLE lone (
+  h BLOB PRIMARY KEY,
+  sample_id INTEGER NOT NULL REFERENCES sample(id)
+) WITHOUT ROWID;
+
+-- index lone_by_sample on lone
+CREATE INDEX lone_by_sample ON lone(sample_id);
+
+-- table meta on meta
+CREATE TABLE meta (k TEXT PRIMARY KEY, v TEXT NOT NULL);
+
+-- index sqlite_autoindex_meta_1 on meta
+(automatic);
+
+-- table posting on posting
+CREATE TABLE posting (
+  key_id INTEGER NOT NULL,
+  sample_id INTEGER NOT NULL,
+  PRIMARY KEY (key_id, sample_id)
+) WITHOUT ROWID;
+
+-- index posting_by_sample on posting
+CREATE INDEX posting_by_sample ON posting(sample_id, key_id);
+
+-- table prevalence on prevalence
+CREATE TABLE prevalence (
+  key_id INTEGER PRIMARY KEY,
+  mal_files INTEGER NOT NULL,
+  good_files INTEGER NOT NULL,
+  gen INTEGER NOT NULL                 -- index generation that computed it
+);
+
+-- table probe on probe
+CREATE TABLE probe (
+  id INTEGER PRIMARY KEY,
+  pattern_hash BLOB UNIQUE NOT NULL,   -- sha256 of the normalized YARA-X pattern
+  pattern TEXT NOT NULL,               -- the strings: lines, variables $p, $p2, ...
+  first_flag TEXT,                     -- '<sha256 prefix>/F-0007'
+  state TEXT NOT NULL CHECK (state IN ('queued','running','done','common')),
+  mal_files INTEGER NOT NULL DEFAULT 0,
+  good_files INTEGER NOT NULL DEFAULT 0,
+  scanned_gen INTEGER NOT NULL DEFAULT 0, -- index generation fully covered
+  updated INTEGER NOT NULL DEFAULT 0      -- unix seconds
+);
+
+-- index sqlite_autoindex_probe_1 on probe
+(automatic);
+
+-- table probe_hit on probe_hit
+CREATE TABLE probe_hit (
+  probe_id INTEGER NOT NULL REFERENCES probe(id) ON DELETE CASCADE,
+  sample_id INTEGER NOT NULL REFERENCES sample(id),
+  PRIMARY KEY (probe_id, sample_id)
+) WITHOUT ROWID;
+
+-- index probe_hit_by_sample on probe_hit
+CREATE INDEX probe_hit_by_sample ON probe_hit(sample_id);
+
+-- table rule on rule
+CREATE TABLE "rule" (
+  id INTEGER PRIMARY KEY,
+  ruleset_id INTEGER REFERENCES ruleset(id),
+  name TEXT NOT NULL,
+  source_hash BLOB NOT NULL,           -- sha256 of normalized rule text
+  key_id INTEGER REFERENCES evidence_key(id),
+  status TEXT NOT NULL CHECK (status IN ('draft','published')),
+  indexed_hash BLOB,                   -- the source the set's postings were built from
+  UNIQUE (ruleset_id, name)
+);
+
+-- index rule_by_key on rule
+CREATE INDEX rule_by_key ON rule(key_id);
+
+-- index sqlite_autoindex_rule_1 on rule
+(automatic);
+
+-- table ruleset on ruleset
+CREATE TABLE ruleset (
+  id INTEGER PRIMARY KEY,
+  name TEXT UNIQUE NOT NULL,
+  role TEXT NOT NULL CHECK (role IN ('prod','drafts','imported')),
+  path TEXT NOT NULL,
+  compiled_hash BLOB                   -- sha256 of compiled rules
+, indexed_at INTEGER);
+
+-- index sqlite_autoindex_ruleset_1 on ruleset
+(automatic);
+
+-- table sample on sample
+CREATE TABLE sample (
+  id INTEGER PRIMARY KEY,
+  sha256 BLOB UNIQUE NOT NULL,
+  md5 BLOB, sha1 BLOB, tlsh TEXT,
+  size INTEGER NOT NULL,
+  format TEXT, arch TEXT, bits INTEGER,
+  first_seen INTEGER,                  -- unix seconds, from labels or file mtime
+  ingested_gen INTEGER NOT NULL
+, built INTEGER);
+
+-- index sqlite_autoindex_sample_1 on sample
+(automatic);
+
+-- table sample_engine on sample_engine
+CREATE TABLE sample_engine (           -- which engine versions have analyzed a sample
+  sample_id INTEGER NOT NULL REFERENCES sample(id),
+  engine_id INTEGER NOT NULL REFERENCES engine(id),
+  gen INTEGER NOT NULL,
+  status TEXT NOT NULL, config TEXT NOT NULL DEFAULT '',                -- 'ok', 'error', 'unsupported'
+  PRIMARY KEY (sample_id, engine_id)
+) WITHOUT ROWID;
+
+-- index sample_engine_by_engine on sample_engine
+CREATE INDEX sample_engine_by_engine ON sample_engine(engine_id, config);
+
+-- table source_dir on source_dir
+CREATE TABLE source_dir (
+  corpus_id INTEGER NOT NULL REFERENCES corpus(id),
+  path TEXT NOT NULL,                  -- relative to corpus.root, '' for the root
+  mtime_ns INTEGER NOT NULL,
+  entries INTEGER NOT NULL,
+  PRIMARY KEY (corpus_id, path)
+) WITHOUT ROWID;
+
+-- table source_file on source_file
+CREATE TABLE source_file (
+  corpus_id INTEGER NOT NULL REFERENCES corpus(id),
+  path TEXT NOT NULL,                  -- relative to corpus.root, '/' separators
+  size INTEGER NOT NULL,
+  mtime_ns INTEGER NOT NULL,
+  sample_id INTEGER REFERENCES sample(id),
+  status TEXT NOT NULL CHECK (status IN ('ok','skipped','error')),
+  detail TEXT,                         -- 'symlink', error text
+  PRIMARY KEY (corpus_id, path)
+) WITHOUT ROWID;
+
+-- index source_file_by_sample on source_file
+CREATE INDEX source_file_by_sample ON source_file(sample_id);
+
+-- table stamp on stamp
+CREATE TABLE stamp (
+  t INTEGER NOT NULL,          -- unix seconds
+  sample_id INTEGER NOT NULL,
+  path INTEGER NOT NULL,
+  PRIMARY KEY (t, sample_id, path)
+) WITHOUT ROWID;
+
+-- index stamp_by_sample on stamp
+CREATE INDEX stamp_by_sample ON stamp(sample_id);
+
+-- meta
+key_grammar=1
+store_layout=1

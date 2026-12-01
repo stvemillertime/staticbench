@@ -1,0 +1,22 @@
+ fixture.dll × │ PE32+ │ x86-64 │ 22 KB
+ ◂ Back  Fwd ▸ │ Open… │ Status !  Analysis  Rules  Agent  Queue  ⚙ │ ? Keys  Explain  Ask ›1
+┌─ Evidence ───────────────┐┌─ Hex│Str│Structures│Fns│Dis│Xr┃Com│Diff ─┐┌─ Inspector ────────────┐
+│/ search: type to find    ┃│fixture.dll › 0x0+8                       ││THIS FILE ──────────────│
+│YARA-X  [all]            3┃│/ search: type to find                    ││name fixture.dll        │
+│ SB_Condition        0m 0g┃│native parsers + module features  mal/good┃│folder /samples         │
+│ SB_Loader           5m 0g┃│▾ PE32+ x86_64                            ┃│size                    │
+│ SB_Stale          ~12m 0g┃│    entry      0x140001000  fil…  !  9m 2g┃│ 22 KB (23,040 bytes)   │
+│CAPA  [all]              0┃│    image base 0x140000000        ! 11m 0g┃│format PE32+            │
+│ capa: not enabled        ││    overlay    0x4e00      3 KB           ┃│sha256                  │
+│FEATURES  [all]         75││    headers    0x0         1 KB           ┃│ c40eeb50b7c4b24532a011a│
+│ features: YARA-X modules…││  ▾ sections (5)                          ││ 727214b1e375c444e17b974│
+│ base_of_code 4096  15m 0g││      .text  r-x 5.5  0x400       ! 33m 6g││ dc3002f26ee7ffb9a0     │
+│ chr 34             17m 0g││      .rdata r-- 7.3 0x2400       !  9m 0g││EVIDENCE ───────────────│
+│ checksum 0          7m 0g││      .ndata r-- 8.0 0x2a00       ! 27m 0g││none selected: click a  │
+│ data_dir.size 0    32m 3g││      .pdata r-- 0.4 0x4a00       !  4m 0g││row in Evidence, or n   │
+│ data_dir.size 60   38m 0g││      .xdata r-- 0.1 0x4c00       ! 11m 3g││                        │
+│↓ STRINGS 62              ││  ▸ hashes (15)                           ││pivot: no index (static…│
+└──────────────────────────┘└──────────────────────────────────────────┘└────────────────────────┘
+ SECTION  space fold/unfold  / search                                               ▾ all actions
+ Cart 1: $h1 4D5A0000… │ [:] palette  [ctrl+k] jump
+ VISUAL  Structures │ PE32+ x86_64 │ theme mono

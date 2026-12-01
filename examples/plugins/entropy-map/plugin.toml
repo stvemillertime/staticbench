@@ -1,0 +1,63 @@
+name    = "entropy-map"
+version = "0.1.0"
+about   = "Lists the file's blocks with their Shannon entropy, so packed and empty stretches stand out"
+kind    = "view"
+runtime = "exec"
+entry   = "entropy-map"
+api     = "1"
+
+[limits]
+memory_mb  = 128
+timeout_ms = 60000           # a large file is read once, 1 MiB at a time
+
+[view]
+title   = "Entropy"
+follows = ["selection"]      # the block the hex cursor is in is marked
+
+[[glossary]]
+term = "[finer]"
+text = "Halves the block size, for more and shorter blocks. The file is read again."
+
+[[glossary]]
+term = "[coarser]"
+text = "Doubles the block size, for fewer and longer blocks. The file is read again."
+
+[[glossary]]
+term = "block"
+text = "How many bytes one row stands for. The last block of a file may be shorter."
+
+[[glossary]]
+term = "file H"
+text = "Shannon entropy of the whole file in bits per byte, from 0 (one byte value) to 8 (every value equally often)."
+
+[[glossary]]
+term = "OFFSET"
+text = "Where the block starts in the file. Click it, or press Enter on it, to see the block in the Hex view."
+
+[[glossary]]
+term = "H"
+text = "Shannon entropy of the block in bits per byte: 0 is one byte value repeated, about 4 to 6 is code or text, over 7.2 is compressed or encrypted data."
+
+[[glossary]]
+term = "MAP"
+text = "The entropy as a bar from 0 to 8. Click it, or press Enter on it, to select the block in the Hex view and stay here."
+
+[[glossary]]
+term = "WHAT"
+text = "A guess from the block's bytes alone: packed?, text, one value, or nothing."
+
+[[glossary]]
+term = "▶"
+text = "The block the Hex view's cursor or selection starts in."
+
+[[glossary]]
+term = "packed?"
+text = "Entropy over 7.2: compressed or encrypted data, or a packed section."
+
+[[glossary]]
+term = "text"
+text = "Nine of ten bytes of the block are printable ASCII, tabs or line ends."
+
+[[glossary]]
+term = "one value"
+text = "Every byte of the block is the same: padding, usually zeros."

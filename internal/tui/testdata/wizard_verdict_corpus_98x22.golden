@@ -1,0 +1,22 @@
+ fixture.dll × │ PE32+ │ x86-64 │ 2 KB
+ ◂ Back  Fwd ▸ │ Open… │ Status !  Analysis  Rules  Agent  Queue  ⚙ │ ? Keys  Explain  Ask ›1
+┌─ Cart ───────────────────┐┌─ Rules ───────────────────────────────────────────────────────────┐◂
+│CART · 3 items · [W rule] ││ no staticbench home: there is no prod rule set                    │I
+│ [+ add to rule] [× clear]││ / filter: type to list only the rules that hold the text (name, t…│n
+│STRINGS · 2               ││IN PROGRESS · 1 · not in the library until saved (S)               │s
+│ [N of] F-0001 $s1 = "krn…││ ● MAL_Win_5057250e · fixture.dll  lint ✓ 1 to look at  … [× close]│p
+│   ascii+wide  nocase     ││↕─ MAL_Win_5057250e in progress · fixture.dll ─────────────────────│e
+│   xor  base64            ││ near-miss 0 malware, 0 goodware hit at least half the patterns    │c
+│ [N of] F-0002 $h1 = { 6B…││ atoms     ⚠ $h1: best atom 00000000 is common (common_atom)       │t
+│CONDITIONS · 1            ││ overlap   1.00 w/ prod/Old (1 shared, +0 ours, +0 theirs) ⚠       │o
+│ [cond] F-0003 pe.imphash…││            redundant                                              │r
+│                          ││ goal      ✓ fp_files == 0 (0)                                     ││
+│                          ││ verdict   PASS · P publishes                                      ││
+│                          ││           matches this sample and 3 of 10 malware, no goodware:   ││
+│                          ││            it finds more than its reference                       ││
+│                          ││ TP FILES · 3 (first 1)                                            ┃│
+│                          ││  malw aa0100000000…  pe                              [+ref] [open]┃│
+└──────────────────────────┘└───────────────────────────────────────────────────────────────────┘│
+ RULE TEST  T run/cancel test  enter open sample  w r add as reference              ▾ all actions
+ Cart 3: $s1 krnl32.dll, $h1 6B726E6C…, imphash │ [:] palette  [ctrl+k] jump
+ NORMAL  Rules │ wizard test tp aa0100000000 │ test: PASS · TP 3 · FP 0 · near-miss 0 · 0s │ them…

@@ -1,0 +1,48 @@
+ fixture.dll × │ PE32+ │ x86-64 │ 22 KB
+ ◂ Back  Fwd ▸  History │ Open… │ Status !  Analysis  Rules  Agent  Queue  ⚙ │ ? Keys  Explain  Ask
+┌─ Evidence ───────────────┐┌─ Hex │ Strings │ Structures │ Functions │ Dis │ Xrefs ┃ compare Common │ Diff ─────────────────────────┐┌─ Inspector ────────────┐
+│/ search: type to find    ││fixture.dll › 0x0+8                                                                                     ││THIS FILE ──────────────│
+│YARA-X  [all]            3││/ search: type to find                                                                                  ││name fixture.dll        │
+│ SB_Condition        0m 0g││native parsers + module features                                                                mal/good││folder /samples         │
+│ SB_Loader           5m 0g││▾ PE32+ x86_64                                                                                          ││size                    │
+│ SB_Stale          ~12m 0g││    entry       0x140001000  file offset 0x400                                                  !  9m 2g││ 22 KB (23,040 bytes)   │
+│CAPA  [all]              0││    image base  0x140000000                                                                     ! 11m 0g││format PE32+            │
+│ capa: not enabled        ││    overlay     0x4e00       3 KB                                                                       ││sha256                  │
+│FEATURES  [all]         75││    headers     0x0          1 KB                                                                       ││ c40eeb50b7c4b24532a011a│
+│ features: YARA-X modules…││  ▾ sections (5)  perm  entropy  offset   size                                                          ││ 727214b1e375c444e17b974│
+│ base_of_code 4096  15m 0g││      .text       r-x       5.5   0x400   8 KB                                                  ! 33m 6g││ dc3002f26ee7ffb9a0     │
+│ chr 34             17m 0g││      .rdata      r--       7.3  0x2400   1 KB                                                  !  9m 0g││EVIDENCE ───────────────│
+│ checksum 0          7m 0g││      .ndata      r--       8.0  0x2a00   8 KB                                                  ! 27m 0g││none selected: click a  │
+│ data_dir.size 0    32m 3g││      .pdata      r--       0.4  0x4a00  512 B                                                  !  4m 0g││row in Evidence, or n   │
+│ data_dir.size 60   38m 0g││      .xdata      r--       0.1  0x4c00  512 B                                                  ! 11m 3g││                        │
+│ dll_chr 33120       8m 0g││  ▸ hashes (15)                                                                                         ││                        │
+│ entry_point 1024    9m 2g││  ▸ features (66)                                                                                       ││                        │
+│ …y_point_raw 4096  14m 0g││  ▾ Found in the bytes (9)            offset   size  selections, constants, tables and carved objects: …││                        │
+│ …le_alignment 512  14m 1g││      selection F-0001                   0x0    8 B                                                     ││                        │
+│ image_base 536…20  11m 0g││      constant TEA/RC5 golden ratio    0x4ce    4 B                                                     ││                        │
+│ image_ver.major 0   6m 0g││      constant ror13(LoadLibraryA)     0x4d3    4 B                                                     ││                        │
+│ image_ver.minor 0  35m 1g││      constant FNV-1 32 offset basis   0x4d8    4 B                                                     ││                        │
+│ +63 more                 ││      constant MurmurHash2 m           0x5c9    4 B                                                     ││                        │
+│STRINGS  [all]          62││      constant AES S-box              0x2400  256 B                                                     ││                        │
+│ "cmd.exe /c whoami"      ││      constant CRC32 table            0x2500   1 KB                                                     ││                        │
+│ "VirtualAlloc"           ││    ▾ carved (2)       offset  size  not indexed · X opens one as a derived buffer                      ││                        │
+│ "kernel32"               ││        overlay: data  0x4e00  3 KB                                                                     ││                        │
+│ "secret!"                ││        PE32 x86       0x5000  2 KB                                                                     ││                        │
+│ ".text"                  ││                                                                                                        ││                        │
+│ "`.rdata"                ││                                                                                                        ││                        │
+│ "@.ndata"                ││                                                                                                        ││                        │
+│ "@.pdata"                ││                                                                                                        ││                        │
+│ +54 more                 ││                                                                                                        ││                        │
+│                          ││                                                                                                        ││                        │
+│                          ││                                                                                                        ││                        │
+│                          ││                                                                                                        ││                        │
+│                          ││                                                                                                        ││                        │
+│                          ││                                                                                                        ││                        │
+│                          ││                                                                                                        ││                        │
+│                          ││                                                                                                        ││                        │
+│                          ││                                                                                                        ││                        │
+│                          ││                                                                                                        ││pivot: no index (static…│
+└──────────────────────────┘└────────────────────────────────────────────────────────────────────────────────────────────────────────┘└────────────────────────┘
+ SECTION  space fold/unfold  / search                                                                                                             ▾ all actions
+ Cart 1: $h1 4D5A0000… │ [:] palette  [ctrl+k] jump
+ VISUAL  Structures │ PE32+ x86_64 │ theme mono

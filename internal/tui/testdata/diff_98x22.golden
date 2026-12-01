@@ -1,0 +1,22 @@
+ fixture.dll × │ PE32+ │ x86-64 │ 24 KB
+ ◂ Back  Fwd ▸ │ Open… │ Status !  Analysis  Rules  Agent  Queue  ⚙ │ ? Keys  Explain  Ask ›1
+┌─ Evidence ───────────────┐┌─ Hex│Str│Struct│Fns│Dis│Xr┃Com│Diff ─────┐┌─ Inspector ────────────┐
+│/ search: type to find    ┃│fixture.dll › 0x0                         ││THIS FILE ──────────────│
+│YARA-X  [all]            3┃│Piv▸Com▸Diff [common][diff][clear]        ││name fixture.dll        │
+│ SB_Condition        0m 0g┃│/ search: type to find                    ││folder /samples         │
+│ SB_Loader           5m 0g┃│diff  A 4eb2…1bd6 (this)  ↔  B 7e88…95da …┃│size                    │
+│ SB_Stale          ~12m 0g┃│ all 323  A only 23  B only 50  both 240  ││ 24 KB (24,576 bytes)   │
+│CAPA  [all]              0┃│ ▾ SUMMARY                                ││format PE32+            │
+│ capa: not enabled        ││▸  size          both 24,576 bytes        ││sha256                  │
+│FEATURES  [all]        141││   code          .text: 1 function change…││ 4eb202be4591e63d245bd30│
+│ features: YARA-X modules…││   imports       2 only in A, 2 only in B…││ 6e09bcf4c424afcf608f3a9│
+│ base_of_code 4096  15m 0g││   strings       9 only in A, 34 only in …││ 8d7f6a164bcb201bd6     │
+│ chr 34             17m 0g││ ▾ SECTIONS  11                           ││EVIDENCE ───────────────│
+│ checksum 0          7m 0g││ ~ ▸ .text            3 changes · 28 byte…││none selected: click a  │
+│ data_dir.size 0    32m 3g││ ~ ▸ .rdata           2 changes · 17 byte…││row in Evidence, or n   │
+│ data_dir.size 24   28m 0g││ ~ ▸ .data            3 changes · 46 byte…││                        │
+│↓ STRINGS 237             ││ =   .const           identical  A 0x3e00…││pivot: no index (static…│
+└──────────────────────────┘└──────────────────────────────────────────┘└────────────────────────┘
+ DIFF  space fold/unfold  enter go to it  ] d next change  t A / B / both  O open B ▾ all actions
+ Cart 0 │ [:] palette  [ctrl+k] jump
+ NORMAL  Diff │ line 2/335 · all │ theme mono

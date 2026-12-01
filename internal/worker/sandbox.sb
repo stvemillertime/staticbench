@@ -1,0 +1,40 @@
+;; The scan worker's sandbox on macOS (ADR 0005). sandbox-exec runs
+;; `staticbench worker` under it; what the worker starts (yr dump, on a
+;; build without the YARA-X fork) is under it too.
+;;
+;; Everything is refused but what is allowed here. The worker is given
+;; its samples and rules as descriptors, so it opens no file of the
+;; analyst's.
+;;
+;; Parameters (sandbox-exec -D): TMP, the worker's own folder; BIN, the
+;; worker's program; YR, the yr program ("/nonexistent" without one).
+;; sandbox_darwin.go adds after this text: the folders above those three
+;; (their names and dates only, to walk down to them), and each library
+;; the program has loaded from outside the system (the YARA-X C library,
+;; on a build that links it dynamically).
+(version 1)
+(deny default)
+
+;; What any program needs to start: the system's libraries and dyld's
+;; cache, /dev/null, /dev/urandom, sysctl reads, the log service. Apple's
+;; own list, so it follows the macOS it runs on.
+(import "system.sb")
+
+;; No network of any kind, whatever the import allowed (the log socket).
+;; The host's socket and pipes were made before the sandbox and are not
+;; network operations.
+(deny network*)
+
+;; The worker and yr, and nothing else, can be run.
+(allow process-fork)
+(allow process-exec file-read* file-map-executable
+  (literal (param "BIN"))
+  (literal (param "YR")))
+(allow signal process-info* (target same-sandbox))
+
+;; Its own folder is all it reads and writes besides.
+(allow file-read* file-write* (subpath (param "TMP")))
+
+;; yr dump is given a sample on its standard input and told to read
+;; /dev/stdin, a link to /dev/fd/0: it may see where the link goes.
+(allow file-read-metadata (literal "/dev/stdin"))

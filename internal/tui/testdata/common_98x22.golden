@@ -1,0 +1,22 @@
+ fixture.dll × │ PE32+ │ x86-64 │ 2 KB
+ ◂ Back  Fwd ▸ │ Open… │ Status !  Analysis  Rules  Agent  Queue  ⚙ │ ? Keys  Explain  Ask ›1
+┌─ Evidence ───────────────┐┌─ Hex│Str│Struct│Fns│Dis│Xr┃Common│Diff ──┐┌─ Inspector ────────────┐
+│/ search: type to find    ┃│fixture.dll › SB_Loader › $s1 › 0x408     ││yara:prod/SB_Loader     │
+│YARA-X  [all]            3┃│Piv▸Common▸Diff [common][diff][clear]     ││PREVALENCE ─────────────│
+│ SB_Condition        0m 0g┃│/ search: type to find                    ││mal  5 / 50,000         │
+│ SB_Loader           5m 0g┃│commonality  4 selected · 24 rows · goodw…┃│good 0 / 50,000         │
+│ SB_Stale          ~12m 0g┃│     score cover  good item               ┃│MATCHES 2 ──────────────│
+│CAPA  [all]              0┃│ [x] 1.00  4/4    0    string "Global\\{4…┃│▸$s1 1/2 @0x408 +10     │
+│ capa: not enabled        ││ [ ] 1.00  4/4    0    string "sbksa: sch…┃│PIVOT ──────────────────│
+│FEATURES  [all]         69││▸[x] 1.00  4/4    0    string "\\\\.\\pip…┃│[pinned] 5 mal / 0 good ┃
+│ features: YARA-X modules…││ [ ] 0.90  4/4    0    feature sb.pe.rich…││ yara:prod/SB_Loader    ┃
+│ base_of_code 4096  15m 0g││ [ ] 0.87  4/4    0    string "CreateName…││     sha256    pol      │
+│ chr 8226           14m 0g││ [ ] 0.80  4/4    0    rule prod/MAL_Win_…││▸[x] 8177…15a1 mal      │
+│ checksum 0          7m 0g││ [ ] 0.75  3/4    0    string "sbdrift: b…││ 2024-04-10 00:00:00 UTC│
+│ data_dir.size 0    32m 3g││ [ ] 0.74  4/4    0    string "CreateMute…││ [x] 78d2…0200 mal      │
+│ data_dir.size 24   28m 0g││ [ ] 0.74  4/4    0    string "kernel32.d…││ 2024-03-02 00:00:00 UTC│
+│↓ STRINGS 13              ││ [ ] 0.52  4/4    0    hex {53 48 31 DB 4…││                        │
+└──────────────────────────┘└──────────────────────────────────────────┘└────────────────────────┘
+ SHARED ITEM  space tick  a tick all  c ticked → cart  W rule wizard  p pivot       ▾ all actions
+ Cart 0 │ [:] palette  [ctrl+k] jump
+ NORMAL  Common │ row 3/24 · string in 4 of 4 · 2 marked │ theme mono

@@ -1,0 +1,22 @@
+ fixture.dll × │ PE32+ │ x86-64 │ 2 KB
+ ◂ Back  Fwd ▸ │ Open… │ Status !  Analysis  Rules  Agent  Queue  ⚙ │ ? Keys  Explain  Ask ›1
+┌─ Rules ────────────────────────────────────────────────────────────────────────────────────────┐
+│ no staticbench home: there is no prod rule set                                                 │
+│ / filter: type to list only the rules that hold the text (name, tags, author, the rule's text) │
+│IN PROGRESS · 1 · not in the library until saved (S)                                            │
+│ ● MAL_Win_5057250e · fixture.dll  lint ✓ 1 to look at  test fail                      [× close]│
+│↕─ MAL_Win_5057250e in progress · fixture.dll ──────────────────────────────────────────────────│
+│ [i type in it] [T test] [S save] [P publish] [+ A/B] [× close]                                 ┃
+│ ▸ CONDITION 3 of the cart's 3 items · [feature-anchor] · [show the tuning]                     ┃
+│RULE · 20 lines · [i type in it] [clear]                                                        │
+│  1  rule MAL_Win_5057250e                                                                      │
+│  2  {                                                                                          │
+│  3      meta:                                                                                  │
+│  4          author = "sm"                                                                      │
+│  5          date = "1970-01-12"                                                                │
+│  6          version = 1                                                                        │
+│  7          reference_sha256 = "5057250eb095054df7ff7bff64ae04fc88edb52bf6714cef9ed0f353f981f1 │
+└────────────────────────────────────────────────────────────────────────────────────────────────┘
+ RULE TEXT  T test on both corpora  ] t next template  ] n need one more  P publish ▾ all actions
+ Cart 3: $s1 krnl32.dll, $h1 6B726E6C…, imphash │ [:] palette  [ctrl+k] jump
+ NORMAL  Rules │ wizard │ zoom │ zoomed Rules (z restores) │ theme mono

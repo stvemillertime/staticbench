@@ -1,0 +1,48 @@
+ fixture.dll × │ PE32+ │ x86-64 │ 2 KB
+ ◂ Back  Fwd ▸  History │ Open… │ Status !  Analysis  Rules  Agent  Queue  ⚙ │ ? Keys  Explain  Ask
+┌─ Evidence ───────────────┐┌─ Hex │ Strings │ Structures │ Functions │ Dis │ Xrefs ┃ compare Common │ Diff ─────────────────────────┐┌─ Inspector ────────────┐
+│/ search: type to find    ││fixture.dll › pe.timestamp=1708012345 › 0x0                                                             ││THIS FILE ──────────────│
+│FEATURES  [all]         69││/┌─ pivot on 2024-02-15 15:52:25 UTC ─────────┐                                                         ││name fixture.dll        │
+│ image_ver.major 0   6m 0g││o│ EVIDENCE                                │  │c 0d 0e 0f  ascii                                        ┃│folder /samples         │
+│ image_ver.minor 0  35m 1g││0│ ▸This exact second, in any field      = │  │0 00 00 00  MZ..............                             ┃│EVIDENCE ───────────────│
+│ imphash ea967…fa12 29m 0g││0│  Within 24 hours of it, in any field  ~ │  │0 00 00 00  ................                             ┃│ feature  sb.pe · pe.ti…│
+│ imp.fn.name           2 ▸││0│  The same month, in this field          │  │0 00 00 00  ................                             ┃│feature:pe.timestamp=20…│
+│ imp.lib_name ke…ll 38m 1g││0├────────────────────────────────────────────┤0 00 00 00  ................                             ┃│value 1708012345        │
+│ imports               2 ▸││0│                                            │0 00 00 00  ................                             ┃│time                    │
+│ link_ver.major 14  26m 2g││0└────────────────────────────────────────────┘0 00 00 00  ................                             ┃│ 2024-02-15 15:52:25 UTC│
+│ link_ver.minor 0   12m 0g┃│00000060 00 00 00 00 00 00 00 00  00 00 00 00 00 00 00 00  ................                             ┃│unix                    │
+│ loader_flags 0      3m 4g┃│00000070 00 00 00 00 00 00 00 00  00 00 00 00 00 00 00 00  ................                             ┃│ 1708012345 · 0x65ce3339│
+│ machine MACHI…MD64 29m 0g┃│00000080 50 45 00 00 64 86 03 00  39 33 ce 65 00 00 00 00  PE..d...93.e....                             ┃│PREVALENCE ─────────────│
+│ n_rva_and_sizes 16 16m 0g┃│00000090 00 00 00 00 f0 00 22 20  0b 02 0e 00 00 02 00 00  ......" ........                             ┃│mal  35 / 50,000        │
+│ n_sections 3       14m 0g┃│000000a0 00 04 00 00 00 00 00 00  00 10 00 00 00 10 00 00  ................                             ││good 2 / 50,000         │
+│ n_symbols 0         0m 4g┃│000000b0 00 00 00 80 01 00 00 00  00 10 00 00 00 02 00 00  ................                             ││TIME PIVOTS (p) ────────│
+│ opthdr_magic IM…IC 37m 6g┃│000000c0 06 00 00 00 00 00 00 00  06 00 00 00 00 00 00 00  ................                             ││exact 2 samples         │
+│ os_ver.major 6     21m 4g┃│000000d0 00 40 00 00 00 02 00 00  00 00 00 00 03 00 60 81  .@............`.                             ││±24h 4 samples          │
+│ os_ver.minor 0     15m 0g┃│000000e0 00 00 10 00 00 00 00 00  00 10 00 00 00 00 00 00  ................                             ││same month 37 samples   │
+│ …on_alignment 4096 11m 8g┃│000000f0 00 00 10 00 00 00 00 00  00 10 00 00 00 00 00 00  ................                             ││MATCHES 1 ──────────────│
+│ sec.characteristics   3 ▸┃│00000100 00 00 00 00 10 00 00 00  00 00 00 00 00 00 00 00  ................                             ││ TimeDateStamp 1/1 @0x8…│
+│ sec.full_name         3 ▸┃│00000110 00 30 00 00 28 00 00 00  00 00 00 00 00 00 00 00  .0..(...........                             ││META ───────────────────│
+│ sec.name              3 ▸┃│00000120 00 00 00 00 00 00 00 00  00 00 00 00 00 00 00 00  ................                             ││path=pe.timestamp       │
+│ ….n_line_numbers 0 24m 0g┃│00000130 00 00 00 00 00 00 00 00  00 00 00 00 00 00 00 00  ................                             ││sb=sb.pe.timestamp      │
+│ …c.n_relocations 0 38m 0g┃│00000140 00 00 00 00 00 00 00 00  00 00 00 00 00 00 00 00  ................                             ││PIVOT ──────────────────│
+│ …raw_data_size 512  7m 0g┃│00000150 00 00 00 00 00 00 00 00  00 00 00 00 00 00 00 00  ................                             ││[pin] 35 mal / 2 good   │
+│ sec.virtual_size      3 ▸┃│00000160 00 00 00 00 00 00 00 00  40 30 00 00 18 00 00 00  ........@0......                             ││ feature:pe.timestamp=2…│
+│ size_of_code 512    9m 2g┃│00000170 00 00 00 00 00 00 00 00  00 00 00 00 00 00 00 00  ................                             ││     sha256    pol      │
+│ size_headers 512   18m 4g┃│00000180 00 00 00 00 00 00 00 00  2e 74 65 78 74 00 00 00  .........text...                             ││ no corpus sample carri…│
+│ …_heap_commit 4096 11m 0g┃│00000190 00 01 00 00 00 10 00 00  00 02 00 00 00 02 00 00  ................                             ││                        │
+│ …heap_reserve 104… 21m 4g┃│000001a0 00 00 00 00 00 00 00 00  00 00 00 00 20 00 00 60  ............ ..`                             ││                        │
+│ size_of_image 163…  5m 0g┃│000001b0 2e 72 64 61 74 61 00 00  c6 00 00 00 00 20 00 00  .rdata....... ..                             ││                        │
+│ …ialized_data 1024 18m 0g┃│000001c0 00 02 00 00 00 04 00 00  00 00 00 00 00 00 00 00  ................                             ││                        │
+│ …_optional_hdr 240 16m 8g││000001d0 00 00 00 00 40 00 00 40  2e 69 64 61 74 61 00 00  ....@..@.idata..                             ││                        │
+│ …stack_commit 4096  2m 2g││000001e0 85 00 00 00 00 30 00 00  00 02 00 00 00 06 00 00  .....0..........                             ││                        │
+│ …tack_reserve 104… 26m 8g││000001f0 00 00 00 00 00 00 00 00  00 00 00 00 40 00 00 c0  ............@...                             ││                        │
+│ …nitialized_data 0 31m 4g││00000200 cc cc cc cc cc cc cc cc  07 00 00 00 00 00 00 00  ................                             ││                        │
+│ subsystem SUBS…CUI 17m 2g││00000210 cc cc cc cc cc cc cc cc  07 00 00 00 00 00 00 00  ................                             ││                        │
+│ subs_ver.major 6    3m 0g││00000220 cc cc cc cc cc cc cc cc  07 00 00 00 00 00 00 00  ................                             ││                        │
+│ subs_ver.minor 0   11m 0g││00000230 cc cc cc cc cc cc cc cc  07 00 00 00 00 00 00 00  ................                             ││                        │
+│ times… 2024-02-15… 35m 2g││00000240 cc cc cc cc cc cc cc cc  07 00 00 00 00 00 00 00  ................                             ││                        │
+│↓ STRINGS 13              ││00000250 cc cc cc cc cc cc cc cc  07 00 00 00 00 00 00 00  ................                             ││                        │
+└──────────────────────────┘└────────────────────────────────────────────────────────────────────────────────────────────────────────┘└────────────────────────┘
+ BYTES  v select  c add to cart  g F disassemble  / search                                                                                        ▾ all actions
+ Cart 0 │ [:] palette  [ctrl+k] jump
+ NORMAL  Hex │ 0x0 │ pivot on 2024-02-15 15:52:25 UTC: the exact second, within 24 hours, or the same month │ theme mono

@@ -1,0 +1,22 @@
+ 1 fixture.dll ×│2 second.exe × │ PE32 │ x86 │ 2 KB
+ ◂ Back  Fwd ▸ │ Open… │ Status !  Analysis  Rules  Agent  Queue  ⚙ │ ? Keys  Explain  Ask ›1
+┌─ Evidence ───────────────┐┌─ Hex│Str│Struct│Fns│Dis│Xr┃Com│Diff ─────┐┌─ Inspector ────────────┐
+│/ search: type to find    ││second.exe › 0x0                          ││THIS FILE ──────────────│
+│STRINGS  [all]           6││/ search: text, or bytes as {4d 5a}       ││name second.exe         │
+│ ".text"                  ││offset   00 01 02 03 04 05 06 07  ascii   ┃│folder /samples         │
+│ "`.data"                 ││00000000 4d 5a 00 00 00 00 00 00  MZ......││size 2 KB (2,048 bytes) │
+│┌─ History · 5 of 6 ────────────────────────────────── Enter jumps · click a row · Esc closes ─┐│
+││     1  5057…f16a fixture.dll  Hex  0x0                                                       ││
+││     2  5057…f16a fixture.dll  Hex  0x0    yara:prod/SB_Condition                             ││
+││     3  5057…f16a fixture.dll  Hex  0x408  yara:prod/SB_Loader                                ││
+││     4  5057…f16a fixture.dll  Hex  0x100  yara:prod/SB_Loader                                ││
+││ ▸   5  f7f7…f24f second.exe   Hex  0x0                                                       ││
+││     6  f7f7…f24f second.exe   Hex  0x20                                                      ││
+│└─────────────────────────────────────────────────────────────────────────────────── j/k move ─┘│
+│                          ││00000048 00 00 00 00 00 00 00 00  ........││                        │
+│                          ││00000050 00 00 00 00 00 00 00 00  ........││                        │
+│                          ││00000058 00 00 00 00 00 00 00 00  ........││pivot: no index (static…│
+└──────────────────────────┘└──────────────────────────────────────────┘└────────────────────────┘
+ BYTES  v select  c add to cart  g F disassemble  / search                          ▾ all actions
+ Cart 0 │ [:] palette  [ctrl+k] jump
+ NORMAL  Hex │ 0x0 │ theme mono

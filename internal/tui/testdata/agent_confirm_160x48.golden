@@ -1,0 +1,48 @@
+ fixture.dll × │ PE32+ │ x86-64 │ 2 KB
+ ◂ Back  Fwd ▸  History │ Open… │ Status !  Analysis  Rules  Agent  Queue  ⚙ │ ? Keys  Explain  Ask
+┌─ Evidence ───────────────┐┌─ Agent ────────────────────────────────────────────────────────────────────────────────────────────────┐┌─ Inspector ────────────┐
+│/ search: type to find    ││AGENT  claude · model the CLI's own · every tool off                                                    ││THIS FILE ──────────────│
+│STRINGS  [all]          13││  space folds a card · / filters · ] q next thread · Q asks about what is under the cursor              ││name fixture.dll        │
+│ ".text"                  ││█  string ".text"  string:4a82dd265b2c…                                                                 ││folder /samples         │
+│ "`.rdata"                ││                                                                                                        ││EVIDENCE ───────────────│
+│ "@.idata"                ││█▾ READY TO SEND  nothing has gone out yet                                                              ││ string  ascii · static │
+│ "krnl32.dll"             ││▌ claude · model the CLI's own · to the CLI's remote model                                              ││string:4a82dd265b2ca94a…│
+│ "GetProcAddress"         ││▌ sample 5057250eb095054df7ff7bff64ae04fc88edb52bf6714cef9ed0f353f981f16a                               ││value .text             │
+│ "Global\{4F1C-77A2}"     ││▌ string ".text" · 5 sample bytes in the packet                                                         ││PREVALENCE ─────────────│
+│ "cmd.exe /c %s"          ││▌ sample content goes only inside fenced data blocks · ui.toml llm_confirm: first                       ││chaff: no build (static…│
+│ "http://203.0.113.7/gate…││▌ [send] [cancel]                                                                                       ││MATCHES 1 ──────────────│
+│ "SOFTWARE\Microsoft\Wpad…││                                                                                                        ││ ascii 1/1 @0x188 +5    │
+│ "stager.dll"             ││                                                                                                        ││META ───────────────────│
+│ "VirtualAlloc"           ││                                                                                                        ││encoding=ascii          │
+│ "LoadLibraryA"           ││                                                                                                        ││type=static             │
+│ "kernel32.dll"           ││                                                                                                        ││                        │
+│                          ││                                                                                                        ││                        │
+│                          ││                                                                                                        ││                        │
+│                          ││                                                                                                        ││                        │
+│                          ││                                                                                                        ││                        │
+│                          ││                                                                                                        ││                        │
+│                          ││                                                                                                        ││                        │
+│                          ││                                                                                                        ││                        │
+│                          ││                                                                                                        ││                        │
+│                          ││                                                                                                        ││                        │
+│                          ││                                                                                                        ││                        │
+│                          ││                                                                                                        ││                        │
+│                          ││                                                                                                        ││                        │
+│                          ││                                                                                                        ││                        │
+│                          ││                                                                                                        ││                        │
+│                          ││                                                                                                        ││                        │
+│                          ││                                                                                                        ││                        │
+│                          ││                                                                                                        ││                        │
+│                          ││                                                                                                        ││                        │
+│                          ││                                                                                                        ││                        │
+│                          ││                                                                                                        ││                        │
+│                          ││                                                                                                        ││                        │
+│                          ││                                                                                                        ││                        │
+│                          ││                                                                                                        ││                        │
+│                          ││                                                                                                        ││                        │
+│                          ││                                                                                                        ││                        │
+│                          ││                                                                                                        ││pivot: no index (static…│
+└──────────────────────────┘└────────────────────────────────────────────────────────────────────────────────────────────────────────┘└────────────────────────┘
+ AGENT  enter do it  c cart  q c challenge  q r reject  q a accept  q f follow up  q k keep  q w use it  q i install draft                        ▾ all actions
+ Cart 0 │ [:] palette  [ctrl+k] jump
+ NORMAL  Agent │ agent │ agent: what goes out is on the Agent page · q s sends · q x cancels │ theme mono

@@ -1,0 +1,48 @@
+ fixture.dll × │ PE32+ │ x86-64 │ 2 KB
+ ◂ Back  Fwd ▸  History │ Open… │ Status !  Analysis  Rules  Agent  Queue  ⚙ │ ? Keys  Explain  Ask
+┌─ Evidence ───────────────┐┌─ Hex │ Strings │ Structures │ Functions │ Dis │ Xrefs ┃ compare Common │ Diff ─────────────────────────┐┌─ Inspector ────────────┐
+│/ search: type to find    ││fixture.dll › pe.image_base=6442450944 › 0x0                                                            ││THIS FILE ──────────────│
+│YARA-X  [all]            3││/ search: type to find                                                                                  ││name fixture.dll        │
+│ SB_Condition        0m 0g││native parsers + module features                                                                mal/good││folder /samples         │
+│ SB_Loader           5m 0g││▾ PE32+ x86_64                                                                                          ││EVIDENCE ───────────────│
+│ SB_Stale          ~12m 0g││    entry       0x180001000  file offset 0x200                                                  ! 20m 0g││ feature  sb.pe · pe.im…│
+│CAPA  [all]              0││    image base  0x180000000                                                                     ! 30m 0g││feature:pe.image_base=6…│
+│ capa: not enabled        ││    headers     0x0          512 B                                                                      ││value 6442450944        │
+│FEATURES  [all]         69││  ▾ sections (3)  perm  entropy  offset   size                                                          ││PREVALENCE ─────────────│
+│ features: YARA-X modules…││      .text       r-x       1.0   0x200  512 B                                                  ! 33m 6g││mal  30 / 50,000        │
+│ base_of_code 4096  15m 0g││      .rdata      r--       2.0   0x400  512 B                                                  !  9m 0g││good 0 / 50,000         │
+│ chr 8226           14m 0g││      .idata      rw-       0.9   0x600  512 B                                                  ! 19m 0g││MATCHES 1 ──────────────│
+│ checksum 0          7m 0g││  ▾ imports (1 libs, 2 fns)                                                                             ││ ImageBase 1/1 @0xb0 +8 │
+│ data_dir.size 0    32m 3g││    ▾ kernel32.dll  2 fns                                                                       ! 38m 1g││META ───────────────────│
+│ data_dir.size 24   28m 0g││        VirtualAlloc                                                                            !  2m 0g││path=pe.image_base      │
+│ data_dir.size 40   14m 0g││        LoadLibraryA                                                                            ! 22m 2g││sb=sb.pe.image_base     │
+│ dll_chr 33120       8m 0g││  ▸ hashes (10)                                                                                         ││                        │
+│ entry_point 512    20m 0g││  ▸ features (63)                                                                                       ││                        │
+│ …y_point_raw 4096  14m 0g││                                                                                                        ││                        │
+│ …le_alignment 512  14m 1g││                                                                                                        ││                        │
+│ image_base 644…44  30m 0g││                                                                                                        ││                        │
+│ image_ver.major 0   6m 0g││                                                                                                        ││                        │
+│ +57 more                 ││                                                                                                        ││                        │
+│STRINGS  [all]          13││                                                                                                        ││                        │
+│ ".text"                  ││                                                                                                        ││                        │
+│ "`.rdata"                ││                                                                                                        ││                        │
+│ "@.idata"                ││                                                                                                        ││                        │
+│ "krnl32.dll"             ││                                                                                                        ││                        │
+│ "GetProcAddress"         ││                                                                                                        ││                        │
+│ "Global\{4F1C-77A2}"     ││                                                                                                        ││                        │
+│ "cmd.exe /c %s"          ││                                                                                                        ││                        │
+│ "http://203.0.113.7/gate…││                                                                                                        ││                        │
+│ +5 more                  ││                                                                                                        ││                        │
+│                          ││                                                                                                        ││                        │
+│                          ││                                                                                                        ││                        │
+│                          ││                                                                                                        ││                        │
+│                          ││                                                                                                        ││                        │
+│                          ││                                                                                                        ││                        │
+│                          ││                                                                                                        ││                        │
+│                          ││                                                                                                        ││                        │
+│                          ││                                                                                                        ││                        │
+│                          ││                                                                                                        ││pivot: no index (static…│
+└──────────────────────────┘└────────────────────────────────────────────────────────────────────────────────────────────────────────┘└────────────────────────┘
+ EVIDENCE  enter go to it  space mark  c add to cart  / search  tab next match  g F disassemble  y copy as yara-x                                 ▾ all actions
+ Cart 0 │ [:] palette  [ctrl+k] jump
+ NORMAL  Structures │ image base 0x180000000 │ theme mono

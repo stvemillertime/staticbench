@@ -1,0 +1,48 @@
+ fixture.dll × │ PE32+ │ x86-64 │ 4 KB
+ ◂ Back  Fwd ▸  History │ Open… │ Status !  Analysis  Rules  Agent  Queue  ⚙ │ ? Keys  Explain  Ask
+┌─ Evidence ───────────────┐┌─ Hex │ Strings │ Structures │ Functions │ Dis │ Xrefs ┃ compare Common │ Diff ─────────────────────────┐┌─ Inspector ────────────┐
+│/ search: type to find    ││fixture.dll › 0x0                                                                                       ││THIS FILE ──────────────│
+│YARA-X  [all]            3││/ search: type to find                                                                                  ││name fixture.dll        │
+│ SB_Condition        0m 0g││functions  [sort: score]  4 · 3 score · no chaff build                                                  ││folder /samples         │
+│ SB_Loader           5m 0g││ score function              src      rare  str  imp  why                                               ││size 4 KB (4,608 bytes) │
+│ SB_Stale          ~12m 0g││▸ 24.0 entry                .pdata      5    5    2  5 rare str · InternetOpenA, VirtualAllocEx         ││format PE32+            │
+│CAPA  [all]              0││   7.0 sub_1400010c0        .pdata      1    1    1  1 rare str · GetProcAddress                        ││sha256                  │
+│ capa: not enabled        ││   0.5 sub_140001060        .pdata      ·    0    1                                                     ││ a95ec522840f093d246ac43│
+│FEATURES  [all]         97││     · sub_1400010a0        .pdata      ·    0    1  thunk                                              ││ 7d4a4891a8243f46f8f6ec3│
+│ features: YARA-X modules…││                                                                                                        ││ ea5fbfd9ad8c865177     │
+│ base_of_code 4096  15m 0g││                                                                                                        ││EVIDENCE ───────────────│
+│ chr 34             17m 0g││                                                                                                        ││none selected: click a  │
+│ checksum 0          7m 0g││                                                                                                        ││row in Evidence, or n   │
+│ data_dir.size 0    32m 3g││                                                                                                        ││                        │
+│ data_dir.size 16   27m 0g││                                                                                                        ││                        │
+│ data_dir.size 48   29m 0g││                                                                                                        ││                        │
+│ data_dir.size 60   38m 0g││                                                                                                        ││                        │
+│ dll_chr 33120       8m 0g││                                                                                                        ││                        │
+│ entry_point 1024    9m 2g││                                                                                                        ││                        │
+│ …y_point_raw 4096  14m 0g││                                                                                                        ││                        │
+│ …le_alignment 512  14m 1g││                                                                                                        ││                        │
+│ image_base 536…20  11m 0g││                                                                                                        ││                        │
+│ +85 more                 ││                                                                                                        ││                        │
+│STRINGS  [all]          19││                                                                                                        ││                        │
+│ ".text"                  ││                                                                                                        ││                        │
+│ "`.rdata"                ││                                                                                                        ││                        │
+│ "@.data"                 ││                                                                                                        ││                        │
+│ ".pdata"                 ││                                                                                                        ││                        │
+│ "@.xdata"                ││                                                                                                        ││                        │
+│ "@.idata"                ││── neighborhood of entry ───────────────────────────────────────────────────────────────────────────────││                        │
+│ ".reloc"                 ││  imp  WININET.dll!InternetOpenA net                                                                    ││                        │
+│ "http://gate.example/x.p…││  imp  KERNEL32.dll!VirtualAllocEx inject                                                               ││                        │
+│ +11 more                 ││  str  "http://gate.example/x.php" rare                                                                 ││                        │
+│                          ││  str  "Mozilla/4.0 (sbgen)" rare                                                                       ││                        │
+│                          ││  str  "cfg_alpha_1" rare (via table)                                                                   ││                        │
+│                          ││  str  "cfg_beta_22" rare (via table)                                                                   ││                        │
+│                          ││  str  "cfg_gamma_333" rare (via table)                                                                 ││                        │
+│                          ││  tab  strings[3] region                                                                                ││                        │
+│                          ││                                                                                                        ││                        │
+│                          ││                                                                                                        ││                        │
+│                          ││                                                                                                        ││                        │
+│                          ││                                                                                                        ││pivot: no index (static…│
+└──────────────────────────┘└────────────────────────────────────────────────────────────────────────────────────────────────────────┘└────────────────────────┘
+ FUNCTION  enter disassemble  g n add neighborhood to cart  s sort                                                                                ▾ all actions
+ Cart 0 │ [:] palette  [ctrl+k] jump
+ NORMAL  Functions │ fn 1/4 entry │ functions: 4, 3 score · ↵ opens one · g n adds its neighborhood to the cart · s sorts │ theme mono

@@ -1,0 +1,22 @@
+ fixture.dll × │ PE32+ │ x86-64 │ 2 KB
+ ◂ Back  Fwd ▸ │ Open… │ Status !  Analysis  Rules  Agent  Queue  ⚙ │ ? Keys  Explain  Ask ›1
+┌─ Evidence ───────────────┐┌─ Hex│Str│Struct│Fns│Dis│Xr┃Com│Diff ─────┐┌─ Inspector ────────────┐
+│/ search: type to find    ┃│fixture.dll › SB_Loader › $s1 › 0x408     ││folder /samples         │
+│YARA-X  [all]            3┃│/ search: text, or bytes as {4d 5a}       ││EVIDENCE ───────────────┃
+│ SB_Condition        0m 0g┃│offset   00 01 02 03 04 05 06 07  ascii   ││ yara  SB_Loader · prod ┃
+│ SB_Loader           5m 0g┃│000003e8 00 00 00 00 00 00 00 00  ........││yara:prod/SB_Loader     ┃
+│ SB_Stale          ~12m 0g┃│000003f0 00 00 00 00 00 00 00 00  ........││PREVALENCE ─────────────┃
+│CAPA  [all]              0┃│000003f8 00 00 00 00 00 00 00 00  ........││mal  5 / 50,000         ┃
+│ capa: not enabled        ││00000400 00 00 00 00 00 00 00 00  ........││good 0 / 50,000         │
+│FEATURES  [all]         69││00000408 6b 72 6e 6c 33 32 2e 64  krnl32.d││MATCHES 2 ──────────────│
+│ features: YARA-X modules…││00000410 6c 6c 00 00 00 00 47 65  ll....Ge┃│▸$s1 1/2 @0x408 +10     │
+│ base_of_code 4096  15m 0g││00000418 74 50 72 6f 63 41 64 64  tProcAdd││PIVOT ──────────────────│
+│ chr 8226           14m 0g││00000420 72 65 73 73 00 00 00 00  ress....││[pin] 5 mal / 0 good    │
+│ checksum 0          7m 0g││00000428 47 6c 6f 62 61 6c 5c 7b  Global\{││ yara:prod/SB_Loader    │
+│ data_dir.size 0    32m 3g││00000430 34 46 31 43 2d 37 37 41  4F1C-77A││     sha256    pol      │
+│ data_dir.size 24   28m 0g││00000438 32 7d 00 00 00 00 63 6d  2}....cm││▸[ ] 8177…15a1 mal      │
+│↓ STRINGS 13              ││00000440 64 2e 65 78 65 20 2f 63  d.exe /c││ 2024-04-10 00:00:00 UTC│
+└──────────────────────────┘└──────────────────────────────────────────┘└────────────────────────┘
+ BYTES  v select  c add to cart  g F disassemble  / search                          ▾ all actions
+ Cart 0 │ [:] palette  [ctrl+k] jump
+ NORMAL  Hex │ 0x408 │ match 1/2 @0x408 $s1 │ theme mono

@@ -1,0 +1,22 @@
+ fixture.dll × │ PE32+ │ x86-64 │ 2 KB
+ ◂ Back  Fwd ▸ │ Open… │ Status !  Analysis  Rules  Agent  Queue  ⚙ │ ? Keys  Explain  Ask ›1
+┌─ Evidence ───────────────┐┌─ Agent ──────────────────────────────────┐┌─ Inspector ────────────┐
+│/ search: type to find    ││AGENT  claude · model the CLI's own ·     ┃│THIS FILE ──────────────│
+│STRINGS  [all]          13││every tool off                            ┃│name fixture.dll        │
+│ ".text"                  ││  space folds a card · / filters · ] q    ┃│folder /samples         │
+│ "`.rdata"                ││  next thread · Q asks about what is      ┃│EVIDENCE ───────────────│
+│ "@.idata"                ││  under the cursor                        ┃│ string  ascii · static │
+│ "krnl32.dll"             ││█  string ".text"  string:4a82dd265b2c…   ┃│string:4a82dd265b2ca94a…│
+│ "GetProcAddress"         ││                                          ┃│value .text             │
+│ "Global\{4F1C-77A2}"     ││█▾ READY TO SEND  nothing has gone out yet┃│PREVALENCE ─────────────│
+│ "cmd.exe /c %s"          ││▌ claude · model the CLI's own · to the   ┃│chaff: no build (static…│
+│ "http://203.0.113.7/gate…││▌ CLI's remote model                      ┃│MATCHES 1 ──────────────│
+│ +5 more                  ││▌ sample                                  ┃│ ascii 1/1 @0x188 +5    │
+│                          ││▌ 5057250eb095054df7ff7bff64ae04fc88edb52b┃│META ───────────────────│
+│                          ││▌ f6714cef9ed0f353f981f16a                ││encoding=ascii          │
+│                          ││▌ string ".text" · 5 sample bytes in the  ││type=static             │
+│                          ││▌ packet                                  ││pivot: no index (static…│
+└──────────────────────────┘└──────────────────────────────────────────┘└────────────────────────┘
+ AGENT  enter do it  c cart  q c challenge  q r reject  q a accept  q f follow up   ▾ all actions
+ Cart 0 │ [:] palette  [ctrl+k] jump
+ NORMAL  Agent │ agent │ agent: what goes out is on the Agent page · q s sends · q x cancels │ th…

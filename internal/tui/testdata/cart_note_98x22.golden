@@ -1,0 +1,22 @@
+ fixture.dll × │ PE32+ │ x86-64 │ 2 KB
+ ◂ Back  Fwd ▸ │ Open… │ Status !  Analysis  Rules  Agent  Queue  ⚙ │ ? Keys  Explain  Ask ›1
+┌─ Evidence ───────────────┐┌─ Hex│Str│Struct│Fns│Dis│Xr┃Com│Diff ─────┐┌─ Inspector ────────────┐
+│/ search: type t┌─ F-0001 · feature:pe.base_of_code=4096 ──────────────────────┐E ──────────────┃
+│YARA-X  [all]   │▸ note     RC4 key schedule▏                                  │ture.dll        ┃
+│ SB_Condition   │  [enter] save  [esc] cancel                                  │samples         ┃
+│ SB_Loader      └──────────────────────────────────────────────────────────────┘ ───────────────┃
+│ SB_Stale          ~12m 0g┃│00000090 00 00 00 00 f0 00 22 20  ......" ││ feature  sb.pe · pe.ba…┃
+│CAPA  [all]              0┃│00000098 0b 02 0e 00 00 02 00 00  ........││feature:pe.base_of_code…┃
+│ capa: not enabled        ││000000a0 00 04 00 00 00 00 00 00  ........││value 4096              ┃
+│FEATURES  [all]         69││000000a8 00 10 00 00 00 10 00 00  ........││PREVALENCE ─────────────┃
+│ features: YARA-X modules…││000000b0 00 00 00 80 01 00 00 00  ........││mal  15 / 50,000        ┃
+│●base_of_code 4096  15m 0g││000000b8 00 10 00 00 00 02 00 00  ........││good 0 / 50,000         ┃
+│ chr 8226           14m 0g││000000c0 06 00 00 00 00 00 00 00  ........││MATCHES 1 ──────────────┃
+│ checksum 0          7m 0g││000000c8 06 00 00 00 00 00 00 00  ........││▸BaseOfCode 1/1 @0xac +4│
+│ data_dir.size 0    32m 3g││000000d0 00 40 00 00 00 02 00 00  .@......││CART 1 ─────────────────│
+│ data_dir.size 24   28m 0g││000000d8 00 00 00 00 03 00 60 81  ......`.││F-0001                  │
+│↓ STRINGS 13              ││000000e0 00 00 10 00 00 00 00 00  ........││pivot: no index (static…│
+└──────────────────────────┘└──────────────────────────────────────────┘└────────────────────────┘
+ EVIDENCE  enter go to it  space mark  c remove from cart  / search  tab next match ▾ all actions
+ Cart 1: base_of_code │ [:] palette  [ctrl+k] jump
+ NORMAL  Evidence │ feature:pe.base_of_code=4096 │ theme mono

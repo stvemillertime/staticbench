@@ -1,0 +1,33 @@
+name    = "xtea"
+version = "0.1.0"
+about   = "Decrypts XTEA in ECB mode, the block cipher many loaders carry in a few lines of code"
+kind    = "transform"
+runtime = "wasm"
+entry   = "xtea.wasm"        # GOOS=wasip1 GOARCH=wasm go build -o xtea.wasm
+api     = "1"
+
+[limits]
+memory_mb  = 256
+timeout_ms = 10000
+
+[ui]
+menu = "Transform/XTEA decrypt"
+
+[[params]]
+name  = "key"
+type  = "bytes"
+about = "The 16 bytes of the key: key=0x000102…0f, or key=@0x8f00+16 for a key in the file"
+
+[[params]]
+name    = "rounds"
+type    = "int"
+about   = "Rounds (the usual 32 are 64 Feistel half-rounds)"
+default = 32
+min     = 1
+max     = 255
+
+[[params]]
+name    = "big_endian"
+type    = "bool"
+about   = "Read the blocks and the key as big-endian words; compiled x86 code is little-endian"
+default = false

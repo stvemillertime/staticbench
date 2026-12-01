@@ -1,0 +1,48 @@
+ fixture.dll × │ PE32+ │ x86-64 │ 2 KB
+ ◂ Back  Fwd ▸  History │ Open… │ Status !  Analysis  Rules  Agent  Queue  ⚙ │ ? Keys  Explain  Ask
+┌─ Evidence ───────────────┐┌─ Agent ────────────────────────────────────────────────────────────────────────────────────────────────┐┌─ Inspector ────────────┐
+│/ search: type to find    ││AGENT  claude · model the CLI's own · every tool off · session 1 turn(s), $0.0200                       ││THIS FILE ──────────────│
+│STRINGS  [all]          13││  space folds a card · / filters · ] q next thread · Q asks about what is under the cursor              ││name fixture.dll        │
+│ ".text"                  ││█▾ rule help: MAL_Win_5057250e  rule:35a24e9d779a…                                                      ││folder /samples         │
+│ "`.rdata"                ││▌ [keep] [follow up…] [ask again] [YARA-X rule]                                                         ││size 2 KB (2,048 bytes) │
+│ "@.idata"                ││                                                                                                        ││format PE32+            │
+│ "krnl32.dll"             ││█▾ TURN 1 · ask · rule help                                                                             ││sha256                  │
+│ "GetProcAddress"         ││▌ answered · claude default · 2000 in / 200 out · $0.0200                                               ││ 5057250eb095054df7ff7bf│
+│ "Global\{4F1C-77A2}"     ││▌ rule  help                                                                                            ││ f64ae04fc88edb52bf6714c│
+│ "cmd.exe /c %s"          ││▌                                                                                                       ││ ef9ed0f353f981f16a     │
+│ "http://203.0.113.7/gate…││▌ drafted rule  Assist_Draft  [open as draft]                                                           ││EVIDENCE ───────────────│
+│ "SOFTWARE\Microsoft\Wpad…││▌     rule Assist_Draft {                                                                               ││none selected: click a  │
+│ "stager.dll"             ││▌       meta:                                                                                           ││row in Evidence, or n   │
+│ "VirtualAlloc"           ││▌         description = "drafted"                                                                       ││                        │
+│ "LoadLibraryA"           ││▌       condition:                                                                                      ││                        │
+│ "kernel32.dll"           ││▌         filesize > 0                                                                                  ││                        │
+│                          ││▌     }                                                                                                 ││                        │
+│                          ││▌     matches anything                                                                                  ││                        │
+│                          ││▌   ✓ checked compiles against the prelude                                                              ││                        │
+│                          ││▌           this sample: matches                                                                        ││                        │
+│                          ││                                                                                                        ││                        │
+│                          ││                                                                                                        ││                        │
+│                          ││                                                                                                        ││                        │
+│                          ││                                                                                                        ││                        │
+│                          ││                                                                                                        ││                        │
+│                          ││                                                                                                        ││                        │
+│                          ││                                                                                                        ││                        │
+│                          ││                                                                                                        ││                        │
+│                          ││                                                                                                        ││                        │
+│                          ││                                                                                                        ││                        │
+│                          ││                                                                                                        ││                        │
+│                          ││                                                                                                        ││                        │
+│                          ││                                                                                                        ││                        │
+│                          ││                                                                                                        ││                        │
+│                          ││                                                                                                        ││                        │
+│                          ││                                                                                                        ││                        │
+│                          ││                                                                                                        ││                        │
+│                          ││                                                                                                        ││                        │
+│                          ││                                                                                                        ││                        │
+│                          ││                                                                                                        ││                        │
+│                          ││                                                                                                        ││                        │
+│                          ││                                                                                                        ││pivot: no index (static…│
+└──────────────────────────┘└────────────────────────────────────────────────────────────────────────────────────────────────────────┘└────────────────────────┘
+ AGENT  enter do it  c cart  q c challenge  q r reject  q a accept  q f follow up  q k keep  q w use it  q i install draft                        ▾ all actions
+ Cart 0 │ [:] palette  [ctrl+k] jump
+ NORMAL  Agent │ agent │ agent: answered · $0.0200 · c carts a hypothesis, q c challenges it │ theme mono

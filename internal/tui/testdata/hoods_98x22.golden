@@ -1,0 +1,22 @@
+ fixture.dll × │ PE32+ │ x86-64 │ 4 KB
+ ◂ Back  Fwd ▸ │ Open… │ Status !  Analysis  Rules  Agent  Queue  ⚙ │ ? Keys  Explain  Ask ›1
+┌─ Evidence ───────────────┐┌─ Hex│Str│Struct│Functions│Dis│Xr┃Com ›1 ─┐┌─ Inspector ────────────┐
+│/ search: type to find    ┃│fixture.dll › 0x0                         ││THIS FILE ──────────────│
+│YARA-X  [all]            3┃│/ search: type to find                    ││name fixture.dll        │
+│ SB_Condition        0m 0g┃│functions  [sort: score]  4 · 3 score · n…││folder /samples         │
+│ SB_Loader           5m 0g┃│ score function              src      rare││size 4 KB (4,608 bytes) │
+│ SB_Stale          ~12m 0g┃│▸ 24.0 entry                .pdata      5…││format PE32+            │
+│CAPA  [all]              0┃│   7.0 sub_1400010c0        .pdata      1…││sha256                  │
+│ capa: not enabled        ││   0.5 sub_140001060        .pdata      ·…││ a95ec522840f093d246ac43│
+│FEATURES  [all]         97││     · sub_1400010a0        .pdata      ·…││ 7d4a4891a8243f46f8f6ec3│
+│ features: YARA-X modules…││                                          ││ ea5fbfd9ad8c865177     │
+│ base_of_code 4096  15m 0g││                                          ││EVIDENCE ───────────────│
+│ chr 34             17m 0g││── neighborhood of entry ─────────────────││none selected: click a  │
+│ checksum 0          7m 0g││  imp  WININET.dll!InternetOpenA net      ││row in Evidence, or n   │
+│ data_dir.size 0    32m 3g││  imp  KERNEL32.dll!VirtualAllocEx inject ││                        │
+│ data_dir.size 16   27m 0g││  str  "http://gate.example/x.php" rare   ││                        │
+│↓ STRINGS 19              ││  … 5 more (g n adds the set to the cart) ││pivot: no index (static…│
+└──────────────────────────┘└──────────────────────────────────────────┘└────────────────────────┘
+ FUNCTION  enter disassemble  g n add neighborhood to cart  s sort                  ▾ all actions
+ Cart 0 │ [:] palette  [ctrl+k] jump
+ NORMAL  Functions │ fn 1/4 entry │ functions: 4, 3 score · ↵ opens one · g n adds its neighborho…

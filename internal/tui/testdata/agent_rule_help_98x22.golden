@@ -1,0 +1,22 @@
+ fixture.dll × │ PE32+ │ x86-64 │ 2 KB
+ ◂ Back  Fwd ▸ │ Open… │ Status !  Analysis  Rules  Agent  Queue  ⚙ │ ? Keys  Explain  Ask ›1
+┌─ Evidence ───────────────┐┌─ Agent ──────────────────────────────────┐┌─ Inspector ────────────┐
+│/ search: type to find    ││AGENT  claude · model the CLI's own ·     ┃│THIS FILE ──────────────│
+│STRINGS  [all]          13││every tool off · session 1 turn(s),       ┃│name fixture.dll        │
+│ ".text"                  ││$0.0200                                   ┃│folder /samples         │
+│ "`.rdata"                ││  space folds a card · / filters · ] q    ┃│size 2 KB (2,048 bytes) │
+│ "@.idata"                ││  next thread · Q asks about what is      ┃│format PE32+            │
+│ "krnl32.dll"             ││  under the cursor                        ┃│sha256                  │
+│ "GetProcAddress"         ││█▾ rule help: MAL_Win_5057250e  rule:35a2…┃│ 5057250eb095054df7ff7bf│
+│ "Global\{4F1C-77A2}"     ││▌ [keep] [follow up…] [ask again]         ┃│ f64ae04fc88edb52bf6714c│
+│ "cmd.exe /c %s"          ││▌ [YARA-X rule]                           ││ ef9ed0f353f981f16a     │
+│ "http://203.0.113.7/gate…││                                          ││EVIDENCE ───────────────│
+│ +5 more                  ││█▾ TURN 1 · ask · rule help               ││none selected: click a  │
+│                          ││▌ answered · claude default · 2000 in /   ││row in Evidence, or n   │
+│                          ││▌ 200 out · $0.0200                       ││                        │
+│                          ││▌ rule  help                              ││                        │
+│                          ││▌                                         ││pivot: no index (static…│
+└──────────────────────────┘└──────────────────────────────────────────┘└────────────────────────┘
+ AGENT  enter do it  c cart  q c challenge  q r reject  q a accept  q f follow up   ▾ all actions
+ Cart 0 │ [:] palette  [ctrl+k] jump
+ NORMAL  Agent │ agent │ agent: answered · $0.0200 · c carts a hypothesis, q c challenges it │ th…

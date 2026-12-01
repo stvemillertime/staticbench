@@ -1,0 +1,22 @@
+ fixture.dll × │ PE32+ │ x86-64 │ 2 KB
+ ◂ Back  Fwd ▸ │ Open… │ Status !  Analysis  Rules  Agent  Queue  ⚙ │ ? Keys  Explain  Ask ›1
+┌─ Evidence ───────────────┐┌─ Hex│Str│Struct│Fns│Dis│Xr┃Com│Diff ─────┐┌─ Inspector ────────────┐
+│/ search: type to find    ┃│fixture.dll › .rdata › 0x420+4            ││THIS FILE ──────────────│
+│YARA-X  [all]            3┃│/ search: text, or bytes as {4d 5a}       ││name fixture.dll        │
+│ SB_Condition        0m 0g┃│offset   00 01 02 03 04 05 06 07  ascii   ││folder /samples         │
+│ SB_Loader           5m 0g┃│00000400 00 00 00 00 00 00 00 00  ........││size 2 KB (2,048 bytes) │
+│ SB_Stale          ~12m 0g┃│00000408 6b 72 6e 6c 33 32 2e 64  krnl32.d││format PE32+            │
+│CAPA  [all]              0┃│00000410 6c 6c 00 00 00 00 47 65  ll....Ge││sha256                  │
+│ capa: not enabled        ││00000418 74 50 72 6f 63 41 64 64  tProcAdd││ 5057250eb095054df7ff7bf│
+│FEATURES  [all]         69││00000420 72 65 73 73 00 00 00 00  ress....││ f64ae04fc88edb52bf6714c│
+│ features: YARA-X modules…││00000428 47 6c 6f 62 61 6c 5c 7b  Global\{┃│ ef9ed0f353f981f16a     │
+│ base_of_code 4096  15m 0g││00000430 34 46 31 43 2d 37 37 41  4F1C-77A││EVIDENCE ───────────────│
+│ chr 8226           14m 0g││00000438 32 7d 00 00 00 00 63 6d  2}....cm││none selected: click a  │
+│ checksum 0          7m 0g││00000440 64 2e 65 78 65 20 2f 63  d.exe /c││row in Evidence, or n   │
+│ data_dir.size 0    32m 3g││00000448 20 25 73 00 00 00 00 68   %s....h││                        │
+│ data_dir.size 24   28m 0g││00000450 74 74 70 3a 2f 2f 32 30  ttp://20││                        │
+│↓ STRINGS 13              ││00000458 33 2e 30 2e 31 31 33 2e  3.0.113.││pivot: no index (static…│
+└──────────────────────────┘└──────────────────────────────────────────┘└────────────────────────┘
+ BYTES  v select  c add to cart  X open as buffer  g I which rule matches  / search ▾ all actions
+ Cart 0 │ [:] palette  [ctrl+k] jump
+ VISUAL  Hex │ sel 0x420+4 │ theme mono

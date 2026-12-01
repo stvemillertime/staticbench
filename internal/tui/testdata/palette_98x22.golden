@@ -1,0 +1,22 @@
+ fixture.dll × │ PE32+ │ x86-64 │ 2 KB
+ ◂ Back  Fwd ▸ │ Open… │ Status !  Analysis  Rules  Agent  Queue  ⚙ │ ? Keys  Explain  Ask ›1
+┌─ Evidence ───────────────┐┌─ Hex│Str│Struct│Fns│Dis│Xr┃Com│Diff ─────┐┌─ Inspector ────────────┐
+│/ search: type ┌─ Command palette ──────────────────────────────────────────────┐ ──────────────│
+│STRINGS  [all] │> page▏                                                         │ure.dll        │
+│ ".text"       │▸ Half page down                                         ctrl+d │amples         │
+│ "`.rdata"     │  Half page up                                           ctrl+u │ (2,048 bytes) │
+│ "@.idata"     │  Page down                                              pgdown │32+            │
+│ "krnl32.dll"  │  Page up                                                  pgup │               │
+│ "GetProcAddres│  Status page: what ran on this sample, what each step found… u │b095054df7ff7bf│
+│ "Global\{4F1C-│ ·Show the Agent page: this sample's asks, their answers a… q p │c88edb52bf6714c│
+│ "cmd.exe /c %s│  Queue page: a folder's files, each triaged in the backgrou… b │53f981f16a     │
+│ "http://203.0.│ ·Status: run the step under the cursor again (that i… ctrl+w u │───────────────│
+│ +5 more       │  XOR: find XOR-encoded PE images in this buffer (carving … g Z │cted: click a  │
+│               │  Open anyway: the file the memory gate held back (ui… ctrl+w O │idence, or n   │
+│               ├────────────────────────────────────────────────────────────────┤               │
+│               │                                                                │               │
+│               └────────────────────────────────────────────────────────────────┘ index (static…│
+└──────────────────────────┘└──────────────────────────────────────────┘└────────────────────────┘
+ BYTES  v select  c add to cart  g F disassemble  / search                          ▾ all actions
+ Cart 0 │ [:] palette  [ctrl+k] jump
+ NORMAL  Hex │ 0x0 │ theme mono

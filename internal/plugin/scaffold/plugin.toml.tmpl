@@ -1,0 +1,72 @@
+# A staticbench plugin. This folder is the plugin: staticbench lists it
+# when it is in the plugins folder of your staticbench home, and starts
+# it only after you switch it on in Settings.
+name    = "{{.Name}}"          # the folder's name
+version = "0.1.0"
+about   = "What {{.Name}} does, in one line"
+kind    = "{{.Kind}}"
+{{- if .WASM}}
+runtime = "wasm"               # a WebAssembly module, run with no files and no network
+entry   = "{{.Name}}.wasm"     # GOOS=wasip1 GOARCH=wasm go build -o {{.Name}}.wasm
+{{- else}}
+runtime = "exec"               # a program; "wasm" is for transforms
+entry   = "{{.Name}}"          # what "go build" makes in this folder
+{{- end}}
+api     = "1"
+
+[limits]
+memory_mb  = 256               # more than this and the plugin is stopped
+timeout_ms = 5000              # one call may take this long
+{{- if eq .Kind "engine"}}
+
+# Which files this engine is asked to analyze: the formats ("pe", "elf",
+# "macho", "pdf"…) and architectures ("x86", "x86_64", "arm", "arm64") it
+# names, or every file when it names none. Its evidence keys are
+# feature:plugin.{{.KeySpace}}.<path>=<value>.
+[engine]
+formats = []
+archs   = []
+{{- end}}
+{{- if eq .Kind "view"}}
+
+# This view is a tab of Analysis, in every sample. title is the tab's
+# label (16 characters at most; the plugin's name without it). A view
+# that follows "selection" or "evidence" is drawn again when that moves.
+[view]
+title   = "{{.Name}}"
+follows = []
+
+# What the view's own words mean: the hover box and Explain (F1) answer
+# from these. One for every heading, mark and button you draw.
+[[glossary]]
+term = "OFFSET"
+text = "Where the row's bytes are in the file. Click it, or press Enter on the row, to see them in the Hex view."
+
+[[glossary]]
+term = "BYTES"
+text = "Sixteen bytes of the file, in hexadecimal."
+
+[[glossary]]
+term = "TEXT"
+text = "The same bytes as characters; a dot is a byte that is not one."
+
+[[glossary]]
+term = "[show more]"
+text = "Draws twice as many rows of the file."
+{{- end}}
+{{- if eq .Kind "transform"}}
+
+# In a recipe this plugin is the step plugin.{{.Name}}(key=0x41). Each
+# [[params]] is a value the analyst may write; one without a default
+# must be written.
+[[params]]
+name    = "key"
+type    = "int"                # "int", "float", "bool", "string" or "bytes"
+about   = "XORed with every byte"
+default = 0
+min     = 0
+max     = 255
+
+[ui]
+menu = "Transform/{{.Name}}"   # its name in the bytes menu and the palette
+{{- end}}

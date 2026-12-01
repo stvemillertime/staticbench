@@ -1,0 +1,48 @@
+ fixture.dll × │ PE32+ │ x86-64 │ 2 KB
+ ◂ Back  Fwd ▸  History │ Open… │ Status !  Analysis  Rules  Agent  Queue  ⚙ │ ? Keys  Explain  Ask
+┌─ Rules ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┐
+│ no staticbench home: there is no prod rule set                                                                                                               │
+│ / filter: type to list only the rules that hold the text (name, tags, author, the rule's text)                                                               │
+│IN PROGRESS · 1 · not in the library until saved (S)                                                                                                          │
+│ ● MAL_Win_5057250e · fixture.dll  lint ✓ 1 to look at  test fail                                                                                    [× close]│
+│↕─ MAL_Win_5057250e in progress · fixture.dll ────────────────────────────────────────────────────────────────────────────────────────────────────────────────│
+│ [i type in it] [T test] [S save] [P publish] [+ A/B] [× close]                                                                                               │
+│ ▸ CONDITION 3 of the cart's 3 items · [feature-anchor] · [show the tuning]   │TEST · [T run test]                                                            │
+│RULE · 20 lines · [i type in it] [clear]                                      │ goals     fp_files == 0                                                       │
+│  1  rule MAL_Win_5057250e                                                    │ REFERENCES · 1 must match, 0 must not                                         │
+│  2  {                                                                        │  ✓ match    5057250eb095… (this sample) · the sample the rule   [× ref] [open]│
+│  3      meta:                                                                │    was written from  store                                                    │
+│  4          author = "sm"                                                    │ sample    ✓ hit · $s1@0x1a40                                                  │
+│  5          date = "1970-01-12"                                              │ mal       1 / 10 scanned                                                      │
+│  6          version = 1                                                      │ good      1 / 5 scanned                                                       │
+│  7          reference_sha256 = "5057250eb095054df7ff7bff64ae04fc88edb52bf671 │ by folder win11 1                                                             │
+│               ↪ 4cef9ed0f353f981f16a"                                        │ scan      mal 10 files · 0 B · 0s                                             │
+│  8          case = "5057250eb095"                                            │           good 5 files · 0 B · 0s                                             │
+│  9          cart_flags = "F-0001,F-0002,F-0003"                              │ near-miss 1 malware, 0 goodware hit at least half the patterns                │
+│ 10          status = "draft"                                                 │ atoms     ⚠ $h1: best atom 00000000 is common (common_atom)                   │
+│ 11          score = 50                                                       │ overlap   1.00 w/ prod/Old (1 shared, +0 ours, +0 theirs) ⚠ redundant         │
+│ 12      strings:                                                             │ goal      ✗ fp_files == 0 (1)                                                 │
+│ 13          $s1 = "krnl32.dll" ascii                                         │ verdict   FAIL                                                                │
+│ 14          $h1 = { 6B 72 6E 6C 33 32 2E 64 }                                │           matches this sample, 1 of 10 malware and 1 of 5 goodware: it would  │
+│ 15      condition:                                                           │            fire on clean software. Look at the FP FILES and tighten a string  │
+│ 16          is_pe_dll                                                        │            or the guard                                                       │
+│ 17          and filesize < 256KB                                             │            goal fp_files == 0 failed (1)                                      │
+│ 18          and pe.imphash() == "ea967b3ec38edde7c0ab7ba91eb6fa12"           │ TP FILES · 1                                                                  │
+│ 19          and any of ($s1, $h1)                                            │  malw aa0100000000…  pe                                          [+ref] [open]│
+│ 20  }                                                                        │ FP FILES · 1                                                                  │
+│ ▸ LINT ✓ compiles · 1 warning · [show the findings] · ⚠ line 14: hex pattern…│  good bb0200000000…  pe · win11                             [+no_match] [open]│
+│                                                                              │ NEAR-MISSES · 1                                                               │
+│                                                                              │  malw cc0300000000…  hit $s1 · missing $h1                       [+ref] [open]│
+│                                                                              │                                                                               │
+│                                                                              │                                                                               │
+│                                                                              │                                                                               │
+│                                                                              │                                                                               │
+│                                                                              │                                                                               │
+│                                                                              │                                                                               │
+│                                                                              │                                                                               │
+│                                                                              │                                                                               │
+│                                                                              │                                                                               │
+└──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
+ RULE TEXT  T test on both corpora  ] t next template  ] n need one more  [ n one fewer  i type in the rule  S save draft  P publish              ▾ all actions
+ Cart 3: $s1 krnl32.dll, $h1 6B726E6C…, imphash │ [:] palette  [ctrl+k] jump
+ NORMAL  Rules │ wizard │ zoom │ zoomed Rules (z restores) │ theme mono

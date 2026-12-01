@@ -1,0 +1,22 @@
+ fixture.dll × │ PE32+ │ x86-64 │ 2 KB
+ ◂ Back  Fwd ▸ │ Open… │ Status !  Analysis  Rules  Agent  Queue  ⚙ │ ? Keys  Explain  Ask ›1
+┌─ Evidence ───────────────┐┌─ Hex│Str│Struct│Fns│Dis│Xr┃Com│Diff ─────┐┌─ Inspector ────────────┐
+│┌─ Mutations · 3 strings ──────────────────────────────────────────────────────────────────────┐│
+││ STRINGS · one a line                │ MUTATIONS · 65 of 113 picked  [all] [none]             ││
+││  1  kernel32.dll                    │   [x] PowerShell backtick insertion                    ││
+││  2  VirtualAlloc                    │ [x] Base-N (4)                                         ││
+││  3  http://evil.example/gate.php    │   [x] reversed base64                                  ││
+││  4                                  │   [x] base32                                           ││
+││                                     │   [x] base58                                           ││
+││                                     │   [x] ascii85                                          ││
+││                                     │ [x] Stack strings (x86/x64) (19)                       ││
+│├─────────────────────────────────────┴────────────────────────────────────────────────────────┤│
+││ PREVIEW · Stack strings (x86/x64)                                                            ││
+││  $kernel32dll_stackpush = "h.dllhel32hkern"  // push imm32 chain ("h" text) of "kernel32.dll"││
+││  … 53 more                                                                                   ││
+│├──────────────────────────────────────────────────────────────────────────────────────────────┤│
+││   condition [any of them]  [ ] PE files only    208 patterns · 35 weak · 5 shared            ││
+└│   [ctrl+s make rule]  [ctrl+r add to this rule]  [esc cancel]   tab: next pane · space picks │┘
+ └──────────────────────────────────────────────────────────────────────────────────────────────┘
+ Cart 0 │ [:] palette  [ctrl+k] jump
+ NORMAL  Hex │ 0x0 │ type or paste strings, one a line · Tab goes to the mutations │ theme mono

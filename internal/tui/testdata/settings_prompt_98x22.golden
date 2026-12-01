@@ -1,0 +1,22 @@
+ fixture.dll × │ PE32+ │ x86-64 │ 2 KB
+ ◂ Back  Fwd ▸ │ Open… │ Status !  Analysis  Rules  Agent  Queue  ⚙ │ ? Keys  Explain  Ask ›1
+┌─ Settings ─────────────────────────────────────────────────────────────────────────────────────┐
+│   confirm first send of a session       the default                                            │
+│   a value set here is kept in ui.toml over [llm] in config.toml, which is never written · [res…│
+│                                                                                                │
+│PROMPTS  what the agent is told before the question · a changed one is a file in ~/prompts      │
+│   prompt       text      lines  used for                                                       │
+│   fixed core   read only 150    first, before every prompt: the fences, no tools, the answer ·…│
+│   persona      built-in  15     every ask: who the agent is and how it answers                 │
+│   bytes        built-in  9      an ask about bytes                                             │
+│   string *     built-in  7      an ask about a string                                          │
+│PROMPT string · built-in   [ctrl+s save] [esc done typing]                                      │
+│  1  TUNED-PROMPT-MARK                                                                          ┃
+│  2  Task: say what this string is for.                                                         │
+│  3                                                                                             │
+│  4  Use the functions that reference it (function_info, disasm) and the strings                │
+│ after the fixed core (read only, above) and the persona · not saved                            │
+└────────────────────────────────────────────────────────────────────────────────────────────────┘
+ SETTING  enter change this  g a back to analysis  ctrl+r index now  ] T next theme ▾ all actions
+ Cart 0 │ [:] palette  [ctrl+k] jump
+ EDIT  Settings │ prompt string (built-in) · shown in the drawer below · Enter types in it │ typi…

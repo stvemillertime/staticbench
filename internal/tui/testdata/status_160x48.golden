@@ -1,0 +1,48 @@
+ fixture.dll × │ PE32+ │ x86-64 │ 22 KB
+ ◂ Back  Fwd ▸  History │ Open… │ Status !  Analysis  Rules  Agent  Queue  ⚙ │ ? Keys  Explain  Ask
+┌─ Status ───────────────────────────────────────────────────────────────────────────────────────────────────────┐┌─ Detail ───────────────────────────────────┐
+│STATUS  fixture.dll · x86_64 PE · 5 need a look                       ✓ 18 ok  ! 5 partial  … 1 running  – 7 n/a┃│FILE                                        │
+│▾ FILE  … 1 running                                                                                             ┃│a group of steps                            │
+│  ✓ sniff                 x86_64 PE, 22.5 KiB                                                                   ┃│                                            │
+│  … digests               md5, sha1, sha256, TLSH                                                               ┃│WHAT IT IS                                  │
+│▾ STRUCTURE                                                                                                     ┃│The steps that read the file itself: what   │
+│  ✓ native parser         pe x86_64                                                                             ┃│format it is, and its hashes.               │
+│▾ YARA-X  ! 3 partial                                                                                           ┃│                                            │
+│  ✓ rules (prod)          3 matches                                                                             ┃│STATE                                       │
+│  ! modules               60 features · YARA-X's module outputs are not read in this build or pool: native pars…┃│1 ok, 1 running                             │
+│      – elf   – macho   – dex   – lnk   ✓ math hash time string                                                 ┃│                                            │
+│      ! pe                not run: no module outputs in this build or pool                                      ┃│STEPS                                       │
+│      ! dotnet            not run: no module outputs in this build or pool                                      ┃│✓ sniff · x86_64 PE, 22.5 KiB               │
+│  ✓ native features       15 features                                                                           ┃│… digests · md5, sha1, sha256, TLSH         │
+│▾ STRINGS  ! 2 partial                                                                                          ┃│                                            │
+│  ✓ strx                  from a result cached before run records were kept                                     ┃│KEYS                                        │
+│  ! flogg                 from a result cached before run records were kept: how it ran is not known            ┃│Enter or space folds the group, or unfolds  │
+│  ! floss                 from a result cached before run records were kept: how it ran is not known            ┃│it                                          │
+│  ✓ merged                64 strings · each listed once: the sources found 66 between them, 1 of these by 2 or …┃│                                            │
+│                      all       strx      flogg      floss   stackstr                                           ┃│                                            │
+│    ascii              63         58          2          2          3                                           ┃│                                            │
+│    wide                1          –          –          –          1                                           ┃│                                            │
+│    stack               6          –          1          1          4                                           ┃│                                            │
+│    found              64         58          2          2          4                                           ┃│                                            │
+│    only                          57          1          1          4                                           ┃│                                            │
+│    by 2+               1  found by two or more sources, each listed once                                       ┃│                                            │
+│    by 1               63  found by one source alone                                                            ┃│                                            │
+│    strx and flogg both found 1                                                                                 ┃│                                            │
+│    strx and floss both found 1                                                                                 ┃│                                            │
+│    flogg and floss both found 1                                                                                ┃│                                            │
+│▾ CODE                                                                                                          ┃│                                            │
+│  ✓ functions             5 functions · with a stated extent; 5 seeds to descend from                           ┃│                                            │
+│  ✓ xrefs                 4 references                                                                          ┃│                                            │
+│  – rust crates           not a Rust file                                                                       ┃│                                            │
+│  ✓ string neighborhoods  5 neighborhoods                                                                       ┃│                                            │
+│  ✓ data tables           0 tables                                                                              ┃│                                            │
+│  ✓ stack strings         4 strings · 4 rows of their own · 0 a string another source had too                   ││                                            │
+│  ✓ crypto constants      6 constants                                                                           ││                                            │
+│  ✓ boilerplate           library and runtime functions marked, for the Functions view                          ││                                            │
+│  ✓ xor addresses         0 encoded addresses                                                                   ││                                            │
+│  ✓ hidden characters     0 kinds                                                                               ││                                            │
+│▾ CORPUS                                                                                                        ││                                            │
+└────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘└────────────────────────────────────────────┘
+ STATUS  enter list it, or say why  space fold group  K copy row  ctrl+w u run again  g a back to analysis  f1 explain this view                  ▾ all actions
+ Cart 0 │ [:] palette  [ctrl+k] jump
+ NORMAL  Status │ FILE: Enter or space folds the group, or unfolds it │ status: 18 ok, 5 partial, 1 running, 7 n/a · Enter on a count lists what it counted · s…

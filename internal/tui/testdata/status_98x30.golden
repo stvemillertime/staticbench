@@ -1,0 +1,30 @@
+ fixture.dll × │ PE32+ │ x86-64 │ 22 KB
+ ◂ Back  Fwd ▸ │ Open… │ Status !  Analysis  Rules  Agent  Queue  ⚙ │ ? Keys  Explain  Ask ›1
+┌─ Status ─────────────────────────────────────────────────────┐┌─ Detail ───────────────────────┐
+│STATUS  fixture.dll · x86_64 PE · 5 need a look               ┃│FILE                            │
+│▾ FILE  … 1 running                                           ┃│a group of steps                │
+│  ✓ sniff                 x86_64 PE, 22.5 KiB                 ┃│                                │
+│  … digests               md5, sha1, sha256, TLSH             ┃│WHAT IT IS                      │
+│▾ STRUCTURE                                                   ┃│The steps that read the file    │
+│  ✓ native parser         pe x86_64                           ┃│itself: what format it is, and  │
+│▾ YARA-X  ! 3 partial                                         ┃│its hashes.                     │
+│  ✓ rules (prod)          3 matches                           ┃│                                │
+│  ! modules               60 features · YARA-X's module outpu…┃│STATE                           │
+│      – elf   – macho   – dex   – lnk   ✓ math hash time stri…┃│1 ok, 1 running                 │
+│      ! pe                not run: no module outputs in this …┃│                                │
+│      ! dotnet            not run: no module outputs in this …││STEPS                           │
+│  ✓ native features       15 features                         ││✓ sniff · x86_64 PE, 22.5 KiB   │
+│▾ STRINGS  ! 2 partial                                        ││… digests · md5, sha1, sha256,  │
+│  ✓ strx                  from a result cached before run rec…││TLSH                            │
+│  ! flogg                 from a result cached before run rec…││                                │
+│  ! floss                 from a result cached before run rec…││KEYS                            │
+│  ✓ merged                64 strings · each listed once: the …││Enter or space folds the group, │
+│                      all       strx      flogg      floss   …││or unfolds it                   │
+│    ascii              63         58          2          2   …││                                │
+│    wide                1          –          –          –   …││                                │
+│    stack               6          –          1          1   …││                                │
+│    found              64         58          2          2   …││                                │
+└──────────────────────────────────────────────────────────────┘└────────────────────────────────┘
+ STATUS  enter list it, or say why  space fold group  K copy row                    ▾ all actions
+ Cart 0 │ [:] palette  [ctrl+k] jump
+ NORMAL  Status │ FILE: Enter or space folds the group, or unfolds it │ status: 18 ok, 5 partial,…

@@ -1,0 +1,48 @@
+ fixture.dll × │ PE32+ │ x86-64 │ 2 KB
+ ◂ Back  Fwd ▸┌─ Keys · Hex ────────────────────────────────────────────────────────────────────── tab: every view · click runs it · Esc closes ─┐
+┌─ Evidence ──│ HEX                                                              shift+f10  g m    Context menu                                  │ ────────────┐
+│/ search: typ│ v                 Start or clear a selection                     ?                 Keys for this view                            │─────────────│
+│STRINGS  [all│ shift+left/down/up/right  Select bytes                           g ?               Keys for every view                           │e.dll        │
+│ ".text"     │ Y                 Copy offset                                    ctrl+c/q          Quit                                          │ples         │
+│ "`.rdata"   │ g d               Disassemble selection                          h j k l           Move cursor                                   │2,048 bytes) │
+│ "@.idata"   │ g F               Disassemble function                           ctrl+e/y          Scroll view                                   │+            │
+│ "krnl32.dll"│ g x               List xrefs to here                             ctrl+d ctrl+u pgdown pgup  Page view                            │             │
+│ "GetProcAddr│ g I               Which rules match here                         g g  home         Top of view                                   │95054df7ff7bf│
+│ "Global\{4F1│ g C               Add as masked hex                              G end             Bottom of view                                │8edb52bf6714c│
+│ "cmd.exe /c │ g n               Add neighborhood to cart                       g o  ctrl+g       Jump to offset…                               │f981f16a     │
+│ "http://203.│ ] r  [ r          Next / previous region                         enter             Go to the bytes under the cursor              │─────────────│
+│ "SOFTWARE\Mi│ X                 Open as derived buffer                         g u               Crumb up, this tab                            │ed: click a  │
+│ "stager.dll"│ g p               Go to source in parent                         n N               Next / previous evidence                      │ence, or n   │
+│ "VirtualAllo│ A                 Read as x86 / x64 / arm64                      ] h  [ h          Evidence: next section                        │             │
+│ "LoadLibrary│ g X               Transform… (recipe editor)                     g -               Fold all sections                             │             │
+│ "kernel32.dl│ g R               Apply a saved recipe…                          tab shift+tab     Next / previous match of selected evidence    │             │
+│             │ g .               Apply the last recipe again                    p                 Pivot on evidence                             │             │
+│             │ g ^               Decode base64                                  g N               Pin / unpin the pivot list                    │             │
+│             │ g B               XOR brute force…                               ctrl+w p          Pivot list                                    │             │
+│             │ g K               Carve the object here                          e                 Edit the item's note                          │             │
+│             │ ] e  [ e          Next / previous carved object                  D                 Take the item out                             │             │
+│             │ g E               Expand archive                                 c                 Add to cart, or take out                      │             │
+│             │ g P               Archive password…                              C                 Show the detection cart                       │             │
+│             │ ] d  [ d          Diff: changed range                            y                 Copy as YARA-X                                │             │
+│             │ f F               Next / previous match of the search            W                 Rule wizard                                   │             │
+│             │                                                                  L                 Open the detection library                    │             │
+│             │ EVERYWHERE                                                       g G               Show the rule in Rules                        │             │
+│             │ ctrl+w h/j/k/l    Focus panel                                    B                 Time each rule (profile)                      │             │
+│             │ ctrl+w w          Focus next panel                               %                 List the filters                              │             │
+│             │ ctrl+w >/</+/-    Resize panel                                   ] P  [ P          Next / previous filter                        │             │
+│             │ z                 Zoom panel                                     H                 Show or hide the section's hidden             │             │
+│             │ 1–9  ] v  [ v     Switch view                                    \ \               Clear the section's filters                   │             │
+│             │ g >               Hidden tabs                                    \ s               Clear the search                              │             │
+│             │ g a               Analysis page                                  g s               Save as a new profile…                        │             │
+│             │ ctrl+w c          Close this view                                g f               Edit the profile's filter…                    │             │
+│             │ ctrl+p            Command palette                                g i               Interesting functions                         │             │
+│             │ :                 Command palette: goto                          w X               Clear the rule text                           │             │
+│             │ @                 Command palette: evidence keys                 g S               Scan this derived buffer                      │             │
+│             │ g t/T             Next / previous sample tab                     g Z               Scan for XOR-encoded PEs                      │             │
+│             │ g 1–9             Go to sample tab 1–9                           g A               Select the open tabs' samples                 │             │
+│             │ g q               Close sample tab                               =                 Pivot: this exact second                      │             │
+│             │ g j               History list                                   ~                 Pivot: within 24 hours                        │ndex (static…│
+└─────────────│ o                 Open file…                                     &                 Pivot ∩ this key                              │─────────────┘
+ BYTES  v sele│ ctrl+o  ] ]       Back / Forward                                 |                 Pivot ∪ this key                              │▾ all actions
+ Cart 0 │ [:] └─────────────────────────────────────────────────────────────────────────────────────────────────────── j/k scroll · 1–88 of 157 ─┘
+ NORMAL  Hex │ 0x0 │ theme mono

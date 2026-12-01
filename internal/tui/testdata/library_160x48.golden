@@ -1,0 +1,48 @@
+ fixture.dll × │ PE32+ │ x86-64 │ 2 KB
+ ◂ Back  Fwd ▸  History │ Open… │ Status !  Analysis  Rules  Agent  Queue  ⚙ │ ? Keys  Explain  Ask
+┌─ Cart ────────────────────────────┐┌─ Rules ────────────────────────────────────────────────────────────────────────────────────────────────────────────────┐◂
+│CART · fixture.dll · 0 items       ││RULES · 3 in the library · 1 failing · grouped by [rule set] sorted by [name]                                           │I
+│ no staticbench home               ││ [R test all]  [B profile]  [+ new rule] [+ mutations] [+ import…]                                                      │n
+│ empty: c adds the selection, stri…││ prod/hand.yar is not committed: it decorates files but has no publish history                                          │s
+│                                   ││ / filter: type to list only the rules that hold the text (name, tags, author, the rule's text)                         │p
+│                                   ││   rule▾           state  ver    mal  good  refs  A/B   time  ttp                                                       │e
+│                                   ││RULE SET prod · 3                                                                                                       │c
+│                                   ││ ✗ MAL_Lnx_Charlie pub     v1      4     3     1    —      —  T1055,T1027                        [open sample] [disable]│t
+│                                   ││ ~ MAL_Mac_Echo    pub     v1      —     —     0    —      —  not indexed                                      [disable]│o
+│                                   ││ ✓ MAL_Win_Alpha   pub     v2      9     0     1    1      —  T1055                              [open sample] [disable]│r
+│                                   ││                                                                                                                        ││
+│                                   ││                                                                                                                        ││
+│                                   ││                                                                                                                        ││
+│                                   ││                                                                                                                        ││
+│                                   ││                                                                                                                        ││
+│                                   ││                                                                                                                        ││
+│                                   ││                                                                                                                        ││
+│                                   ││                                                                                                                        ││
+│                                   ││                                                                                                                        ││
+│                                   ││                                                                                                                        ││
+│                                   ││                                                                                                                        ││
+│                                   ││                                                                                                                        ││
+│                                   ││↕─ MAL_Mac_Echo [v1 published] ─────────────────────────────────────────────────────────────────────────────────────────││
+│                                   ││                                                                                                                        ││
+│                                   ││                                                                                                                        ││
+│                                   ││                                                                                                                        ││
+│                                   ││                                                                                                                        ││
+│                                   ││                                                                                                                        ││
+│                                   ││                                                                                                                        ││
+│                                   ││                                                                                                                        ││
+│                                   ││                                                                                                                        ││
+│                                   ││                                                                                                                        ││
+│                                   ││                                                                                                                        ││
+│                                   ││                                                                                                                        ││
+│                                   ││                                                                                                                        ││
+│                                   ││                                                                                                                        ││
+│                                   ││                                                                                                                        ││
+│                                   ││                                                                                                                        ││
+│                                   ││                                                                                                                        ││
+│                                   ││                                                                                                                        ││
+│                                   ││                                                                                                                        ││
+│                                   ││ the rule's text could not be read from echo/MAL_Mac_Echo.yar                                                           ││
+└───────────────────────────────────┘└────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘│
+ PUBLISHED RULE  enter edit the rule  g w save as new version  T test it  U disable or enable  / filter  s sort  p pivot  R test all rules        ▾ all actions
+ Cart 0 │ [:] palette  [ctrl+k] jump
+ NORMAL  Rules │ rule MAL_Mac_Echo · stale: YARA-X 1.22.0 tested it; now 1.23.0 │ theme mono

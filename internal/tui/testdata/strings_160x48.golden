@@ -1,0 +1,48 @@
+ fixture.dll × │ PE32+ │ x86-64 │ 2 KB
+ ◂ Back  Fwd ▸  History │ Open… │ Status !  Analysis  Rules  Agent  Queue  ⚙ │ ? Keys  Explain  Ask
+┌─ Evidence ───────────────┐┌─ Hex │ Strings │ Structures │ Functions │ Dis │ Xrefs ┃ compare Common │ Diff ─────────────────────────┐┌─ Inspector ────────────┐
+│/ search: type to find    ││fixture.dll › "krnl32.dll" › 0x0                                                                        ││THIS FILE ──────────────│
+│STRINGS  [all]          13││/ search: type to find                                                          [clear all] [wrap lines]││name fixture.dll        │
+│ ".text"                  ││13 of 13  [len≥5]  [kinds: all]  [filter: all]                                                          ││folder /samples         │
+│ "`.rdata"                ││  offset▾   kind   len   gw  string                                                                     ││EVIDENCE ───────────────│
+│ "@.idata"                ││  0x000188  ascii    5    —  ".text"                                                                    ││ string  ascii · static │
+│ "krnl32.dll"             ││  0x0001af  ascii    7    —  "`.rdata"                                                                  ││string:b4e8978b5d6fa333…│
+│ "GetProcAddress"         ││  0x0001d7  ascii    7    —  "@.idata"                                                                  ││value krnl32.dll        │
+│ "Global\{4F1C-77A2}"     ││  0x000408  ascii   10    —  "krnl32.dll"                                                               ││PREVALENCE ─────────────│
+│ "cmd.exe /c %s"          ││  0x000416  ascii   14    —  "GetProcAddress"                                                           ││chaff: no build (static…│
+│ "http://203.0.113.7/gate…││  0x000428  ascii   18    —  "Global\{4F1C-77A2}"                                                       ││MATCHES 1 ──────────────│
+│ "SOFTWARE\Microsoft\Wpad…││  0x00043e  ascii   13    —  "cmd.exe·/c·%s"                                                            ││ ascii 1/1 @0x408 +10   │
+│ "stager.dll"             ││  0x00044f  ascii   27    —  "http://203.0.113.7/gate.php"                                              ││META ───────────────────│
+│ "VirtualAlloc"           ││  0x00046e  wide    26    —  "SOFTWARE\Microsoft\Wpad\%s"                                               ││encoding=ascii          │
+│ "LoadLibraryA"           ││  0x0004a6  wide    10    —  "stager.dll"                                                               ││type=static             │
+│ "kernel32.dll"           ││  0x00065a  ascii   12    —  "VirtualAlloc"                                                             ││                        │
+│                          ││  0x00066a  ascii   12    —  "LoadLibraryA"                                                             ││                        │
+│                          ││  0x000678  ascii   12    —  "kernel32.dll"                                                             ││                        │
+│                          ││                                                                                                        ││                        │
+│                          ││                                                                                                        ││                        │
+│                          ││                                                                                                        ││                        │
+│                          ││                                                                                                        ││                        │
+│                          ││                                                                                                        ││                        │
+│                          ││                                                                                                        ││                        │
+│                          ││                                                                                                        ││                        │
+│                          ││                                                                                                        ││                        │
+│                          ││                                                                                                        ││                        │
+│                          ││                                                                                                        ││                        │
+│                          ││                                                                                                        ││                        │
+│                          ││                                                                                                        ││                        │
+│                          ││                                                                                                        ││                        │
+│                          ││                                                                                                        ││                        │
+│                          ││                                                                                                        ││                        │
+│                          ││                                                                                                        ││                        │
+│                          ││                                                                                                        ││                        │
+│                          ││                                                                                                        ││                        │
+│                          ││                                                                                                        ││                        │
+│                          ││                                                                                                        ││                        │
+│                          ││                                                                                                        ││                        │
+│                          ││                                                                                                        ││                        │
+│                          ││                                                                                                        ││                        │
+│                          ││                                                                                                        ││pivot: no index (static…│
+└──────────────────────────┘└────────────────────────────────────────────────────────────────────────────────────────────────────────┘└────────────────────────┘
+ STRING  enter go to it  space tick  a tick all  c add to cart  y copy as yara-x  s sort  / search                                                ▾ all actions
+ Cart 0 │ [:] palette  [ctrl+k] jump
+ NORMAL  Strings │ str 4/13 0x408 │ theme mono

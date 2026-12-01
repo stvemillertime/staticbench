@@ -1,0 +1,18 @@
+native parsers + module features
+▾ Windows shortcut (LNK)                                                                                              △
+  ▸ header                0x0    76 B
+  ▾ strings (3)
+      name            18  Type: PDF Document
+      arguments      347  300 leading padding characters (0x1c ×300) · /c powershell -w hidden -c "sbgen marker; exit"
+      icon location   13  .\invoice.pdf
+  ▾ extra data (1 block)  0x346  788 B
+      environment  0x346  788 B  %windir%\system32\cmd.exe
+    terminal block        0x65a  4 B
+    overlay               0x65e  2 KB  2 KB after the terminal block · starts as pdf                                  △
+  ▸ features (24)
+  ▾ anomalies (5)                                                                                                     △
+      padded-arguments         300 leading padding characters (0x1c ×300) push the command out of the Properties dia… △
+      long-arguments           the arguments are 347 characters: the Properties dialog shows the first 260            △
+      environment-target-only  the only target is the environment block's %windir%\system32\cmd.exe: no ID list or L… △
+      decoy-icon               the icon is .\invoice.pdf, a document's, and the target is %windir%\system32\cmd.exe   △
+      overlay-data             2 KB appended to the shortcut, starting as pdf                                         △

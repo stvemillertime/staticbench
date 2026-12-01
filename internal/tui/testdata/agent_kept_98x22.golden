@@ -1,0 +1,22 @@
+ fixture.dll × │ PE32+ │ x86-64 │ 2 KB
+ ◂ Back  Fwd ▸ │ Open… │ Status !  Analysis  Rules  Agent  Queue  ⚙ │ ? Keys  Explain  Ask ›1
+┌─ Evidence ───────────────┐┌─ Agent ──────────────────────────────────┐┌─ Inspector ────────────┐
+│/ search: type to find    ││AGENT  claude · model the CLI's own ·     ┃│THIS FILE ──────────────┃
+│STRINGS  [all]          13││every tool off · session 1 turn(s),       ┃│name fixture.dll        ┃
+│ ".text"                  ││$0.0123                                   ┃│folder /samples         ┃
+│ "`.rdata"                ││  space folds a card · / filters · ] q    ┃│EVIDENCE ───────────────┃
+│ "@.idata"                ││  next thread · Q asks about what is      ┃│ string  ascii · static ┃
+│ "krnl32.dll"             ││  under the cursor                        ││string:4a82dd265b2ca94a…┃
+│ "GetProcAddress"         ││█▾ KEPT ANSWERS · 1  ✦ kept in this sampl…││value .text             ┃
+│ "Global\{4F1C-77A2}"     ││▌ ▾ ✦ what is t… · string … · string_table││PREVALENCE ─────────────┃
+│ "cmd.exe /c %s"          ││▌   asked  what is this?                  ││chaff: no build (static…┃
+│ "http://203.0.113.7/gate…││▌   about  string ".text" · kept          ││MATCHES 1 ──────────────┃
+│ +5 more                  ││▌   1970-01-12                            ││ ascii 1/1 @0x188 +5    ┃
+│                          ││▌   Answer 0: a dynamic import name.      ││AGENT ✦ KEPT ANSWER ────┃
+│                          ││▌   [open thread] [YARA-X rule]           ││✦ string_table: Answer …│
+│                          ││▌   [stop keeping]                        ││META ───────────────────│
+│                          ││                                          ││pivot: no index (static…│
+└──────────────────────────┘└──────────────────────────────────────────┘└────────────────────────┘
+ AGENT  enter do it  c cart  q c challenge  q r reject  q a accept  q f follow up   ▾ all actions
+ Cart 0 │ [:] palette  [ctrl+k] jump
+ NORMAL  Agent │ a kept answer: Enter shows it here (one at a time), q Y makes a YARA-X rule of i…

@@ -1,0 +1,48 @@
+ no sample open │ staticbench │ o opens a file
+ ◂ Back  Fwd ▸  History │ Open… │ Status    Analysis  Rules  Agent  Queue  ⚙ │ ? Keys  Explain  Ask
+┌─ Settings ───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┐
+│SETTINGS  Enter changes the row under the cursor · changes are saved at once                                                                         [refresh]┃
+│                                                                                                                                                              ┃
+│CORPORA  your collections of files; evidence is counted against them                                                                                          ┃
+│   no corpora yet: add a folder of files below, and say whether they are malware or goodware                                                                  ┃
+│   [+ add a folder to watch…]  it becomes a corpus; files put in it are added and indexed                                                                     ┃
+│   watched folders are not walked on a timer in this session; [index now] walks one                                                                           ┃
+│   a file you open that is in no corpus is added to the corpus "opened" and indexed                                                                           ┃
+│                                                                                                                                                              ┃
+│RULES  in ~/rulesets/prod                                                                                                                                     ┃
+│   prod     2 rules in 2 files · [re-index] indexed 2026-11-17 14:02                                                                                          ┃
+│            last index: 14:05 · 9 samples scanned, 0 up to date                                                                                               ┃
+│   sbrules (~/shared/sbrules) is no longer a rule set: there is one, prod. Import it on the Rules page ([+ import…]) and its rules are scanned and listed     ┃
+│     again                                                                                                                                                    ┃
+│   linked (~/rulesets/linked) is no longer a rule set: there is one, prod. Import it on the Rules page ([+ import…]) and its rules are scanned and listed     ┃
+│     again                                                                                                                                                    ┃
+│   lost is no longer a rule set, and its folder (~/rulesets/lost) is not there: there is nothing to import                                                    ┃
+│   stray (~/rulesets/stray) is a folder of rules, not a rule set: import it on the Rules page ([+ import…]) and its rules are scanned and listed              │
+│   drafts are no longer scanned on open: a draft matches in its own test (Rules page), and everywhere once it is published                                    │
+│   every rule is on the Rules page: write, test, switch off and remove them there · rules written elsewhere come in by its [+ import…]                        │
+│                                                                                                                                                              │
+│THEME  the colors staticbench draws with                                                                                                                      │
+│   mocha            dark, soft colours (the default)                                                                                                          │
+│   latte            light background                                                                                                                          │
+│   tokyo-night      dark navy, neon accents                                                                                                                   │
+│   gruvbox          dark, warm colours                                                                                                                        │
+│   kanagawa         dark ink, muted Japanese colours                                                                                                          │
+│   rose-pine        dark plum, soft rose and gold                                                                                                             │
+│   everforest       dark green-grey, gentle on the eyes                                                                                                       │
+│   nord             dark slate, cool arctic blues                                                                                                             │
+│   dracula          dark, vivid purple and pink                                                                                                               │
+│   one-dark         dark grey, the Atom colours                                                                                                               │
+│   github-dark      near-black, GitHub's colours                                                                                                              │
+│   high-contrast    black background, bright colours                                                                                                          │
+│ ● mono             no colour: bold and underline only                                                                                                        │
+│   to make a theme of your own, run: staticbench theme export mocha --as mine                                                                                 │
+│   then edit the colors in ~/themes/mine.toml and pick it here                                                                                                │
+│                                                                                                                                                              │
+│OPENING  what staticbench shows as it starts                                                                                                                  │
+│ ● bench press      plays at start  [play it now]  a lifter holds a heavy bar for a few seconds; any key or click skips it                                    │
+│                                                                                                                                                              │
+│KEYS  your own keys, from [keys] in ~/config.toml                                                                                                             │
+└──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
+ o open file  ctrl+n new rule  L rules  , settings  f1 explain this view  ? keys for this view                                                    ▾ all actions
+ Cart 0 │ [:] palette  [ctrl+k] jump
+ NORMAL  Settings │ your rules, in ~/rulesets/prod: every one that is switched on is scanned on each file you open · the Rules page lists, edits and imports th…

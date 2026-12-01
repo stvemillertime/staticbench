@@ -1,0 +1,22 @@
+ fixture.dll × │ PE32+ │ x86-64 │ 2 KB
+ ◂ Back  Fwd ▸ │ Open… │ Status !  Analysis  Rules  Agent  Queue  ⚙ │ ? Keys  Explain  Ask ›1
+┌─ Evidence ───────────────┐┌─ Hex│Str│Struct│Fns│Dis│Xr┃Com│Diff ─────┐┌─ Inspector ────────────┐
+│/ search: type to find    ││fixture.dll › SB_Code › $c › 0x20f        ││THIS FILE ──────────────│
+│YARA-X  [all]            1││/ search: type to find                    ││name fixture.dll        │
+│ SB_Code                  ││fn entry · .pdata · 0x140001000–0x1400010…┃│folder /samples         │
+│STRINGS  [all]           4││── block 0x140001000 ─────────────────────┃│EVIDENCE ───────────────│
+│ ".text"                  ││140001000  push   rbp                     ┃│ yara  SB_Code · prod   │
+│ "`.pdata"                ││140001001  mov    rbp, rsp                ┃│yara:prod/SB_Code       │
+│ "@.xdata"                ││140001004  test   eax, eax                ┃│PREVALENCE ─────────────│
+│ "AAAAAAAA"               ││140001006  jz     0x14000100f             ┃│no index                │
+│                          ││── block 0x140001008 ─────────────────────┃│MATCHES 1 ──────────────│
+│                          ││140001008  call   0x140001040             ┃│▸$c 1/1 @0x20f +5       │
+│                          ││14000100d  jmp    0x140001014             ┃│                        │
+│                          ││── block 0x14000100f ─────────────────────┃│                        │
+│                          ││14000100f  mov    eax, 0x1                ┃│                        │
+│                          ││── block 0x140001014 ─────────────────────┃│                        │
+│                          ││140001014  pop    rbp                     ││pivot: no index (static…│
+└──────────────────────────┘└──────────────────────────────────────────┘└────────────────────────┘
+ INSTRUCTION  enter go to bytes  ] u next string  g x xrefs  g c find elsewhere     ▾ all actions
+ Cart 0 │ [:] palette  [ctrl+k] jump
+ NORMAL  Dis │ x86_64 0x14000100f @0x20f │ fn entry (.pdata): 4 blocks, 9 instructions │ theme mo…

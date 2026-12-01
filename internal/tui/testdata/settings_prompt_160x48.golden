@@ -1,0 +1,48 @@
+ fixture.dll × │ PE32+ │ x86-64 │ 2 KB
+ ◂ Back  Fwd ▸  History │ Open… │ Status !  Analysis  Rules  Agent  Queue  ⚙ │ ? Keys  Explain  Ask
+┌─ Settings ───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┐
+│                                                                                                                                                              │
+│PROMPTS  what the agent is told before the question · a changed one is a file in ~/prompts                                                                    │
+│   prompt       text      lines  used for                                                                                                                     │
+│   fixed core   read only 150    first, before every prompt: the fences, no tools, the answer · Enter shows it                                                │
+│   persona      built-in  15     every ask: who the agent is and how it answers                                                                               │
+│   bytes        built-in  9      an ask about bytes                                                                                                           │
+│   string *     built-in  7      an ask about a string                                                                                                        │
+│   blob         built-in  7      an ask about a blob (a structure, or bytes over 4 KiB)                                                                       │
+│   function     built-in  9      an ask about a function                                                                                                      │
+│   challenge    built-in  6      a challenge of a hypothesis                                                                                                  │
+│   followup     built-in  4      a follow-up question                                                                                                         │
+│   rule-help    built-in  17     help writing a rule                                                                                                          │
+│   recipe-help  built-in  10     help writing a recipe                                                                                                        │
+│   plugin-help  built-in  14     help writing a plugin                                                                                                        │
+│   the core, then the persona, then the task's prompt; an edited prompt is used by the next ask and never answered from the replay cache                      │
+│                                                                                                                                                              │
+│WHERE THINGS ARE                                                                                                                                              │
+│   home                ~                                                                                                                                      │
+│   index               ~/index.db                                                                                                                             │
+│   sample store        ~/store                                                                                                                                │
+│   rule sets           ~/rulesets                                                                                                                             │
+│   cases (your carts)  ~/cases                                                                                                                                │
+│   plugins             ~/plugins                                                                                                                              │
+│   these settings      ~/ui.toml                                                                                                                              │
+│   other options       ~/config.toml                                                                                                                          │
+│PROMPT string · built-in   [ctrl+s save] [esc done typing]                                                                                                    │
+│  1  TUNED-PROMPT-MARK                                                                                                                                        │
+│  2  Task: say what this string is for.                                                                                                                       │
+│  3                                                                                                                                                           │
+│  4  Use the functions that reference it (function_info, disasm) and the strings                                                                              │
+│  5  near it to say how the sample uses it: a C2 address, a mutex, a registry path,                                                                           ┃
+│  6  a format string, an error message from a library, a decoy. Say whether it is                                                                             ┃
+│  7  likely the sample's own or a library's (and so worthless in a rule). If it                                                                               ┃
+│  8  looks encoded, try to decode it with run_transform.                                                                                                      ┃
+│                                                                                                                                                              ┃
+│                                                                                                                                                              ┃
+│                                                                                                                                                              ┃
+│                                                                                                                                                              ┃
+│                                                                                                                                                              ┃
+│                                                                                                                                                              ┃
+│ after the fixed core (read only, above) and the persona · not saved                                                                                          ┃
+└──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
+ SETTING  enter change this  g a back to analysis  ctrl+r index now  ctrl+a add a folder  ] T next theme                                          ▾ all actions
+ Cart 0 │ [:] palette  [ctrl+k] jump
+ EDIT  Settings │ prompt string (built-in) · shown in the drawer below · Enter types in it │ typing in the prompt string · Esc when done · ctrl+s saves it (the…

@@ -1,0 +1,22 @@
+ fixture.dll × │ PE32+ │ x86-64 │ 2 KB
+ ◂ Back  Fwd ▸ │ Open… │ Status !  Analysis  Rules  Agent  Queue  ⚙ │ ? Keys  Explain  Ask ›1
+┌─ Evidence ───────────────┐┌─ Hex│Str│Struct│Fns│Dis│Xr┃Com│Diff ─────┐┌─ Inspector ────────────┐
+│/ search: type to find    ││fixture.dll › "krnl32.dll" › ascii › 0x408││THIS FILE ──────────────│
+│STRINGS  [all]          13││/ search: text, or bytes as {4d 5a}       ││name fixture.dll        │
+│ ".text"                  ││offset   00 01 02 03 04 05 06 07  ascii   ││folder /samples         │
+│ "`.rdata"                ││000003e8 00 00 00 00 00 00 00 00  ........││EVIDENCE ───────────────│
+│ "@.idata"                ││000003f0 00 00 00 00 00 00 00 00  ........││ string  ascii · static │
+│ "krnl32.dll"             ││000003f8 00 00 00 00 00 00 00 00  ........││string:b4e8978b5d6fa333…│
+│ "GetProcAddress"         ││00000400 00 00 00 00 00 00 00 00  ........││value krnl32.dll        │
+│ "Global\{4F1C-77A2}"     ││00000408 6b 72 6e 6c 33 32 2e 64  krnl32.d││PREVALENCE ─────────────│
+│ "cmd.exe /c %s"          ││00000410 6c 6c 00 00 00 00 47 65  ll....Ge┃│chaff: no build (static…│
+│ "http://203.0.113.7/gate…││00000418 74 50 72 6f 63 41 64 64  tProcAdd││MATCHES 1 ──────────────│
+│ +5 more                  ││00000420 72 65 73 73 00 00 00 00  ress....││▸ascii 1/1 @0x408 +10   │
+│                          ││00000428 47 6c 6f 62 61 6c 5c 7b  Global\{││META ───────────────────│
+│                          ││00000430 34 46 31 43 2d 37 37 41  4F1C-77A││encoding=ascii          │
+│                          ││00000438 32 7d 00 00 00 00 63 6d  2}....cm││type=static             │
+│                          ││00000440 64 2e 65 78 65 20 2f 63  d.exe /c││pivot: no index (static…│
+└──────────────────────────┘└──────────────────────────────────────────┘└────────────────────────┘
+ BYTES  v select  c add to cart  g F disassemble  / search                          ▾ all actions
+ Cart 0 │ [:] palette  [ctrl+k] jump
+ NORMAL  Hex │ 0x408 │ match 1/1 @0x408 ascii │ theme mono

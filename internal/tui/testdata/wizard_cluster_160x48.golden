@@ -1,0 +1,48 @@
+ fixture.dll × │ PE32+ │ x86-64 │ 2 KB
+ ◂ Back  Fwd ▸  History │ Open… │ Status !  Analysis  Rules  Agent  Queue  ⚙ │ ? Keys  Explain  Ask
+┌─ Cart ────────────────────────────┐┌─ Rules ────────────────────────────────────────────────────────────────────────────────────────────────────────────────┐◂
+│CART · 3 items · [W rule]          ││ no staticbench home: there is no prod rule set                                                                         │I
+│ [+ add to rule] [× clear]         ││ / filter: type to list only the rules that hold the text (name, tags, author, the rule's text)                         │n
+│STRINGS · 2                        ││IN PROGRESS · 1 · not in the library until saved (S)                                                                    │s
+│ [N of] F-0001 $s1 = "krnl32.dll" …││ ● MAL_Win_5057250e · fixture.dll  lint ✓ 1 to look at  not tested                                             [× close]│p
+│  [ascii+wide] nocase  xor  base64 ││↕─ MAL_Win_5057250e in progress · fixture.dll ──────────────────────────────────────────────────────────────────────────│e
+│ [N of] F-0002 $h1 = { 6B 72 6E 6C…││ [i type in it] [T test] [S save] [P publish] [+ A/B] [× close]                                                         │c
+│CONDITIONS · 1                     ││ ▸ CONDITION 3 of the cart's 3 items · [cluster]           │TEST · [T run test]                                         │t
+│ [cond] F-0003 pe.imphash() == "ea…││     [show the tuning]                                     │ no index or sample store: only the current sample is       │o
+│                                   ││RULE · 20 lines · [i type in it] [clear]                   │    scanned                                                 │r
+│                                   ││  1  rule MAL_Win_5057250e                                 │ goals     fp_files == 0                                    ││
+│                                   ││  2  {                                                     │ REFERENCES · 5 must match, 0 must not                      ││
+│                                   ││  3      meta:                                             │  · match    5057250eb095… (this sample) ·    [× ref] [open]││
+│                                   ││  4          author = "sm"                                 │    the sample the rule was written from  not run           ││
+│                                   ││  5          date = "1970-01-12"                           │  · match    9c0100000000… · pinned by the    [× ref] [open]││
+│                                   ││  6          version = 1                                   │    commonality finder  not run                             ││
+│                                   ││  7          reference_sha256 = "5057250eb095054df7ff7bff6 │  · match    9c0200000000… · pinned by the    [× ref] [open]││
+│                                   ││               ↪ 4ae04fc88edb52bf6714cef9ed0f353f981f16a"  │    commonality finder  not run                             ││
+│                                   ││  8          case = "5057250eb095"                         │  · match    9c0300000000… · pinned by the    [× ref] [open]││
+│                                   ││  9          cart_flags = "F-0001,F-0002,F-0003"           │    commonality finder  not run                             ││
+│                                   ││ 10          status = "draft"                              │  · match    9c0400000000… · pinned by the    [× ref] [open]││
+│                                   ││ 11          score = 50                                    │    commonality finder  not run                             ││
+│                                   ││ 12      strings:                                          │ T tests the rule: this sample, the references, then        ││
+│                                   ││ 13          $s1 = "krnl32.dll" ascii wide                 │    malware and goodware                                    ││
+│                                   ││ 14          $h1 = { 6B 72 6E 6C 33 32 2E 64 }             │                                                            ││
+│                                   ││ 15      condition:                                        │                                                            ││
+│                                   ││ 16          is_pe                                         │                                                            ││
+│                                   ││ 17          and filesize < 512KB                          │                                                            ││
+│                                   ││ 18          and pe.imphash() == "ea967b3ec38edde7c0ab7ba9 │                                                            ││
+│                                   ││               ↪ 1eb6fa12"                                 │                                                            ││
+│                                   ││ 19          and all of ($s1, $h1)                         │                                                            ││
+│                                   ││ 20  }                                                     │                                                            ││
+│                                   ││ ▸ LINT ✓ compiles · 1 warning · [show the findings] · ⚠ l…│                                                            ││
+│                                   ││                                                           │                                                            ││
+│                                   ││                                                           │                                                            ││
+│                                   ││                                                           │                                                            ││
+│                                   ││                                                           │                                                            ││
+│                                   ││                                                           │                                                            ││
+│                                   ││                                                           │                                                            ││
+│                                   ││                                                           │                                                            ││
+│                                   ││                                                           │                                                            ││
+│                                   ││                                                           │                                                            ││
+└───────────────────────────────────┘└────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘│
+ RULE TEXT  T test on both corpora  ] t next template  ] n need one more  [ n one fewer  i type in the rule  S save draft  P publish              ▾ all actions
+ Cart 3: $s1 krnl32.dll, $h1 6B726E6C…, imphash │ [:] palette  [ctrl+k] jump
+ NORMAL  Rules │ wizard │ 2 of 2 strings must match │ theme mono

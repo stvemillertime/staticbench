@@ -1,0 +1,54 @@
+version: "2"
+
+run:
+  timeout: 5m
+  tests: true
+
+linters:
+  default: standard   # errcheck, govet, ineffassign, staticcheck, unused
+  enable:
+    - bodyclose
+    - errorlint
+    - gocritic
+    - gosec
+    - misspell
+    - nilerr
+    - revive
+    - unconvert
+    - unparam
+  settings:
+    staticcheck:
+      # Defaults, minus QF1001: grammar predicates read better as !(a || b).
+      checks: ["all", "-ST1000", "-ST1003", "-ST1016", "-ST1020", "-ST1021", "-ST1022", "-QF1001"]
+    misspell:
+      # ELF's Elf_Rela / SHT_RELA / .rela.dyn, not "real".
+      ignore-rules: ["rela"]
+    gosec:
+      excludes:
+        - G304 # file paths come from the analyst; samples are opened read-only by design
+    revive:
+      rules:
+        - name: exported
+          disabled: true
+        - name: package-comments
+          disabled: true
+  exclusions:
+    presets:
+      - std-error-handling
+    rules:
+      - path: _test\.go
+        linters: [gosec, unparam]
+      # Fixture generators write fixed-width header fields by design, and the
+      # malformed variants deliberately store out-of-range values.
+      - path: testdata/gen/
+        linters: [gosec]
+        text: G115
+      # Fixtures must be reproducible, so they use a seeded PRNG.
+      - path: testdata/gen/
+        linters: [gosec]
+        text: G404
+
+formatters:
+  enable:
+    - gofmt
+    - goimports

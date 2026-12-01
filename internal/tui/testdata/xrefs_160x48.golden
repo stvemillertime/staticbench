@@ -1,0 +1,48 @@
+ fixture.dll × │ PE32+ │ x86-64 │ 4 KB
+ ◂ Back  Fwd ▸  History │ Open… │ Status !  Analysis  Rules  Agent  Queue  ⚙ │ ? Keys  Explain  Ask
+┌─ Evidence ───────────────┐┌─ Hex │ Strings │ Structures │ Functions │ Dis │ Xrefs ┃ compare Common │ Diff ─────────────────────────┐┌─ Inspector ────────────┐
+│/ search: type to find    ││fixture.dll › .rdata › 0x600                                                                            ││THIS FILE ──────────────│
+│YARA-X  [all]            3││/ search: type to find                                                                                  ││name fixture.dll        │
+│ SB_Condition        0m 0g││xrefs  1 to VirtualAlloc iat · 3 from fn entry                                                          ││folder /samples         │
+│ SB_Loader           5m 0g││   address        where                                how          instruction                         ││size 4 KB (4,608 bytes) │
+│ SB_Stale          ~12m 0g││── xrefs to VirtualAlloc iat (1) ──                                                                     ││format PE32+            │
+│CAPA  [all]              0││▸~ 0x140001007    entry +0x7                           import call  call qword ptr [rip+0x5033]         ││sha256                  │
+│ capa: not enabled        ││── xrefs from fn entry (3) ──                                                                           ││ 1b877f274a812e74e0534da│
+│FEATURES  [all]         94││ ~ 0x140001000    "krnl32.dll" str                     rip lea      lea rcx, [rip+0xff9]                ││ 506d26c00781c7e08bb89eb│
+│ features: YARA-X modules…││ ~ 0x140001007    VirtualAlloc iat                     import call  call qword ptr [rip+0x5033]         ││ 9a442023f193e2884c     │
+│ base_of_code 4096  15m 0g││ ~ 0x14000100d    0x140003000 data                     rip load     mov rax, qword ptr [rip+0x1fec]     ││EVIDENCE ───────────────│
+│ chr 34             17m 0g││                                                                                                        ││none selected: click a  │
+│ checksum 0          7m 0g││                                                                                                        ││row in Evidence, or n   │
+│ data_dir.size 0    32m 3g││                                                                                                        ││                        │
+│ data_dir.size 24   28m 0g││                                                                                                        ││                        │
+│ data_dir.size 32    5m 2g││                                                                                                        ││                        │
+│ data_dir.size 36   10m 6g││                                                                                                        ││                        │
+│ data_dir.size 40   14m 0g││                                                                                                        ││                        │
+│ dll_chr 33120       8m 0g││                                                                                                        ││                        │
+│ entry_point 1024    9m 2g││                                                                                                        ││                        │
+│ …y_point_raw 4096  14m 0g││                                                                                                        ││                        │
+│ …le_alignment 512  14m 1g││                                                                                                        ││                        │
+│ +82 more                 ││                                                                                                        ││                        │
+│STRINGS  [all]          13││                                                                                                        ││                        │
+│ ".text"                  ││                                                                                                        ││                        │
+│ "`.rdata"                ││                                                                                                        ││                        │
+│ "@.data"                 ││                                                                                                        ││                        │
+│ ".pdata"                 ││                                                                                                        ││                        │
+│ "@.xdata"                ││                                                                                                        ││                        │
+│ "@.idata"                ││                                                                                                        ││                        │
+│ ".reloc"                 ││                                                                                                        ││                        │
+│ "krnl32.dll"             ││                                                                                                        ││                        │
+│ +5 more                  ││                                                                                                        ││                        │
+│                          ││                                                                                                        ││                        │
+│                          ││                                                                                                        ││                        │
+│                          ││                                                                                                        ││                        │
+│                          ││                                                                                                        ││                        │
+│                          ││                                                                                                        ││                        │
+│                          ││                                                                                                        ││                        │
+│                          ││                                                                                                        ││                        │
+│                          ││                                                                                                        ││                        │
+│                          ││ = exact  ~ pattern  ↵ open fn                                                                          ││pivot: no index (static…│
+└──────────────────────────┘└────────────────────────────────────────────────────────────────────────────────────────────────────────┘└────────────────────────┘
+ XREF  g r open referencing function                                                                                                              ▾ all actions
+ Cart 0 │ [:] palette  [ctrl+k] jump
+ NORMAL  Xrefs │ xref 1/4 0x140001007 │ VirtualAlloc iat: 1 xref (↵ opens the referencing function) │ theme mono

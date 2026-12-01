@@ -1,0 +1,263 @@
+From deed7dd1914b6cb36de70a8b51ca37439b437666 Mon Sep 17 00:00:00 2001
+From: staticbench <noreply@staticbench.invalid>
+Date: Wed, 11 Nov 2026 00:02:11 -0500
+Subject: [PATCH] capi, go: expose module outputs
+ (yrx_scanner_iter_module_outputs)
+
+Adds yrx_scanner_keep_module_outputs and yrx_scanner_iter_module_outputs,
+which hand the last scan's module outputs to a callback as serialized
+protobuf, plus Scanner.KeepModuleOutputs / Scanner.ModuleOutputs in the Go
+binding. Mirrors ScanResults::module_outputs() in the Rust API.
+---
+ capi/src/scanner.rs  | 111 +++++++++++++++++++++++++++++++++++++++++++
+ go/module_outputs.go |  75 +++++++++++++++++++++++++++++
+ 2 files changed, 186 insertions(+)
+ create mode 100644 go/module_outputs.go
+
+diff --git a/capi/src/scanner.rs b/capi/src/scanner.rs
+index 7c64d24..51f1fcb 100644
+--- a/capi/src/scanner.rs
++++ b/capi/src/scanner.rs
+@@ -124,6 +124,29 @@ pub struct YRX_SCANNER<'r, 'm> {
+         *mut c_void,
+     )>,
+     module_data: HashMap<&'m str, &'m [u8]>,
++    /// When true, every successful scan serializes each module's output
++    /// into `module_outputs`. See [`yrx_scanner_keep_module_outputs`].
++    keep_module_outputs: bool,
++    /// Module outputs (fully-qualified protobuf message name, serialized
++    /// protobuf bytes) produced by the last successful scan.
++    module_outputs: Vec<(CString, CString, Vec<u8>)>,
++}
++
++/// Replaces `dst` with the serialized module outputs in `results`.
++fn capture_module_outputs(
++    dst: &mut Vec<(CString, CString, Vec<u8>)>,
++    results: &yara_x::ScanResults,
++) {
++    dst.clear();
++    for (name, output) in results.module_outputs() {
++        let Ok(bytes) = output.write_to_bytes_dyn() else { continue };
++        let full_name = output.descriptor_dyn().full_name().to_owned();
++        if let (Ok(name), Ok(full_name)) =
++            (CString::new(name), CString::new(full_name))
++        {
++            dst.push((name, full_name, bytes));
++        }
++    }
+ }
+ 
+ /// Creates a [`YRX_SCANNER`] object that can be used for scanning data with
+@@ -157,6 +180,8 @@ pub unsafe extern "C" fn yrx_scanner_create(
+         inner: InnerScanner::SingleBlock(yara_x::Scanner::new(rules.inner())),
+         on_matching_rule: None,
+         module_data: HashMap::new(),
++        keep_module_outputs: false,
++        module_outputs: Vec::new(),
+     }));
+ 
+     _yrx_set_last_error::<&str>(None);
+@@ -298,8 +323,12 @@ pub unsafe extern "C" fn yrx_scanner_scan(
+         InnerScanner::None => unreachable!(),
+     };
+ 
++    scanner.module_outputs.clear();
+     match scan_results {
+         Ok(results) => {
++            if scanner.keep_module_outputs {
++                capture_module_outputs(&mut scanner.module_outputs, &results);
++            }
+             if let Some((callback, user_data)) = scanner.on_matching_rule {
+                 for r in results.matching_rules() {
+                     callback(&YRX_RULE::new(r), user_data);
+@@ -362,8 +391,12 @@ pub unsafe extern "C" fn yrx_scanner_scan_file(
+         InnerScanner::None => unreachable!(),
+     };
+ 
++    scanner.module_outputs.clear();
+     match scan_results {
+         Ok(results) => {
++            if scanner.keep_module_outputs {
++                capture_module_outputs(&mut scanner.module_outputs, &results);
++            }
+             if let Some((callback, user_data)) = scanner.on_matching_rule {
+                 for r in results.matching_rules() {
+                     callback(&YRX_RULE::new(r), user_data);
+@@ -498,8 +531,12 @@ pub unsafe extern "C" fn yrx_scanner_finish(
+         }
+     };
+ 
++    scanner.module_outputs.clear();
+     match scanner.inner.make_multi_block().finish() {
+         Ok(results) => {
++            if scanner.keep_module_outputs {
++                capture_module_outputs(&mut scanner.module_outputs, &results);
++            }
+             if let Some((callback, user_data)) = scanner.on_matching_rule {
+                 for r in results.matching_rules() {
+                     callback(&YRX_RULE::new(r), user_data);
+@@ -843,6 +880,80 @@ pub unsafe extern "C" fn yrx_scanner_on_console_log(
+     YRX_RESULT::YRX_SUCCESS
+ }
+ 
++/// Callback function passed to [`yrx_scanner_iter_module_outputs`].
++///
++/// Receives the module name as it appears in `import` statements (e.g.
++/// `"pe"`), the fully-qualified name of the protobuf message that holds the
++/// module's output (e.g. `"pe.PE"`), a pointer to the serialized protobuf
++/// bytes and their length, plus the `user_data` pointer passed to
++/// [`yrx_scanner_iter_module_outputs`]. All pointers are valid only during
++/// the callback.
++pub type YRX_MODULE_OUTPUT_CALLBACK = Option<
++    extern "C" fn(
++        module_name: *const c_char,
++        message_name: *const c_char,
++        data: *const u8,
++        len: usize,
++        user_data: *mut c_void,
++    ) -> (),
++>;
++
++/// Tells the scanner whether to keep the output of every module after each
++/// scan, so it can be read with [`yrx_scanner_iter_module_outputs`].
++///
++/// Disabled by default, because serializing module outputs has a cost.
++/// Only modules imported by the compiled rules produce output.
++#[unsafe(no_mangle)]
++pub unsafe extern "C" fn yrx_scanner_keep_module_outputs(
++    scanner: *mut YRX_SCANNER,
++    yes: bool,
++) -> YRX_RESULT {
++    let Some(scanner) = scanner.as_mut() else {
++        _yrx_set_last_error(Some("`scanner` pointer cannot be null"));
++        return YRX_RESULT::YRX_INVALID_ARGUMENT;
++    };
++    scanner.keep_module_outputs = yes;
++    if !yes {
++        scanner.module_outputs.clear();
++    }
++    _yrx_set_last_error::<&str>(None);
++    YRX_RESULT::YRX_SUCCESS
++}
++
++/// Iterates over the module outputs produced by the last successful scan,
++/// calling `callback` once per module, with the output serialized as
++/// protobuf bytes.
++///
++/// Outputs are kept only when [`yrx_scanner_keep_module_outputs`] was enabled
++/// before the scan. Every scan clears the previous outputs, so after a failed
++/// scan there is nothing to iterate.
++#[unsafe(no_mangle)]
++pub unsafe extern "C" fn yrx_scanner_iter_module_outputs(
++    scanner: *mut YRX_SCANNER,
++    callback: YRX_MODULE_OUTPUT_CALLBACK,
++    user_data: *mut c_void,
++) -> YRX_RESULT {
++    let Some(scanner) = scanner.as_ref() else {
++        _yrx_set_last_error(Some("`scanner` pointer cannot be null"));
++        return YRX_RESULT::YRX_INVALID_ARGUMENT;
++    };
++    let Some(callback) = callback else {
++        _yrx_set_last_error(Some("`callback` pointer cannot be null"));
++        return YRX_RESULT::YRX_INVALID_ARGUMENT;
++    };
++    for (name, full_name, bytes) in &scanner.module_outputs {
++        callback(
++            name.as_ptr(),
++            full_name.as_ptr(),
++            bytes.as_ptr(),
++            bytes.len(),
++            user_data,
++        );
++    }
++    _yrx_set_last_error::<&str>(None);
++    YRX_RESULT::YRX_SUCCESS
++}
++
+ /// Callback function passed to [`yrx_scanner_iter_slowest_rules`].
+ ///
+ /// The callback function receives pointers to the namespace and rule name,
+diff --git a/go/module_outputs.go b/go/module_outputs.go
+new file mode 100644
+index 0000000..b05e565
+--- /dev/null
++++ b/go/module_outputs.go
+@@ -0,0 +1,75 @@
++package yara_x
++
++// #include <yara_x.h>
++//
++// enum YRX_RESULT static inline _yrx_scanner_iter_module_outputs(
++//     struct YRX_SCANNER *scanner,
++//     YRX_MODULE_OUTPUT_CALLBACK callback,
++//     uintptr_t handle)
++// {
++//   return yrx_scanner_iter_module_outputs(scanner, callback, (void*) handle);
++// }
++//
++// extern void moduleOutputCallback(char*, char*, uint8_t*, size_t, uintptr_t);
++import "C"
++
++import (
++	"runtime"
++	"runtime/cgo"
++	"unsafe"
++)
++
++// ModuleOutput is the output a YARA-X module produced for the scanned data,
++// serialized as protobuf.
++type ModuleOutput struct {
++	// Module is the name used in `import` statements, for example "pe".
++	Module string
++	// Message is the fully-qualified protobuf message name, for example
++	// "pe.PE".
++	Message string
++	// Data holds the serialized protobuf message.
++	Data []byte
++}
++
++// KeepModuleOutputs tells the scanner to keep each module's output after
++// every scan, so that it can be read with [Scanner.ModuleOutputs]. It is
++// disabled by default because serializing the outputs has a cost. Only the
++// modules imported by the rules produce output.
++func (s *Scanner) KeepModuleOutputs(yes bool) {
++	if C.yrx_scanner_keep_module_outputs(s.cScanner, C.bool(yes)) != C.YRX_SUCCESS {
++		panic("yrx_scanner_keep_module_outputs failed")
++	}
++	runtime.KeepAlive(s)
++}
++
++//export moduleOutputCallback
++func moduleOutputCallback(module *C.char, message *C.char, data *C.uint8_t, n C.size_t, handle C.uintptr_t) {
++	h := cgo.Handle(handle)
++	outputs, ok := h.Value().(*[]ModuleOutput)
++	if !ok {
++		panic("moduleOutputCallback didn't receive a *[]ModuleOutput")
++	}
++	*outputs = append(*outputs, ModuleOutput{
++		Module:  C.GoString(module),
++		Message: C.GoString(message),
++		Data:    C.GoBytes(unsafe.Pointer(data), C.int(n)),
++	})
++}
++
++// ModuleOutputs returns the module outputs produced by the last successful
++// scan. It returns nil unless [Scanner.KeepModuleOutputs] was enabled before
++// that scan.
++func (s *Scanner) ModuleOutputs() []ModuleOutput {
++	var outputs []ModuleOutput
++	h := cgo.NewHandle(&outputs)
++	defer h.Delete()
++	r := C._yrx_scanner_iter_module_outputs(
++		s.cScanner,
++		C.YRX_MODULE_OUTPUT_CALLBACK(C.moduleOutputCallback),
++		C.uintptr_t(h))
++	runtime.KeepAlive(s)
++	if r != C.YRX_SUCCESS {
++		panic("yrx_scanner_iter_module_outputs failed")
++	}
++	return outputs
++}
+-- 
+2.39.5 (Apple Git-154)
+

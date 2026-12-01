@@ -1,0 +1,22 @@
+ fixture.dll × │ PE32+ │ x86-64 │ 2 KB
+ ┌─ Keys · Hex ────────────────────────────────── tab: every view · click runs it · Esc closes ─┐
+┌│ HEX                                            g B               XOR brute force…            │┐
+││ v                 Start or clear a selection   g K               Carve the object here       ││
+││ shift+left/down/up/right  Select bytes         ] e  [ e          Next / previous carved obje…││
+││ Y                 Copy offset                  g E               Expand archive              ││
+││ g d               Disassemble selection        g P               Archive password…           ││
+││ g F               Disassemble function         ] d  [ d          Diff: changed range         ││
+││ g x               List xrefs to here           f F               Next / previous match of th…││
+││ g I               Which rules match here                                                     ││
+││ g C               Add as masked hex            EVERYWHERE                                    ││
+││ g n               Add neighborhood to cart     ctrl+w h/j/k/l    Focus panel                 ││
+││ ] r  [ r          Next / previous region       ctrl+w w          Focus next panel            ││
+││ X                 Open as derived buffer       ctrl+w >/</+/-    Resize panel                ││
+││ g p               Go to source in parent       z                 Zoom panel                  ││
+││ A                 Read as x86 / x64 / arm64    1–9  ] v  [ v     Switch view                 ││
+││ g X               Transform… (recipe editor)   g >               Hidden tabs                 ││
+││ g R               Apply a saved recipe…        g a               Analysis page               ││
+└│ g .               Apply the last recipe again  ctrl+w c          Close this view             │┘
+ │ g ^               Decode base64                ctrl+p            Command palette             │
+ └─────────────────────────────────────────────────────────────────── j/k scroll · 1–36 of 157 ─┘
+ NORMAL  Hex │ 0x0 │ theme mono

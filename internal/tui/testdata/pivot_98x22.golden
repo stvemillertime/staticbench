@@ -1,0 +1,22 @@
+ fixture.dll × │ PE32+ │ x86-64 │ 2 KB
+ ◂ Back  Fwd ▸ │ Open… │ Status !  Analysis  Rules  Agent  Queue  ⚙ │ ? Keys  Explain  Ask ›1
+┌─ Evidence ───────────────┐┌─ Hex│Str│Struct│Fns│Dis│Xr┃Com│Diff ─────┐┌─ Inspector ────────────┐
+│/ search: type to find    ┃│fixture.dll › SB_Loader › $s1 › 0x408     ││SAMPLE UNDER THE CURSOR │
+│YARA-X  [all]            3┃│/ search: text, or bytes as {4d 5a}       ││name 78d208             │
+│ SB_Condition        0m 0g┃│offset   00 01 02 03 04 05 06 07  ascii   ││folder x                │
+│ SB_Loader           5m 0g┃│000003e8 00 00 00 00 00 00 00 00  ........││sha256                  │
+│ SB_Stale          ~12m 0g┃│000003f0 00 00 00 00 00 00 00 00  ........││ 78d20855b7749cfec51ffba│
+│CAPA  [all]              0┃│000003f8 00 00 00 00 00 00 00 00  ........││ 49349a623b2b3049dfc811d│
+│ capa: not enabled        ││00000400 00 00 00 00 00 00 00 00  ........││PIVOT ──────────────────│
+│FEATURES  [all]         69││00000408 6b 72 6e 6c 33 32 2e 64  krnl32.d││[pinned] 5 mal / 0 good ┃
+│ features: YARA-X modules…││00000410 6c 6c 00 00 00 00 47 65  ll....Ge┃│ yara:prod/SB_Loader    ┃
+│ base_of_code 4096  15m 0g││00000418 74 50 72 6f 63 41 64 64  tProcAdd││     sha256    pol      │
+│ chr 8226           14m 0g││00000420 72 65 73 73 00 00 00 00  ress....││ [ ] 8177…15a1 mal      │
+│ checksum 0          7m 0g││00000428 47 6c 6f 62 61 6c 5c 7b  Global\{││ 2024-04-10 00:00:00 UTC│
+│ data_dir.size 0    32m 3g││00000430 34 46 31 43 2d 37 37 41  4F1C-77A││▸[ ] 78d2…0200 mal      │
+│ data_dir.size 24   28m 0g││00000438 32 7d 00 00 00 00 63 6d  2}....cm││ 2024-03-02 00:00:00 UTC│
+│↓ STRINGS 13              ││00000440 64 2e 65 78 65 20 2f 63  d.exe /c││                        │
+└──────────────────────────┘└──────────────────────────────────────────┘└────────────────────────┘
+ SAMPLE  enter open  d diff with this  space tick  a tick all  t mal/good           ▾ all actions
+ Cart 0 │ [:] palette  [ctrl+k] jump
+ NORMAL  Inspector │ row 2/6 · malware/x/78d208 │ theme mono

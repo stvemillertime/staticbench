@@ -1,0 +1,22 @@
+ fixture.dll × │ PE32+ │ x86-64 │ 2 KB
+ ◂ Back  Fwd ▸ │ Open… │ Status !  Analysis  Rules  Agent  Queue  ⚙ │ ? Keys  Explain  Ask ›1
+┌─ Evidence ───────────────┐┌─ Hex│Str│Struct│Fns│Dis│Xr┃Com│Diff ─────┐┌─ Inspector ────────────┐
+│/┌─ Jump to anything ─────────────────────────────────────────────────────────────── 9 found ─┐─│
+│Y│> dll▏                                                                                      │ │
+│ │ all 9   sec 0   fn 0   sym 2   ev 4   rule 0   file 0   str 3                              │ │
+│ │▸ sym  kernel32.dll!VirtualAlloc                                                      0x640 │ │
+│ │  sym  kernel32.dll!LoadLibraryA                                                      0x648 │ │
+│C│  ev   pe.dll_characteristics=33120                                                         │ │
+│ │  ev   pe.imports=kernel32.dll!VirtualAlloc                                                 │f│
+│F│  ev   pe.imports=kernel32.dll!LoadLibraryA                                                 │c│
+│ │  ev   pe.import_details.library_name=kernel32.dll                                          │ │
+│ │  str  krnl32.dll                                                                     0x408 │─│
+│ │  str  stager.dll                                                                     0x4a6 │ │
+│ │  str  kernel32.dll                                                                   0x678 │ │
+│ ├────────────────────────────────────────────────────────────────────────────────────────────┤ │
+│ │ Enter shows it in Hex · Tab: next kind · F1 explains                                       │ │
+│↓└────────────────────────────────────────────────────────────────────────────────────────────┘…│
+└──────────────────────────┘└──────────────────────────────────────────┘└────────────────────────┘
+ BYTES  v select  c add to cart  g F disassemble  / search                          ▾ all actions
+ Cart 0 │ [:] palette  [ctrl+k] jump
+ NORMAL  Hex │ 0x0 │ theme mono

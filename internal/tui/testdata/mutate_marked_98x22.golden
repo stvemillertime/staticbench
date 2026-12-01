@@ -1,0 +1,22 @@
+ fixture.dll × │ PE32+ │ x86-64 │ 2 KB
+ ◂ Back  Fwd ▸ │ Open… │ Status !  Analysis  Rules  Agent  Queue  ⚙ │ ? Keys  Explain  Ask ›1
+┌─ Evidence ───────────────┐┌─ Hex│Strings│Struct│Fns│Dis│Xr┃Com│Diff ─┐┌─ Inspector ────────────┐
+│┌─ Mutations · 2 strings ──────────────────────────────────────────────────────────────────────┐│
+││ STRINGS · one a line                │ MUTATIONS · 65 of 113 picked  [all] [none]             ││
+││  1  .text                           │ [x] YARA-X modifiers (6)                               ││
+││  2  @.idata                         │   [x] wide (UTF-16LE)                                  ││
+││                                     │   [x] base64                                           ││
+││                                     │   [x] base64wide                                       ││
+││                                     │   [x] wide base64 (PowerShell -enc)                    ││
+││                                     │   [x] base64url                                        ││
+││                                     │   [x] base64 of reversed                               ││
+│├─────────────────────────────────────┴────────────────────────────────────────────────────────┤│
+││ PREVIEW · base64                                                                             ││
+││  $text_b64mod = ".text" base64  // base64 of ".text"                                         ││
+││  $idata_b64mod = "@.idata" base64  // base64 of "@.idata"                                    ││
+│├──────────────────────────────────────────────────────────────────────────────────────────────┤│
+││   condition [any of them]  [ ] PE files only    135 patterns · 21 weak · 3 shared            ││
+└│   [ctrl+s make rule]  [ctrl+r add to this rule]  [esc cancel]   tab: next pane · space picks │┘
+ └──────────────────────────────────────────────────────────────────────────────────────────────┘
+ Cart 0 │ [:] palette  [ctrl+k] jump
+ NORMAL  Strings │ str 4/13 0x408 │ mutations of 2 strings: pick how they are hidden, then Make r…

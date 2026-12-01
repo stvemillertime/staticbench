@@ -1,0 +1,41 @@
+# Build output
+/staticbench
+/sbgen
+/bin/
+/.build/
+*.test
+*.out
+*.prof
+
+# The example plugins' programs, when they are built where they are
+/examples/plugins/entropy-map/entropy-map
+/examples/plugins/hidden-pe/hidden-pe
+*.wasm
+
+# Never commit samples or generated fixtures (see CLAUDE.md "Safety")
+/testdata/out/
+/corpora/
+*.exe
+*.dll
+*.sys
+*.bin
+*.zip
+*.7z
+*.vir
+*.malware
+
+# Fuzz caches are kept (testdata/fuzz/...); local corpora are not
+.staticbench/
+
+# Editors / OS
+.DS_Store
+.idea/
+.vscode/
+*.swp
+
+# Claude Code local state
+.claude/settings.local.json
+.claude/worktrees/
+
+# make check-public's private terms (tools/checkpublic): never committed
+.check-public.deny

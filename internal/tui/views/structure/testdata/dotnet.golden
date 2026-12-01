@@ -1,0 +1,63 @@
+native parsers + module features
+▾ PE32 x86
+  ▾ .NET  v4.0.30319
+    ▾ CLR header        0x210       72 B
+        runtime      2.5
+        flags        ILONLY
+        entry point  Sb.Gen.Program::Main  token 0x06000001
+        metadata     0x2a8                 736 B
+        resources    0x288                 32 B
+      metadata root     v4.0.30319
+    ▾ streams (5)
+        #~        0x314  312 B
+        #Strings  0x44c  160 B
+        #US       0x4ec  116 B
+        #GUID     0x560   16 B
+        #Blob     0x570   24 B
+    ▾ tables (12)
+        Module            1  10 B
+        TypeRef           1   6 B
+        TypeDef           3  42 B
+        Field             1   6 B
+        MethodDef         5  70 B
+        ModuleRef         2   4 B
+        ImplMap           2  16 B
+        FieldRVA          1   6 B
+        Assembly          1  22 B
+        AssemblyRef       2  40 B
+        ManifestResource  1  12 B
+        NestedClass       1   4 B
+    ▾ assembly          sbgen       1.2.3.4
+        name     sbgen
+        version  1.2.3.4
+        module   sbgen.exe
+        MVID     0000005b-0000-0000-0000-0000000000d0  module version ID: one build
+    ▾ assembly refs (2)
+        mscorlib  4.0.0.0  token b77a5c561934e089
+        System    4.0.0.0
+    ▾ P/Invoke imports (2 dlls, 2 fns)
+      ▾ user32.dll  1 fns
+          MessageBoxW  Sb.Gen.Program::MessageBoxW
+      ▾ kernel32    1 fns
+          VirtualAlloc  Sb.Gen.Program::Alloc
+    ▾ module refs (2)
+        user32.dll
+        kernel32
+    ▾ types (2)
+      ▾ Sb.Gen.Program        4 methods
+          Main         tiny      7 B  0x259  entry point · IL; header 0x258
+          Run          fat      13 B  0x26c  IL; header 0x260
+          MessageBoxW  pinvoke  no body: a DllImport
+          Alloc        pinvoke  no body: a DllImport
+      ▾ Sb.Gen.Program/Inner  1 method
+          .ctor  tiny  1 B  0x27d  IL; header 0x27c
+    ▾ resources (1)
+        Sb.Gen.payload.bin  0x0  23 B  at 0x28c
+    ▾ field data (1)
+        seed  0x280  8 B
+    ▾ user strings (5)  0x4ec       116 B
+        oeh                         6 B
+        Lpcg                        8 B
+        http://gate.example/x.php  50 B
+        Привет                     12 B
+        evil\u202etxt.exe          24 B

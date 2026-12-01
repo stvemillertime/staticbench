@@ -1,0 +1,59 @@
+staticbench
+Copyright 2026 The staticbench authors
+
+This product is licensed under the Apache License, Version 2.0 (see
+LICENSE). It includes and is derived from software by others, listed with
+their licences in THIRD_PARTY.md. The notices that those works ask to be
+carried follow.
+
+------------------------------------------------------------------------
+
+Cerebro string mutations (internal/mutate is a port of its catalogue)
+Copyright (c) 2022 Stairwell, Inc.
+Licensed under the MIT License; the text is in THIRD_PARTY.md.
+
+------------------------------------------------------------------------
+
+YARA-X (the module definitions in internal/engine/yarax/modschema/protos,
+the patch in third_party/yara-x, and the code that reads files as YARA-X
+does)
+Copyright (c) 2024. The YARA-X Authors. All Rights Reserved.
+Licensed under the BSD 3-Clause License; the text is in
+internal/engine/yarax/modschema/protos/LICENSE.
+
+------------------------------------------------------------------------
+
+Bubble Tea (third_party/bubbletea)
+Copyright (c) 2020-2026 Charmbracelet, Inc.
+Licensed under the MIT License; the text is in
+third_party/bubbletea/LICENSE.
+
+------------------------------------------------------------------------
+
+arm64asm, from golang.org/x/arch (third_party/arm64asm)
+Copyright 2015 The Go Authors.
+Licensed under the BSD 3-Clause License; the text is in
+third_party/arm64asm/LICENSE.
+
+------------------------------------------------------------------------
+
+winapi (the property and folder names in internal/parsers/lnk/names_gen.go
+are generated from it)
+Copyright (c) 2015-2018 The winapi-rs Developers
+Licensed under the MIT License or the Apache License, Version 2.0, at your
+option; used here under the Apache License, Version 2.0.
+
+------------------------------------------------------------------------
+
+The following notices are those of dependencies licensed under the Apache
+License, Version 2.0, that ship a NOTICE file.
+
+wazero
+Copyright 2020-2023 wazero authors
+
+Trend Locality Sensitive Hash (TLSH)
+Copyright 2010-2014 Trend Micro
+Copyright 2017 Lukas Rist
+
+This product is derived from software developed at
+Trend Micro (http://www.trendmicro.com/)

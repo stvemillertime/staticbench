@@ -1,0 +1,434 @@
+// Command {{.Name}} is a staticbench {{.Kind}} plugin.
+//
+// staticbench starts this program, writes JSON-RPC 2.0 requests to its
+// standard input and reads its answers from its standard output: one
+// JSON object per line, nothing else. Print your own messages to
+// standard error (they end up in staticbench's log), never to standard
+// output: a line there that is not JSON-RPC stops the plugin.
+//
+// The protocol, the host methods and the limits are in staticbench's
+// docs/PLUGINS.md. Build with "go build" in this folder, then:
+//
+//	staticbench plugin check {{.Name}} --run
+package main
+
+import (
+	"bufio"
+{{- if eq .Kind "engine"}}
+	"encoding/hex"
+{{- end}}
+	"encoding/json"
+{{- if eq .Kind "transform"}}
+	"errors"
+{{- end}}
+	"fmt"
+	"os"
+	"strconv"
+	"sync"
+)
+
+const (
+	name    = "{{.Name}}"
+	version = "0.1.0"
+	kind    = "{{.Kind}}"
+	api     = "1"
+)
+
+// handle answers one request from staticbench. What it returns is the
+// result; an *rpcError is sent as the error. It runs on its own
+// goroutine, so it may call the host (host, readBuffer, logf) and wait.
+func handle(method string, params json.RawMessage) (any, error) {
+	switch method {
+	case "initialize":
+		// The handshake. params holds the host's name and version and the
+		// limits this plugin runs under (limits.timeout_ms, memory_mb,
+		// max_message_bytes, max_read_bytes).
+		return map[string]string{"api": api, "name": name, "version": version, "kind": kind}, nil
+	case "shutdown":
+		// Answer, then exit: main does that once the answer is written.
+		return struct{}{}, nil
+	}
+{{- if eq .Kind "transform"}}
+	if method == "transform.apply" {
+		// One step of a recipe: "plugin.{{.Name}}(key=0x41)". data is the
+		// step's input (base64 on the wire); params holds every parameter
+		// plugin.toml lists, the ones the analyst did not write with their
+		// defaults.
+		var p struct {
+			Data   []byte `json:"data"`
+			Params struct {
+				Key int `json:"key"`
+			} `json:"params"`
+		}
+		if err := json.Unmarshal(params, &p); err != nil {
+			return nil, &rpcError{Code: -32602, Message: err.Error()}
+		}
+		out, err := apply(p.Data, byte(p.Params.Key))
+		if err != nil {
+			// The step fails with this message and the plugin goes on.
+			return nil, &rpcError{Code: -32000, Message: err.Error()}
+		}
+		return map[string][]byte{"data": out}, nil
+	}
+{{- else if eq .Kind "engine"}}
+	if method == "engine.analyze" {
+		// One buffer to analyze: an opened file, or bytes derived from one.
+		// buffer is its ID (its sha256), format is "pe", "elf", "macho",
+		// "pdf"… or "" when staticbench does not know it. Read it with
+		// readBuffer, send what you find with emit, and answer when done.
+		var p struct {
+			Buffer string `json:"buffer"`
+			Size   int64  `json:"size"`
+			Format string `json:"format"`
+			Arch   string `json:"arch"`
+		}
+		if err := json.Unmarshal(params, &p); err != nil {
+			return nil, &rpcError{Code: -32602, Message: err.Error()}
+		}
+		if err := analyze(p.Buffer, p.Size); err != nil {
+			// The Evidence panel shows this message; the plugin goes on.
+			return nil, &rpcError{Code: -32000, Message: err.Error()}
+		}
+		// To say "this is not a file I read" instead, answer
+		// map[string]string{"unsupported": "why"}.
+		return struct{}{}, nil
+	}
+{{- else}}
+	if method == "view.render" || method == "view.event" {
+		// This plugin is a tab of Analysis. view.render asks for the tab's
+		// rows of one buffer; view.event says the analyst clicked a region
+		// that has an id (or pressed Enter on it).
+		var p viewParams
+		if err := json.Unmarshal(params, &p); err != nil {
+			return nil, &rpcError{Code: -32602, Message: err.Error()}
+		}
+		if method == "view.event" {
+			return event(p)
+		}
+		g, err := render(p)
+		if err != nil {
+			// The sentence is shown over the view's rows; the plugin goes on.
+			return nil, &rpcError{Code: -32000, Message: err.Error()}
+		}
+		return g, nil
+	}
+{{- end}}
+	return nil, &rpcError{Code: -32601, Message: "no method " + method}
+}
+{{if eq .Kind "transform"}}
+// apply is the transform itself: here, every byte XORed with key.
+// Replace it with yours. It must not change in: return new bytes.
+func apply(in []byte, key byte) ([]byte, error) {
+	if len(in) == 0 {
+		return nil, errors.New("there is nothing to transform")
+	}
+	out := make([]byte, len(in))
+	for i, b := range in {
+		out[i] = b ^ key
+	}
+	return out, nil
+}
+{{else}}
+{{if eq .Kind "engine" -}}
+// keys is what every key of this plugin's evidence starts with: a
+// feature key in the plugin's own namespace (a - in the name is a _
+// here). A key outside it is refused. After it comes a path of
+// lower-case words joined by dots, "=", and the value.
+const keys = "feature:plugin.{{.KeySpace}}."
+
+// analyze is the engine itself: here, one evidence for the buffer's
+// first four bytes. Replace it with yours.
+func analyze(buffer string, size int64) error {
+	head, _, err := readBuffer(buffer, 0, 4)
+	if err != nil {
+		return err
+	}
+	if len(head) == 0 {
+		return nil // an empty buffer: nothing found is a fine answer
+	}
+	// Where it is, so that the row jumps there. An evidence without spans
+	// is about the whole file.
+	where := span{Offset: 0, Length: int64(len(head)), Label: "magic"}
+	return emit(evidence{
+		Key:   keys + "magic=" + hex.EncodeToString(head),
+		Value: fmt.Sprintf("%q", head),
+		Spans: []span{where},
+	})
+}
+
+// evidence is one thing found. Files that share a key are what the
+// prevalence badge counts and what a pivot lists, once the corpora are
+// indexed with: staticbench corpus analyze --engine plugin.{{.Name}}
+type evidence struct {
+	Key   string            `json:"key"`
+	Value string            `json:"value,omitempty"` // what the row shows; the key's value when left out
+	Spans []span            `json:"spans,omitempty"`
+	Meta  map[string]string `json:"meta,omitempty"` // details for the Inspector
+}
+
+type span struct {
+	Offset int64  `json:"offset"`
+	Length int64  `json:"length"` // 1 or more, inside the buffer
+	Label  string `json:"label,omitempty"`
+}
+
+// emit sends evidence to staticbench (the host method evidence.emit).
+// Call it as often as you like while analyze runs, and wait for each
+// answer: an error says which evidence was refused and why.
+func emit(evs ...evidence) error {
+	return host("evidence.emit", map[string]any{"evidence": evs}, nil)
+}
+
+{{end -}}
+{{if eq .Kind "view" -}}
+// viewParams is what view.render and view.event are given: the buffer
+// (its ID is its sha256; format is "pe", "elf", "pdf"… or ""), the cells
+// the tab has for the rows, and what is selected in the hex view.
+type viewParams struct {
+	Buffer    string `json:"buffer"`
+	Size      int64  `json:"size"`
+	Format    string `json:"format"`
+	Width     int    `json:"width"`
+	Height    int    `json:"height"` // rows that fit; draw more and the tab scrolls
+	Selection *struct {
+		Offset int64 `json:"offset"`
+		Length int64 `json:"length"`
+	} `json:"selection"`
+	Event *struct {
+		Type   string `json:"type"`   // "activate"
+		Region string `json:"region"` // the id you gave the region
+		Row    int    `json:"row"`
+		Col    int    `json:"col"`
+	} `json:"event"`
+}
+
+// cell is a run of text in a role. A role is a name of the theme, never
+// a colour: "text", "dim", "title", "button", "string", "error"…
+// (docs/PLUGINS.md lists them). A role staticbench does not have refuses
+// the whole grid.
+type cell struct {
+	Text string `json:"text"`
+	Role string `json:"role,omitempty"`
+}
+
+// region makes Width cells of a row, from Col, do something. With an
+// action staticbench does it at once (no call to this plugin); with an
+// id the plugin is asked, in view.event.
+type region struct {
+	Row    int     `json:"row"`
+	Col    int     `json:"col"`
+	Width  int     `json:"width"`
+	ID     string  `json:"id,omitempty"`
+	Action *action `json:"action,omitempty"`
+}
+
+// action is "jump" (show the bytes in the hex view), "select" (select
+// them and stay), "flag" (flag them, with a note) or "open-buffer" (open
+// the buffer with that sha256 in a tab). Offset and length are bytes of
+// the buffer the view is of; key names evidence instead.
+type action struct {
+	Type   string `json:"type"`
+	Offset *int64 `json:"offset,omitempty"`
+	Length int64  `json:"length,omitempty"`
+	Key    string `json:"key,omitempty"`
+	Note   string `json:"note,omitempty"`
+	Buffer string `json:"buffer,omitempty"`
+}
+
+type grid struct {
+	Rows    [][]cell `json:"rows"`
+	Regions []region `json:"regions"`
+}
+
+// lines is how many lines of 16 bytes each buffer's tab shows: 32 until
+// the analyst asks for more. A view's state is the plugin's to keep, by
+// buffer: there is a tab like this one in every sample tab.
+var (
+	linesMu sync.Mutex
+	lines   = map[string]int{}
+)
+
+// render is the view itself: here, a hex dump of the start of the
+// buffer. Each offset jumps to its bytes in the hex view. Replace it
+// with yours.
+func render(p viewParams) (grid, error) {
+	linesMu.Lock()
+	n := lines[p.Buffer]
+	if n == 0 {
+		n = 32
+	}
+	linesMu.Unlock()
+	data, _, err := readBuffer(p.Buffer, 0, n*16)
+	if err != nil {
+		return grid{}, err
+	}
+	head := []cell{
+		{Text: "OFFSET      BYTES", Role: "title"},
+		{Text: "                                 TEXT", Role: "title"},
+	}
+	g := grid{Rows: [][]cell{head}}
+	for off := 0; off < len(data); off += 16 {
+		line := data[off:min(off+16, len(data))]
+		text := make([]byte, len(line))
+		for i, b := range line {
+			text[i] = '.'
+			if b >= ' ' && b < 0x7f {
+				text[i] = b
+			}
+		}
+		at := int64(off)
+		g.Rows = append(g.Rows, []cell{
+			{Text: fmt.Sprintf("0x%08x", off), Role: "button"},
+			{Text: fmt.Sprintf("  %-32x  ", line)},
+			{Text: string(text), Role: "string"},
+		})
+		g.Regions = append(g.Regions, region{Row: len(g.Rows) - 1, Col: 0, Width: 10,
+			Action: &action{Type: "jump", Offset: &at, Length: int64(len(line))}})
+	}
+	if int64(len(data)) < p.Size {
+		more := cell{Text: "[show more]", Role: "button"}
+		g.Rows = append(g.Rows, []cell{more})
+		g.Regions = append(g.Regions, region{Row: len(g.Rows) - 1, Col: 0, Width: 11, ID: "more"})
+	}
+	return g, nil
+}
+
+// event answers a click (or Enter) on a region that has an id. The
+// answer may carry an action for staticbench to run; after it the view
+// is drawn again (view.render), unless the answer says "same": true.
+func event(p viewParams) (any, error) {
+	if p.Event == nil || p.Event.Region != "more" {
+		return nil, &rpcError{Code: -32602, Message: "no such region"}
+	}
+	linesMu.Lock()
+	if lines[p.Buffer] == 0 {
+		lines[p.Buffer] = 32
+	}
+	lines[p.Buffer] = min(lines[p.Buffer]*2, 2048)
+	linesMu.Unlock()
+	return struct{}{}, nil
+}
+
+{{end -}}
+// readBuffer reads up to n bytes of a buffer at off (the host method
+// buffer.read). A plugin never opens the sample's file: this is how it
+// gets bytes. eof says nothing is left after them.
+func readBuffer(buffer string, off int64, n int) (data []byte, eof bool, err error) {
+	var res struct {
+		Data []byte `json:"data"` // base64 on the wire
+		EOF  bool   `json:"eof"`
+	}
+	err = host("buffer.read", map[string]any{"buffer": buffer, "offset": off, "length": n}, &res)
+	return res.Data, res.EOF, err
+}
+{{end}}
+// logf writes a line to staticbench's log (the host method host.log).
+func logf(format string, args ...any) {
+	_ = host("host.log", map[string]string{"level": "info", "message": fmt.Sprintf(format, args...)}, nil)
+}
+
+// ---- JSON-RPC 2.0, one message per line. Nothing below is specific to
+// this plugin. ----
+
+type rpcError struct {
+	Code    int    `json:"code"`
+	Message string `json:"message"`
+}
+
+func (e *rpcError) Error() string { return e.Message }
+
+type message struct {
+	JSONRPC string          `json:"jsonrpc"`
+	ID      json.RawMessage `json:"id,omitempty"`
+	Method  string          `json:"method,omitempty"`
+	Params  json.RawMessage `json:"params,omitempty"`
+	Result  json.RawMessage `json:"result,omitempty"`
+	Error   *rpcError       `json:"error,omitempty"`
+}
+
+var (
+	outMu   sync.Mutex
+	out     = bufio.NewWriter(os.Stdout)
+	waitMu  sync.Mutex
+	waiting = map[string]chan message{} // host calls that have no answer yet, by ID
+	lastID  int
+)
+
+func send(v any) {
+	b, err := json.Marshal(v)
+	if err != nil {
+		fmt.Fprintln(os.Stderr, name+": cannot write a message:", err)
+		return
+	}
+	outMu.Lock()
+	_, _ = out.Write(append(b, '\n'))
+	_ = out.Flush()
+	outMu.Unlock()
+}
+
+// host calls a host method and waits for its answer, which is decoded
+// into result (nil drops it).
+func host(method string, params, result any) error {
+	waitMu.Lock()
+	lastID++
+	id := lastID
+	ch := make(chan message, 1)
+	waiting[strconv.Itoa(id)] = ch
+	waitMu.Unlock()
+	send(map[string]any{"jsonrpc": "2.0", "id": id, "method": method, "params": params})
+	m := <-ch
+	if m.Error != nil {
+		return m.Error
+	}
+	if result == nil {
+		return nil
+	}
+	return json.Unmarshal(m.Result, result)
+}
+
+func main() {
+	in := bufio.NewReaderSize(os.Stdin, 1<<20)
+	for {
+		line, err := in.ReadBytes('\n')
+		if err != nil {
+			return // staticbench closed our input: time to go
+		}
+		var m message
+		if json.Unmarshal(line, &m) != nil {
+			continue
+		}
+		if m.Method == "" { // the answer to one of our host calls
+			waitMu.Lock()
+			ch := waiting[string(m.ID)]
+			delete(waiting, string(m.ID))
+			waitMu.Unlock()
+			if ch != nil {
+				ch <- m
+			}
+			continue
+		}
+		go func() {
+			res, err := handle(m.Method, m.Params)
+			if len(m.ID) == 0 {
+				return // a notification: nobody waits for an answer
+			}
+			if err != nil {
+				re, ok := err.(*rpcError)
+				if !ok {
+					re = &rpcError{Code: -32603, Message: err.Error()}
+				}
+				send(message{JSONRPC: "2.0", ID: m.ID, Error: re})
+			} else {
+				raw, merr := json.Marshal(res)
+				if merr != nil {
+					send(message{JSONRPC: "2.0", ID: m.ID, Error: &rpcError{Code: -32603, Message: merr.Error()}})
+				} else {
+					send(message{JSONRPC: "2.0", ID: m.ID, Result: raw})
+				}
+			}
+			if m.Method == "shutdown" {
+				os.Exit(0)
+			}
+		}()
+	}
+}

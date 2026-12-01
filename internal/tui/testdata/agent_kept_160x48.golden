@@ -1,0 +1,48 @@
+ fixture.dll × │ PE32+ │ x86-64 │ 2 KB
+ ◂ Back  Fwd ▸  History │ Open… │ Status !  Analysis  Rules  Agent  Queue  ⚙ │ ? Keys  Explain  Ask
+┌─ Evidence ───────────────┐┌─ Agent ────────────────────────────────────────────────────────────────────────────────────────────────┐┌─ Inspector ────────────┐
+│/ search: type to find    ││AGENT  claude · model the CLI's own · every tool off · session 1 turn(s), $0.0123                       ││THIS FILE ──────────────│
+│STRINGS  [all]          13││  space folds a card · / filters · ] q next thread · Q asks about what is under the cursor              ││name fixture.dll        │
+│ ".text"                  ││█▾ KEPT ANSWERS · 1  ✦ kept in this sample · Enter shows one                                            ││folder /samples         │
+│ "`.rdata"                ││▌ ▾ ✦ what is this? · string ".text" · string_table · 1970-01-12                                        ││EVIDENCE ───────────────│
+│ "@.idata"                ││▌   asked  what is this?                                                                                ││ string  ascii · static │
+│ "krnl32.dll"             ││▌   about  string ".text" · kept 1970-01-12                                                             ││string:4a82dd265b2ca94a…│
+│ "GetProcAddress"         ││▌   Answer 0: a dynamic import name.                                                                    ││value .text             │
+│ "Global\{4F1C-77A2}"     ││▌   [open thread] [YARA-X rule] [stop keeping]                                                          ││PREVALENCE ─────────────│
+│ "cmd.exe /c %s"          ││                                                                                                        ││chaff: no build (static…│
+│ "http://203.0.113.7/gate…││█▾ string ".text"  string:4a82dd265b2c…  ✦ kept                                                         ││MATCHES 1 ──────────────│
+│ "SOFTWARE\Microsoft\Wpad…││▌ [kept ✓] [follow up…] [ask again] [YARA-X rule]                                                       ││ ascii 1/1 @0x188 +5    │
+│ "stager.dll"             ││                                                                                                        ││AGENT ✦ KEPT ANSWER ────│
+│ "VirtualAlloc"           ││█▾ TURN 1 · ask · what is this?                                                                         ││✦ string_table: Answer …│
+│ "LoadLibraryA"           ││▌ answered · claude default · 1000 in / 100 out · $0.0123                                               ││META ───────────────────│
+│ "kernel32.dll"           ││▌ string_table  Answer 0: a dynamic import name.                                                        ││encoding=ascii          │
+│                          ││▌                                                                                                       ││type=static             │
+│                          ││▌ H1  70%  An API name resolved at run time                                                             ││                        │
+│                          ││▌          [cart] [challenge] [reject] [accept]                                                         ││                        │
+│                          ││▌                                                                                                       ││                        │
+│                          ││▌ H2  20%  Part of a packer stub                                                                        ││                        │
+│                          ││▌          [cart] [challenge] [reject] [accept]                                                         ││                        │
+│                          ││▌                                                                                                       ││                        │
+│                          ││▌ rule fragment  $api = "GetProcAddress" ascii  [new rule]                                              ││                        │
+│                          ││▌                                                                                                       ││                        │
+│                          ││▌ next  Ask about the function that uses it                                                             ││                        │
+│                          ││                                                                                                        ││                        │
+│                          ││                                                                                                        ││                        │
+│                          ││                                                                                                        ││                        │
+│                          ││                                                                                                        ││                        │
+│                          ││                                                                                                        ││                        │
+│                          ││                                                                                                        ││                        │
+│                          ││                                                                                                        ││                        │
+│                          ││                                                                                                        ││                        │
+│                          ││                                                                                                        ││                        │
+│                          ││                                                                                                        ││                        │
+│                          ││                                                                                                        ││                        │
+│                          ││                                                                                                        ││                        │
+│                          ││                                                                                                        ││                        │
+│                          ││                                                                                                        ││                        │
+│                          ││                                                                                                        ││                        │
+│                          ││                                                                                                        ││pivot: no index (static…│
+└──────────────────────────┘└────────────────────────────────────────────────────────────────────────────────────────────────────────┘└────────────────────────┘
+ AGENT  enter do it  c cart  q c challenge  q r reject  q a accept  q f follow up  q k keep  q w use it  q i install draft                        ▾ all actions
+ Cart 0 │ [:] palette  [ctrl+k] jump
+ NORMAL  Agent │ a kept answer: Enter shows it here (one at a time), q Y makes a YARA-X rule of it, q k stops keeping it │ theme mono

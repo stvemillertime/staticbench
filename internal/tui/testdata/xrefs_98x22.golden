@@ -1,0 +1,22 @@
+ fixture.dll × │ PE32+ │ x86-64 │ 4 KB
+ ◂ Back  Fwd ▸ │ Open… │ Status !  Analysis  Rules  Agent  Queue  ⚙ │ ? Keys  Explain  Ask ›1
+┌─ Evidence ───────────────┐┌─ Hex│Str│Struct│Fns│Dis│Xrefs┃Com│Diff ──┐┌─ Inspector ────────────┐
+│/ search: type to find    ┃│fixture.dll › .rdata › 0x600              ││THIS FILE ──────────────│
+│YARA-X  [all]            3┃│/ search: type to find                    ││name fixture.dll        │
+│ SB_Condition        0m 0g┃│xrefs  1 to VirtualAlloc iat · 3 from fn …││folder /samples         │
+│ SB_Loader           5m 0g┃│   address      where          how        ││size 4 KB (4,608 bytes) │
+│ SB_Stale          ~12m 0g┃│── xrefs to VirtualAlloc iat (1) ──       ││format PE32+            │
+│CAPA  [all]              0┃│▸~ 0x140001007  entry +0x7     import call││sha256                  │
+│ capa: not enabled        ││── xrefs from fn entry (3) ──             ││ 1b877f274a812e74e0534da│
+│FEATURES  [all]         94││ ~ 0x140001000  "krnl32.dll" … rip lea    ││ 506d26c00781c7e08bb89eb│
+│ features: YARA-X modules…││ ~ 0x140001007  VirtualAlloc … import call││ 9a442023f193e2884c     │
+│ base_of_code 4096  15m 0g││ ~ 0x14000100d  0x140003000 d… rip load   ││EVIDENCE ───────────────│
+│ chr 34             17m 0g││                                          ││none selected: click a  │
+│ checksum 0          7m 0g││                                          ││row in Evidence, or n   │
+│ data_dir.size 0    32m 3g││                                          ││                        │
+│ data_dir.size 24   28m 0g││                                          ││                        │
+│↓ STRINGS 13              ││ = exact  ~ pattern  ↵ open fn            ││pivot: no index (static…│
+└──────────────────────────┘└──────────────────────────────────────────┘└────────────────────────┘
+ XREF  g r open referencing function                                                ▾ all actions
+ Cart 0 │ [:] palette  [ctrl+k] jump
+ NORMAL  Xrefs │ xref 1/4 0x140001007 │ VirtualAlloc iat: 1 xref (↵ opens the referencing functio…

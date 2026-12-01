@@ -1,0 +1,48 @@
+ fixture.dll × │ PE32+ │ x86-64 │ 2 KB
+ ◂ Back  Fwd ▸  History │ Open… │ Status !  Analysis  Rules  Agent  Queue  ⚙ │ ? Keys  Explain  Ask
+┌─ Evidence ───────────────┐┌─ Hex │ Strings │ Structures │ Functions │ Dis │ Xrefs ┃ compare Common │ Diff ─────────────────────────┐┌─ Inspector ────────────┐
+│/ search: typ┌─ Mutations · 3 strings ──────────────────────────────────────────────────────────────────────────────────────────────────────────┐─────────────│
+│STRINGS  [all│ STRINGS · one a line                               │ MUTATIONS · 65 of 113 picked  [all] [none]                                  │e.dll        │
+│ ".text"     │  1  kernel32.dll                                   │   [x] 0x.., comma space (C array)                                           │ples         │
+│ "`.rdata"   │  2  VirtualAlloc                                   │   [x] decimal, comma                                                        │2,048 bytes) │
+│ "@.idata"   │  3  http://evil.example/gate.php                   │   [x] decimal, comma space                                                  │+            │
+│ "krnl32.dll"│  4                                                 │   [x] decimal, space                                                        │             │
+│ "GetProcAddr│                                                    │   [x] octal \NNN                                                            │95054df7ff7bf│
+│ "Global\{4F1│                                                    │   [x] binary, spaced                                                        │8edb52bf6714c│
+│ "cmd.exe /c │                                                    │ [x] Web & escapes (6)                                                       │f981f16a     │
+│ "http://203.│                                                    │   [x] %XX every byte                                                        │─────────────│
+│ "SOFTWARE\Mi│                                                    │   [x] %xx every byte (lower)                                                │ed: click a  │
+│ "stager.dll"│                                                    │   [x] %uXXXX                                                                │ence, or n   │
+│ "VirtualAllo│                                                    │   [x] \uXXXX                                                                │             │
+│ "LoadLibrary│                                                    │   [x] HTML &#NN;                                                            │             │
+│ "kernel32.dl│                                                    │   [x] HTML &#xNN;                                                           │             │
+│             │                                                    │ [x] Script obfuscation (7)                                                  │             │
+│             │                                                    │   [x] String.fromCharCode(..)                                               │             │
+│             │                                                    │   [x] VBA Chr(..) & ..                                                      │             │
+│             │                                                    │   [x] PowerShell [char]..+                                                  │             │
+│             │                                                    │   [x] concat split "..."+"..."                                              │             │
+│             │                                                    │   [x] concat split '...'+'...'                                              │             │
+│             │                                                    │   [x] cmd caret ^ insertion                                                 │             │
+│             │                                                    │   [x] PowerShell backtick insertion                                         │             │
+│             │                                                    │ [x] Base-N (4)                                                              │             │
+│             │                                                    │   [x] reversed base64                                                       │             │
+│             │                                                    │   [x] base32                                                                │             │
+│             │                                                    │   [x] base58                                                                │             │
+│             │                                                    │   [x] ascii85                                                               │             │
+│             │                                                    │ [x] Stack strings (x86/x64) (19)                                            │             │
+│             ├────────────────────────────────────────────────────┴─────────────────────────────────────────────────────────────────────────────┤             │
+│             │ PREVIEW · Stack strings (x86/x64)                                                                                                │             │
+│             │  $kernel32dll_stackpush = "h.dllhel32hkern"  // push imm32 chain ("h" text) of "kernel32.dll"                                    │             │
+│             │  $kernel32dll_stackpush_null = "j\x00h.dllhel32hkern"  // push imm32 chain, NUL-terminated of "kernel32.dll"; push imm32 chain, 2│             │
+│             │  $kernel32dll_smallstack = { c6 (45 | 85 | 04 24 | 44 24 | 84 24) [0-4] 6b [0-24] c6 (45 | … ⚠  // mov byte [ebp/esp], imm8 (fren│             │
+│             │  $kernel32dll_movebp = { c6 (45 | 85) [1-4] 6b [0-24] c6 (45 | 85) [1-4] 65 [0-24] c6 (… ⚠  // mov byte [ebp], imm8 of "kernel32.│             │
+│             │  $kernel32dll_mov1_esp = { c6 (04 | 44 | 84) 24 [0-4] 6b [0-24] c6 (04 | 44 | 84) 24 [0-4… ⚠  // mov byte [esp], imm8 (bobstack) │             │
+│             │  $kernel32dll_mov2_ebp = { 66 (c7 | 4? c7) (45 | 85) [1-4] 6b 65 [0-24] 66 (c7 | 4? c7) (… ⚠  // mov word [ebp], imm16 of "kernel│             │
+│             │  $kernel32dll_mov2_esp = { 66 (c7 | 4? c7) (04 | 44 | 84) 24 [0-4] 6b 65 [0-24] 66 (c7 | … ⚠  // mov word [esp], imm16 (bobstack)│             │
+│             │  … 47 more                                                                                                                       │             │
+│             ├──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤             │
+│             │   condition [any of them]  [ ] PE files only    208 patterns · 35 weak · 5 shared                                                │ndex (static…│
+└─────────────│   [ctrl+s make rule]  [ctrl+r add to this rule]  [esc cancel]   tab: next pane · space picks · F1 explains                       │─────────────┘
+ BYTES  v sele└──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘▾ all actions
+ Cart 0 │ [:] palette  [ctrl+k] jump
+ NORMAL  Hex │ 0x0 │ type or paste strings, one a line · Tab goes to the mutations │ theme mono

@@ -1,0 +1,48 @@
+ fixture.dll × │ PE32+ │ x86-64 │ 2 KB
+ ◂ Back  Fwd ▸  History │ Open… │ Status !  Analysis  Rules  Agent  Queue  ⚙ │ ? Keys  Explain  Ask
+┌─ Evidence ───────────────┐┌─ Agent ────────────────────────────────────────────────────────────────────────────────────────────────┐┌─ Inspector ────────────┐
+│/ search: type to find    ││AGENT  claude · model the CLI's own · every tool off · session 1 turn(s), $0.0123                       ││THIS FILE ──────────────│
+│STRINGS  [all]          13││  space folds a card · / filters · ] q next thread · Q asks about what is under the cursor              ││name fixture.dll        │
+│ ".text"                  ││█▾ string ".text"  string:4a82dd265b2c…                                                                 ││folder /samples         │
+│ "`.rdata"                ││▌ [keep] [follow up…] [ask again] [YARA-X rule]                                                         ││EVIDENCE ───────────────│
+│ "@.idata"                ││                                                                                                        ││ string  ascii · static │
+│ "krnl32.dll"             ││█▾ TURN 1 · ask · what is this?                                                                         ││string:4a82dd265b2ca94a…│
+│ "GetProcAddress"         ││▌ answered · claude default · 1000 in / 100 out · $0.0123                                               ││value .text             │
+│ "Global\{4F1C-77A2}"     ││▌ string_table  Answer 0: a dynamic import name.                                                        ││PREVALENCE ─────────────│
+│ "cmd.exe /c %s"          ││▌                                                                                                       ││chaff: no build (static…│
+│ "http://203.0.113.7/gate…││▌ H1  70%  An API name resolved at run time                                                             ││MATCHES 1 ──────────────│
+│ "SOFTWARE\Microsoft\Wpad…││▌          [cart] [challenge] [reject] [accept]                                                         ││ ascii 1/1 @0x188 +5    │
+│ "stager.dll"             ││▌                                                                                                       ││META ───────────────────│
+│ "VirtualAlloc"           ││▌ H2  20%  Part of a packer stub                                                                        ││encoding=ascii          │
+│ "LoadLibraryA"           ││▌          [cart] [challenge] [reject] [accept]                                                         ││type=static             │
+│ "kernel32.dll"           ││▌                                                                                                       ││                        │
+│                          ││▌ rule fragment  $api = "GetProcAddress" ascii  [new rule]                                              ││                        │
+│                          ││▌                                                                                                       ││                        │
+│                          ││▌ next  Ask about the function that uses it                                                             ││                        │
+│                          ││                                                                                                        ││                        │
+│                          ││                                                                                                        ││                        │
+│                          ││                                                                                                        ││                        │
+│                          ││                                                                                                        ││                        │
+│                          ││                                                                                                        ││                        │
+│                          ││                                                                                                        ││                        │
+│                          ││                                                                                                        ││                        │
+│                          ││                                                                                                        ││                        │
+│                          ││                                                                                                        ││                        │
+│                          ││                                                                                                        ││                        │
+│                          ││                                                                                                        ││                        │
+│                          ││                                                                                                        ││                        │
+│                          ││                                                                                                        ││                        │
+│                          ││                                                                                                        ││                        │
+│                          ││                                                                                                        ││                        │
+│                          ││                                                                                                        ││                        │
+│                          ││                                                                                                        ││                        │
+│                          ││                                                                                                        ││                        │
+│                          ││                                                                                                        ││                        │
+│                          ││                                                                                                        ││                        │
+│                          ││                                                                                                        ││                        │
+│                          ││                                                                                                        ││                        │
+│                          ││                                                                                                        ││pivot: no index (static…│
+└──────────────────────────┘└────────────────────────────────────────────────────────────────────────────────────────────────────────┘└────────────────────────┘
+ AGENT  enter do it  c cart  q c challenge  q r reject  q a accept  q f follow up  q k keep  q w use it  q i install draft                        ▾ all actions
+ Cart 0 │ [:] palette  [ctrl+k] jump
+ NORMAL  Agent │ agent │ agent: answered · $0.0123 · c carts a hypothesis, q c challenges it │ theme mono

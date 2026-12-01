@@ -1,0 +1,22 @@
+ fixture.dll × │ PE32+ │ x86-64 │ 2 KB
+ ◂ Back  Fwd ▸ │ Open… │ Status !  Analysis  Rules  Agent  Queue  ⚙ │ ? Keys  Explain  Ask ›1
+┌─ Cart ───────────────────┐┌─ Rules ───────────────────────────────────────────────────────────┐◂
+│CART · 3 items · [W rule] ││ no staticbench home: there is no prod rule set                    │I
+│ [+ add to rule] [× clear]││ / filter: type to list only the rules that hold the text (name, t…│n
+│STRINGS · 2               ││IN PROGRESS · 1 · not in the library until saved (S)               │s
+│ [N of] F-0001 $s1 = "krn…││ ● MAL_Win_5057250e · fixture.dll  lint ✓ 1 to look at  … [× close]│p
+│   ascii+wide  nocase     ││↕─ MAL_Win_5057250e in progress · fixture.dll ─────────────────────│e
+│   xor  base64            ││ [i type in it] [T test] [S save] [P publish] [+ A/B] [× close]    ┃c
+│ [N of] F-0002 $h1 = { 6B…││ ▸ CONDITION 3 of the cart's 3 items · [feature-anchor] · [show th…┃t
+│CONDITIONS · 1            ││RULE · 20 lines · [i type in it] [clear]                           ┃o
+│ [cond] F-0003 pe.imphash…││  1  rule MAL_Win_5057250e                                         │r
+│                          ││  2  {                                                             ││
+│                          ││  3      meta:                                                     ││
+│                          ││  4          author = "sm"                                         ││
+│                          ││  5          date = "1970-01-12"                                   ││
+│                          ││  6          version = 1                                           ││
+│                          ││  7          reference_sha256 = "5057250eb095054df7ff7bff64ae04fc8 ││
+└──────────────────────────┘└───────────────────────────────────────────────────────────────────┘│
+ RULE TEXT  T test on both corpora  ] t next template  ] n need one more  P publish ▾ all actions
+ Cart 3: $s1 krnl32.dll, $h1 6B726E6C…, imphash │ [:] palette  [ctrl+k] jump
+ NORMAL  Rules │ wizard │ rule wizard: 3 cart items · in the Cart (C): ] c an item's clause, w o …

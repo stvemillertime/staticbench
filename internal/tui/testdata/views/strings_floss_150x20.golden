@@ -1,0 +1,17 @@
+15 of 15  [len≥5]  [kinds: all]  [filter: all]  [source: all]  [tags: all]  [section: all]  [structure: all]
+  offset▾   kind   len   gw  tags                    string
+  0x000188  ascii    5    —  —                       ".text"                                                                                          
+  0x0001af  ascii    7    —  —                       "`.rdata"
+  0x0001d7  ascii    7    —  —                       "@.idata"
+  0x000408  ascii   10    —  #winapi #common         "krnl32.dll"
+  0x000416  ascii   14    —  #code                   "GetProcAddress"
+  0x000428  ascii   18    —  #capa #duplicate        "Global\{4F1C-77A2}"
+  0x00042c  ascii   14    —  #zlib                   "al\{4F1C-77A2}"
+  0x00043e  ascii   13    —  —                       "cmd.exe·/c·%s"
+  0x00044f  ascii   27    —  —                       "http://203.0.113.7/gate.php"
+  0x00046e  wide    26    —  —                       "SOFTWARE\Microsoft\Wpad\%s"
+  0x0004a6  wide    10    —  —                       "stager.dll"
+  0x00065a  ascii   12    —  —                       "VirtualAlloc"
+  0x00066a  ascii   12    —  —                       "LoadLibraryA"
+  0x000678  ascii   12    —  —                       "kernel32.dll"
+  —         stack   15    —  —                       "floss-out-stack"

@@ -1,0 +1,22 @@
+ fixture.dll × │ PE32+ │ x86-64 │ 1 KB
+ ◂ Back  Fwd ▸ │ Open… │ Status !  Analysis  Rules  Agent  Queue  ⚙ │ ? Keys  Explain  Ask ›1
+┌─ Evidence ───────────────┐┌─ Hex│Str│Struct│Fns│Dis│Xr┃Com│Diff ─────┐┌─ Inspector ────────────┐
+│/ search: type to find    ││fixture.dll › .text › 0x200+19            ││THIS FILE ──────────────│
+│STRINGS  [all]           1││/ search: type to find                    ││name fixture.dll        │
+│ ".text"                  ││linear x86_64 · .text · @0x200+0x13 · 8 i…││folder /samples         │
+│                          ││180001000  push   rbp                     ││size 1 KB (1,024 bytes) │
+│                          ││180001001  mov    rbp, rsp                ││format PE32+            │
+│                          ││180001004  lea    rcx, [rip]  ; 0x1800010…││sha256                  │
+│                          ││18000100b  test   eax, eax                ││ 96963d92e13480a950d4659│
+│                          ││18000100d  jz     0x180001011             ││ e9a3925f0075b6283f930bd│
+│                          ││18000100f  xor    eax, eax                ││ 4474f075a97a9517e3     │
+│                          ││180001011  pop    rbp                     ││EVIDENCE ───────────────│
+│                          ││180001012  ret                            ││none selected: click a  │
+│                          ││                                          ││row in Evidence, or n   │
+│                          ││                                          ││                        │
+│                          ││                                          ││                        │
+│                          ││                                          ││pivot: no index (static…│
+└──────────────────────────┘└──────────────────────────────────────────┘└────────────────────────┘
+ INSTRUCTION  enter go to bytes  ] u next string                                    ▾ all actions
+ Cart 0 │ [:] palette  [ctrl+k] jump
+ VISUAL  Dis │ x86_64 0x180001004 @0x204 │ theme mono

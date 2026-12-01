@@ -1,0 +1,22 @@
+ no sample open │ staticbench │ o opens a file
+ ◂ Back  Fwd ▸ │ Open… │ Status    Analysis  Rules  Agent  Queue  ⚙ │ ? Keys  Explain  Ask ›1
+┌─ Settings ─────────────────────────────────────────────────────────────────────────────────────┐
+│SETTINGS  Enter changes the row under the cursor · changes are saved at once           [refresh]┃
+│                                                                                                ┃
+│CORPORA  your collections of files; evidence is counted against them                            │
+│   no corpora yet: add a folder of files below, and say whether they are malware or goodware    │
+│   [+ add a folder to watch…]  it becomes a corpus; files put in it are added and indexed       │
+│   watched folders are not walked on a timer in this session; [index now] walks one             │
+│   a file you open that is in no corpus is added to the corpus "opened" and indexed             │
+│                                                                                                │
+│RULES  in ~/rulesets/prod                                                                       │
+│   prod     2 rules in 2 files · [re-index] indexed 2026-11-17 14:02                            │
+│            last index: 14:05 · 9 samples scanned, 0 up to date                                 │
+│   sbrules (~/shared/sbrules) is no longer a rule set: there is one, prod. Import it on the     │
+│     Rules page ([+ import…]) and its rules are scanned and listed again                        │
+│   linked (~/rulesets/linked) is no longer a rule set: there is one, prod. Import it on the     │
+│     Rules page ([+ import…]) and its rules are scanned and listed again                        │
+└────────────────────────────────────────────────────────────────────────────────────────────────┘
+ o open file  ctrl+n new rule  L rules  , settings  f1 explain this view            ▾ all actions
+ Cart 0 │ [:] palette  [ctrl+k] jump
+ NORMAL  Settings │ your rules, in ~/rulesets/prod: every one that is switched on is scanned on e…

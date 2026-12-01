@@ -1,0 +1,22 @@
+ fixture.dll × │ PE32+ │ x86-64 │ 2 KB
+ ◂ Back  Fwd ▸ │ Open… │ Status !  Analysis  Rules  Agent  Queue  ⚙ │ ? Keys  Explain  Ask ›1
+┌─ Cart ───────────────────┐┌─ Rules ───────────────────────────────────────────────────────────┐◂
+│CART · fixture.dll · 0 it…││RULES · 3 in the library · 1 failing · grouped by [rule set] sorte…│I
+│ no staticbench home      ││ [R test all]  [B profile]  [+ new rule] [+ mutations] [+ import…] │n
+│ empty: c adds the select…││ prod/hand.yar is not committed: it decorates files but has no pub…│s
+│                          ││ / filter: type to list only the rules that hold the text (name, t…│p
+│                          ││   rule▾           state  ver    mal  good  refs  A/B   time  ttp  │e
+│                          ││RULE SET prod · 3                                                  │c
+│                          ││ ✗ MAL_Lnx_Charlie pub     v1      4     3… [open sample] [disable]│t
+│                          ││ ~ MAL_Mac_Echo    pub     v1      —     —     0    —   … [disable]│o
+│                          ││ ✓ MAL_Win_Alpha   pub     v2      9     0… [open sample] [disable]│r
+│                          ││↕─ MAL_Mac_Echo [v1 published] ────────────────────────────────────││
+│                          ││                                                                   ││
+│                          ││                                                                   ││
+│                          ││                                                                   ││
+│                          ││                                                                   ││
+│                          ││ the rule's text could not be read from echo/MAL_Mac_Echo.yar      ││
+└──────────────────────────┘└───────────────────────────────────────────────────────────────────┘│
+ PUBLISHED RULE  enter edit the rule  g w save as new version  T test it  / filter  ▾ all actions
+ Cart 0 │ [:] palette  [ctrl+k] jump
+ NORMAL  Rules │ rule MAL_Mac_Echo · stale: YARA-X 1.22.0 tested it; now 1.23.0 │ theme mono

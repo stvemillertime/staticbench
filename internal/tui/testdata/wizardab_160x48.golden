@@ -1,0 +1,48 @@
+ fixture.dll × │ PE32+ │ x86-64 │ 2 KB
+ ◂ Back  Fwd ▸  History │ Open… │ Status !  Analysis  Rules  Agent  Queue  ⚙ │ ? Keys  Explain  Ask
+┌─ Cart ────────────────────────────┐┌─ Rules ────────────────────────────────────────────────────────────────────────────────────────────────────────────────┐◂
+│CART · 3 items · [W rule]          ││ no staticbench home: there is no prod rule set                                                                         │I
+│ [+ add to rule] [× clear]         ││ / filter: type to list only the rules that hold the text (name, tags, author, the rule's text)                         │n
+│STRINGS · 2                        ││IN PROGRESS · 1 · not in the library until saved (S)                                                                    │s
+│ [N of] F-0001 $s1 = "krnl32.dll" …││ ● MAL_Win_5057250e · fixture.dll  lint ✓ 1 to look at  test fail                                              [× close]│p
+│   ascii+wide  nocase  xor  base64 ││↕─ MAL_Win_5057250e in progress · fixture.dll ──────────────────────────────────────────────────────────────────────────│e
+│ [N of] F-0002 $h1 = { 6B 72 6E 6C…││ [i type in it] [T test] [S save] [P publish] [+ A/B] [× close]                                                         │c
+│CONDITIONS · 1                     ││ VARIANTS [A] [B] [+ fork] [keep B] [× drop B] · B: fork o…│TEST · [T run test]                                         │t
+│ [cond] F-0003 pe.imphash() == "ea…││ ▸ CONDITION 3 of the cart's 3 items · [feature-anchor]    │ goals     fp_files == 0                                    │o
+│                                   ││     [show the tuning]                                     │ REFERENCES · 1 must match, 0 must not                      │r
+│                                   ││RULE · 20 lines · [i type in it] [clear]                   │  · match    5057250eb095… (this sample) ·    [× ref] [open]││
+│                                   ││  1  rule MAL_Win_5057250e                                 │    the sample the rule was written from  not run           ││
+│                                   ││  2  {                                                     │ A/B · 2 variants in one pass · 10 mal, 5 good files read   ││
+│                                   ││  3      meta:                                             │    once                                                    ││
+│                                   ││  4          author = "sm"                                 │           A draft         B fork of A                      ││
+│                                   ││  5          date = "1970-01-12"                           │ sample    ✓ hit           ✓ hit                            ││
+│                                   ││  6          version = 1                                   │ mal       1               2                                ││
+│                                   ││  7          reference_sha256 = "5057250eb095054df7ff7bff6 │ good      1               0                                ││
+│                                   ││               ↪ 4ae04fc88edb52bf6714cef9ed0f353f981f16a"  │ near-miss 0               0                                ││
+│                                   ││  8          case = "5057250eb095"                         │ cost      1ms             2ms +100%                        ││
+│                                   ││  9          cart_flags = "F-0001,F-0002,F-0003"           │ goals     0/1 pass        1/1 pass                         ││
+│                                   ││ 10          status = "draft"                              │ verdict   FAIL            PASS                             ││
+│                                   ││ 11          score = 50                                    │ scan      shared · mal 10 files · 0 B · 0s · good 5 files  ││
+│                                   ││ 12      strings:                                          │            · 0 B · 0s                                      ││
+│                                   ││ 13          $s1 = "krnl32.dll" ascii                      │ cost      each variant alone over 3 files, 3.0 KiB (summed ││
+│                                   ││ 14          $h1 = { 6B 72 6E 6C 33 32 2E 64 }             │            YARA-X time)                                    ││
+│                                   ││ 15      condition:                                        │  A: goal fp_files == 0 failed (1)                          ││
+│                                   ││ 16          is_dotnet                                     │ DELTA B−A · TP +1 · FP −1                                  ││
+│                                   ││ 17          and filesize < 256KB                          │  goal fp_files == 0: fail → pass                           ││
+│                                   ││ 18          and pe.imphash() == "ea967b3ec38edde7c0ab7ba9 │  GAINED by B · malware 1                                   ││
+│                                   ││               ↪ 1eb6fa12"                                 │   malw cc0300000000…  pe                      [+ref] [open]││
+│                                   ││ 19          and any of ($s1, $h1)                         │  LOST by B · goodware 1                                    ││
+│                                   ││ 20  }                                                     │   good bb0200000000…  pe                 [+no_match] [open]││
+│                                   ││ ▸ LINT ✓ compiles · 1 warning · [show the findings] · ⚠ l…│ TP FILES · B · 2                                           ││
+│                                   ││                                                           │  malw aa0100000000…  pe                       [+ref] [open]││
+│                                   ││                                                           │  malw cc0300000000…  pe                       [+ref] [open]││
+│                                   ││                                                           │                                                            ││
+│                                   ││                                                           │                                                            ││
+│                                   ││                                                           │                                                            ││
+│                                   ││                                                           │                                                            ││
+│                                   ││                                                           │                                                            ││
+│                                   ││                                                           │                                                            ││
+└───────────────────────────────────┘└────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘│
+ RULE TEST  T run/cancel test  enter open sample  w r add as reference  w m add as must-not-match  S save draft                                   ▾ all actions
+ Cart 3: $s1 krnl32.dll, $h1 6B726E6C…, imphash │ [:] palette  [ctrl+k] jump
+ NORMAL  Rules │ wizard test tp cc0300000000 │ A/B: A FAIL · B PASS · B−A: TP +1 · FP −1 · 0s │ theme mono

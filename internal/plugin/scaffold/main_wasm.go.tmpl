@@ -1,0 +1,68 @@
+// Command {{.Name}} is a staticbench transform plugin that runs as a
+// WebAssembly module.
+//
+// It is a WASI command: the step's input comes on standard input, the
+// output goes to standard output, and the parameters are argument 1, a
+// JSON object with every parameter plugin.toml lists. To refuse the
+// input, write why on standard error (one line) and exit with a status
+// that is not 0. There is no file system, no network and no clock in
+// here: only the bytes.
+//
+// The contract is in staticbench's docs/PLUGINS.md. Build the module in
+// this folder, then check it:
+//
+//	GOOS=wasip1 GOARCH=wasm go build -o {{.Name}}.wasm
+//	staticbench plugin check {{.Name}}
+package main
+
+import (
+	"encoding/json"
+	"errors"
+	"fmt"
+	"io"
+	"os"
+)
+
+// params are the [[params]] of plugin.toml.
+type params struct {
+	Key int `json:"key"`
+}
+
+// apply is the transform itself: here, every byte XORed with key.
+// Replace it with yours.
+func apply(in []byte, p params) ([]byte, error) {
+	if len(in) == 0 {
+		return nil, errors.New("there is nothing to transform")
+	}
+	out := make([]byte, len(in))
+	for i, b := range in {
+		out[i] = b ^ byte(p.Key)
+	}
+	return out, nil
+}
+
+func main() {
+	var p params
+	if len(os.Args) > 1 {
+		if err := json.Unmarshal([]byte(os.Args[1]), &p); err != nil {
+			fail(err)
+		}
+	}
+	in, err := io.ReadAll(os.Stdin)
+	if err != nil {
+		fail(err)
+	}
+	out, err := apply(in, p)
+	if err != nil {
+		fail(err)
+	}
+	if _, err := os.Stdout.Write(out); err != nil {
+		fail(err)
+	}
+}
+
+// fail ends the step with err as its message.
+func fail(err error) {
+	fmt.Fprintln(os.Stderr, err)
+	os.Exit(1)
+}

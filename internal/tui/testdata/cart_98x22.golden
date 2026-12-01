@@ -1,0 +1,22 @@
+ fixture.dll × │ PE32+ │ x86-64 │ 2 KB
+ ◂ Back  Fwd ▸ │ Open… │ Status !  Analysis  Rules  Agent  Queue  ⚙ │ ? Keys  Explain  Ask ›1
+┌─ Cart ───────────────────┐┌─ Rules ───────────────────────────────────────────────────────────┐◂
+│CART · 4 items · [W rule] ││RULES · 0 in the library · grouped by [rule set] sorted by [name]  │I
+│ [+ add to rule] [× clear]││ [R test all]  [B profile]  [+ new rule] [+ mutations] [+ import…] │n
+│STRINGS · 2               ││ no staticbench home: there is no prod rule set                    │s
+│ F-0002 $s1 = "krnl32.dll…││                                                                   │p
+│ F-0004 $h1 = { 6B 72 6E …││                                                                   │e
+│CONDITIONS · 2            ││                                                                   │c
+│ F-0001 pe.base_of_code =…││                                                                   │t
+│●F-0003 hash.sha256(0x400…││                                                                   │o
+│     ! exact bytes at a f…││                                                                   │r
+│                          ││                                                                   ││
+│                          ││                                                                   ││
+│                          ││                                                                   ││
+│                          ││                                                                   ││
+│                          ││                                                                   ││
+│                          ││                                                                   ││
+└──────────────────────────┘└───────────────────────────────────────────────────────────────────┘│
+ CART ITEM  space mark  enter go to it  W rule wizard  D remove from cart           ▾ all actions
+ Cart 4: base_of_code, $s1 krnl32.dll, blob 300 B, $h1 6B726E6C… │ [:] palette  [ctrl+k] jump
+ NORMAL  Cart │ F-0003 blob │ 1 cart item marked · w a adds them to the rule shown, or drag them …

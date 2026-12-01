@@ -1,0 +1,22 @@
+ fixture.dll × │ PE32+ │ x86-64 │ 2 KB
+ ◂ Back  Fwd ▸ │ Open… │ Status !  Analysis  Rules  Agent  Queue  ⚙ │ ? Keys  Explain  Ask ›1
+┌─ Evidence ───────────────┐┌─ Hex│Str│Struct│Fns│Dis│Xr┃Com│Diff ─────┐┌─ Inspector ────────────┐
+│/┌─ Jump to anything ────────────────────────────────────────────────────────────── 94 found ─┐─│
+│Y│> ▏                                                                                         │ │
+│ │ all 94   sec 3   fn 0   sym 2   ev 76   rule 0   file 0   str 13                           │ │
+│ │▸ sec  .text                                                                     0x200 +512 │ │
+│ │  sec  .rdata                                                                    0x400 +512 │ │
+│C│  sec  .idata                                                                    0x600 +512 │ │
+│ │  sym  kernel32.dll!VirtualAlloc                                                      0x640 │f│
+│F│  sym  kernel32.dll!LoadLibraryA                                                      0x648 │c│
+│ │  ev   pe.sections.name=.text                                                               │ │
+│ │  ev   pe.sections.full_name=.text                                                          │─│
+│ │  ev   pe.sections.virtual_size=256                                                         │ │
+│ │  ev   pe.sections.raw_data_size=512                                                        │ │
+│ │  ev   pe.sections.number_of_relocations=0                                                  │ │
+│ ├────────────────────────────────────────────────────────────────────────────────────────────┤ │
+│↓│ Enter shows it in Hex · Tab: next kind · F1 explains                                       │…│
+└─└────────────────────────────────────────────────────────────────────────────────────────────┘─┘
+ BYTES  v select  c add to cart  g F disassemble  / search                          ▾ all actions
+ Cart 0 │ [:] palette  [ctrl+k] jump
+ NORMAL  Hex │ 0x0 │ theme mono

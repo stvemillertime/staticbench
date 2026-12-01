@@ -1,0 +1,48 @@
+ fixture.dll × │ PE32+ │ x86-64 │ 24 KB
+ ◂ Back  Fwd ▸  History │ Open… │ Status !  Analysis  Rules  Agent  Queue  ⚙ │ ? Keys  Explain  Ask
+┌─ Evidence ───────────────┐┌─ Hex │ Strings │ Structures │ Functions │ Dis │ Xrefs ┃ compare Common │ Diff ─────────────────────────┐┌─ Inspector ────────────┐
+│/ search: type to find    ││fixture.dll › 0x0                                                                                       ││THIS FILE ──────────────│
+│YARA-X  [all]            3││Pivot ▸ Common ▸ Diff   0 picked · [common] [diff] [clear]                                              ││name fixture.dll        │
+│ SB_Condition        0m 0g││/ search: type to find                                                                                  ││folder /samples         │
+│ SB_Loader           5m 0g││diff  A 4eb2…1bd6 (this)  ↔  B 7e88…95da  · tlsh 19                                                     ┃│size                    │
+│ SB_Stale          ~12m 0g││ [all 323]  [A only 23]  [B only 50]  [both 240]  [changed 10]  [both → finder]                         ┃│ 24 KB (24,576 bytes)   │
+│CAPA  [all]              0││ ▾ SUMMARY                                                                                              ┃│format PE32+            │
+│ capa: not enabled        ││▸  size          both 24,576 bytes                                                                      ┃│sha256                  │
+│FEATURES  [all]        141││   code          .text: 1 function changed, 1 only in B                                                 ││ 4eb202be4591e63d245bd30│
+│ features: YARA-X modules…││   imports       2 only in A, 2 only in B, 3 in both; the import hash differs                           ││ 6e09bcf4c424afcf608f3a9│
+│ base_of_code 4096  15m 0g││   strings       9 only in A, 34 only in B, 141 in both                                                 ││ 8d7f6a164bcb201bd6     │
+│ chr 34             17m 0g││ ▾ SECTIONS  11                                                                                         ││EVIDENCE ───────────────│
+│ checksum 0          7m 0g││ ~ ▸ .text            3 changes · 28 bytes  tlsh 7  A 0x400+0x2000  B 0x400+0x2000                      ││none selected: click a  │
+│ data_dir.size 0    32m 3g││ ~ ▸ .rdata           2 changes · 17 bytes  tlsh 203  A 0x2400+0x200  B 0x2400+0x200                    ││row in Evidence, or n   │
+│ data_dir.size 24   28m 0g││ ~ ▸ .data            3 changes · 46 bytes  tlsh 11  A 0x2600+0x1800  B 0x2600+0x1800                   ││                        │
+│ data_dir.size 40   14m 0g││ =   .const           identical  A 0x3e00+0x400  B 0x3e00+0x400  2m 0g                                  ││                        │
+│ data_dir.size 64   22m 4g││ =   .cfg0 → .cfg1    identical  paired by sha256  A 0x4200+0x200  B 0x4200+0x200  —                    ││                        │
+│ data_dir.size 740  34m 8g││ ~ ▸ .pack → .upx9    3 changes · 47 bytes  tlsh 18  paired by tlsh  A 0x4400+0x1000  B 0x4400+0x1000   ││                        │
+│ dll_chr 33120       8m 0g││ A   .olda            A 0x5400+0x400  —                                                                 ││                        │
+│ dll_name agen…dll  38m 6g││ ~ ▸ .idata           2 changes · 25 bytes  tlsh 55  A 0x5800+0x200  B 0x5800+0x200                     ││                        │
+│ entry_point 1024    9m 2g││ ~ ▸ .edata           1 change · 66 bytes  tlsh 95  A 0x5a00+0x200  B 0x5a00+0x200                      ││                        │
+│ …y_point_raw 4096  14m 0g││ ~ ▸ .rsrc            1 change · 20 bytes  tlsh 23  A 0x5c00+0x400  B 0x5c00+0x400                      ││                        │
+│ +129 more                ││ B   .newb            B 0x5400+0x400  3m 0g                                                             ││                        │
+│STRINGS  [all]         237││ ▾ VALUES  2                                                                                            ││                        │
+│ "sRich"                  ││ ~ —            pe.imphash  8844d5107e585af6… → 52bcb1b4c1b700d9…  B 3m 0g                              ││                        │
+│ ".text"                  ││ ~ —            sb.pe.authentihash  7ecfce9438b90c80… → 984d70c7cb24e709…  B 4m 0g                      ││                        │
+│ "`.rdata"                ││ ▾ IMPORTS  7                                                                                           ││                        │
+│ "@.data"                 ││ A 1m 1g        pe.import_details.functions.name = CreateFileW                                          ││                        │
+│ ".const"                 ││ A 1m 0g        pe.imports = kernel32.dll!CreateFileW                                                   ││                        │
+│ "@.cfg0"                 ││ B —            pe.import_details.functions.name = WriteFile                                            ││                        │
+│ "@.pack"                 ││ B 3m 0g        pe.imports = kernel32.dll!WriteFile                                                     ││                        │
+│ "@.olda"                 ││ = 2m 0g        pe.import_details.functions.name = VirtualAlloc                                         ││                        │
+│ +229 more                ││ = 4m 0g        pe.import_details.library_name = kernel32.dll                                           ││                        │
+│                          ││ = —            pe.imports = kernel32.dll!VirtualAlloc                                                  ││                        │
+│                          ││ ▾ EXPORTS  5                                                                                           ││                        │
+│                          ││ B —            pe.export_details.name = Stop                                                           ││                        │
+│                          ││ B 1m 0g        pe.export_details.ordinal = 2                                                           ││                        │
+│                          ││ = 2m 0g        pe.export_details.name = Run                                                            ││                        │
+│                          ││ = 4m 0g        pe.export_details.ordinal = 1                                                           ││                        │
+│                          ││ = —            pe.export_timestamp = 1970-01                                                           ││                        │
+│                          ││ ▾ RESOURCES  10                                                                                        ││                        │
+│                          ││ ~              data RCDATA/2/1033  sha256  e14590e4d3cb… → 75d2f4d3df1a…                               ││pivot: no index (static…│
+└──────────────────────────┘└────────────────────────────────────────────────────────────────────────────────────────────────────────┘└────────────────────────┘
+ DIFF  space fold/unfold  enter go to it  ] d next change  t A / B / both  g = both → finder  O open B                                            ▾ all actions
+ Cart 0 │ [:] palette  [ctrl+k] jump
+ NORMAL  Diff │ line 2/335 · all │ theme mono

@@ -1,0 +1,48 @@
+ fixture.dll × │ PE32+ │ x86-64 │ 2 KB
+ ◂ Back  Fwd ▸  History │ Open… │ Status !  Analysis  Rules  Agent  Queue  ⚙ │ ? Keys  Explain  Ask
+▸┌─ Queue ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┐◂
+E│QUEUE  ~/cases/folder  · 38 files in 1.5 s: 31 triaged, 5 skipped, 2 failed                                                          [Open folder…] [again] │I
+v│ show [all 38]  [new 29]  [known 2]  [hits 15]  [not triaged 7]  sorted by rarest                                                                           │n
+i│  file                                                             format          size prod hits            rarest▾                         kept known     │s
+d│▸ f0007.bin                                                        data            52 B —                    1m 0g test.own=7                   — new       │p
+e│  f0000.bin                                                        data            95 B Beta, Alpha          3m 0g prod/Beta                    — new       │e
+n│  f0005.bin                                                        data            80 B Beta                 3m 0g prod/Beta                    — new       │c
+c│  f0010.bin                                                        data            82 B Beta                 3m 0g prod/Beta                    — new       │t
+e│  f0015.bin                                                        data            97 B Beta, Alpha          3m 0g prod/Beta                    — new       │o
+││  f0020.bin                                                        data            82 B Beta                 3m 0g prod/Beta                    — new       │r
+││  f0025.bin                                                        data            82 B Beta                 3m 0g prod/Beta                    — new       ││
+││  f0003.bin                                                        data            67 B Alpha                40m 0g prod/Alpha                  — mal       ││
+││  f0006.bin                                                        data            67 B Alpha                40m 0g prod/Alpha                  — new       ││
+││  f0009.bin                                                        data            67 B Alpha                40m 0g prod/Alpha                  — new       ││
+││  f0012.bin                                                        data            69 B Alpha                40m 0g prod/Alpha                  — new       ││
+││  f0018.bin                                                        data            69 B Alpha                40m 0g prod/Alpha                  — new       ││
+││  f0021.bin                                                        data            69 B Alpha                40m 0g prod/Alpha                  — new       ││
+││  f0024.bin                                                        data            69 B Alpha                40m 0g prod/Alpha                  — new       ││
+││  f0027.bin                                                        data            69 B Alpha                40m 0g prod/Alpha                  — new       ││
+││  sub/deep/hit.exe                                                 data            33 B Alpha                40m 0g prod/Alpha                  — new       ││
+││  broken.lnk                                                       link               — broken link: stat: no such file or directory            — —         ││
+││  empty.bin                                                        —                0 B empty file                                              — —         ││
+││  f0001.bin                                                        data            52 B —                    —                                  — new       ││
+││  f0002.bin                                                        data            52 B —                    —                                  — new       ││
+││  f0004.bin                                                        data            52 B —                    —                                  — good      ││
+││  f0008.bin                                                        data            52 B —                    —                                  — new       ││
+││  f0011.bin                                                        data            54 B —                    —                                  — new       ││
+││  f0013.bin                                                        data            54 B —                    —                                  — new       ││
+││  f0014.bin                                                        data            54 B —                    —                                  — new       ││
+││  f0016.bin                                                        data            54 B —                    —                                  — new       ││
+││  f0017.bin                                                        data            54 B —                    —                                  — new       ││
+││  f0019.bin                                                        data            54 B —                    —                                  — new       ││
+││  f0022.bin                                                        data            54 B —                    —                                  — new       ││
+││  f0023.bin                                                        data            54 B —                    —                                  — new       ││
+││  f0026.bin                                                        data            54 B —                    —                                  — new       ││
+││  f0028.bin                                                        data            54 B —                    —                                  — new       ││
+││  f0029.bin                                                        data            54 B —                    —                                  — new       ││
+││  huge.bin                                                         —             2.0 MB over 1 MB: not queued (open it on its own)              — —         ││
+││  locked.bin                                                       —               19 B open: permission denied                                 — —         ││
+││  pipe                                                             named pipe       0 B not a regular file (named pipe): not opened             — —         ││
+││  to-dir.lnk                                                       folder link      0 B a link to a folder: not followed                        — —         ││
+││  to-file.lnk                                                      link            95 B a link to a file: not followed (links are never op…     — —         ││
+│└────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘│
+ QUEUE  enter open in a tab  / filter  s sort  ] b next show chip  ctrl+x stop or again  ctrl+w o open folder…                                    ▾ all actions
+ Cart 0 │ [:] palette  [ctrl+k] jump
+ NORMAL  Queue │ row 1/38 · f0007.bin · 66ee6bdcbfe2… · new · rarest feature:test.own=7 │ theme mono

@@ -1,0 +1,48 @@
+ fixture.dll × │ PE32+ │ x86-64 │ 2 KB
+ ◂ Back  Fwd ▸  History │ Open… │ Status !  Analysis  Rules  Agent  Queue  ⚙ │ ? Keys  Explain  Ask
+┌─ Evidence ───────────────┐┌─ Agent ────────────────────────────────────────────────────────────────────────────────────────────────┐┌─ Inspector ────────────┐
+│/ search: type to find    ││AGENT  claude · model the CLI's own · every tool off · session 2 turn(s), $0.0300                       ││THIS FILE ──────────────│
+│STRINGS  [all]          13││  space folds a card · / filters · ] q next thread · Q asks about what is under the cursor              ││name fixture.dll        │
+│ ".text"                  ││█▾ THREADS · 2                                                                                          ││folder /samples         │
+│ "`.rdata"                ││▌   rule help: MAL_Win_5057250e · 1 turn(s) · rule                                                      ││size 2 KB (2,048 bytes) │
+│ "@.idata"                ││▌ ▸ plugin help (engine): bytes 0x0+1 · 1 turn(s) · rule                                                ││format PE32+            │
+│ "krnl32.dll"             ││                                                                                                        ││sha256                  │
+│ "GetProcAddress"         ││█▾ plugin help (engine): bytes 0x0+1  bytes:08f271887ce9…                                               ││ 5057250eb095054df7ff7bf│
+│ "Global\{4F1C-77A2}"     ││▌ [keep] [follow up…] [ask again] [YARA-X rule]                                                         ││ f64ae04fc88edb52bf6714c│
+│ "cmd.exe /c %s"          ││                                                                                                        ││ ef9ed0f353f981f16a     │
+│ "http://203.0.113.7/gate…││█▾ TURN 1 · ask · plugin help                                                                           ││EVIDENCE ───────────────│
+│ "SOFTWARE\Microsoft\Wpad…││▌ answered · claude default · 1000 in / 100 out · $0.0100                                               ││none selected: click a  │
+│ "stager.dll"             ││▌ rule  help                                                                                            ││row in Evidence, or n   │
+│ "VirtualAlloc"           ││▌                                                                                                       ││                        │
+│ "LoadLibraryA"           ││▌ plugin draft  fixture-fmt  engine · 3 files  [install draft]                                          ││                        │
+│ "kernel32.dll"           ││▌     plugin.toml  main.go  go.mod                                                                      ││                        │
+│                          ││▌     reads the fixture's header                                                                        ││                        │
+│                          ││▌   ✓ checked written to <home>/plugins/_drafts/fixture-fmt (3 files); not built, not installed, off    ││                        │
+│                          ││▌           to try it: cd <home>/plugins/_drafts/fixture-fmt && go build -o fixture-fmt &&              ││                        │
+│                          ││▌           staticbench plugin check <home>/plugins/_drafts/fixture-fmt/ --run                          ││                        │
+│                          ││                                                                                                        ││                        │
+│                          ││█▸ PLUGIN DRAFTS · 1  plugins/_drafts: not installed, never built or started by staticbench             ││                        │
+│                          ││                                                                                                        ││                        │
+│                          ││                                                                                                        ││                        │
+│                          ││                                                                                                        ││                        │
+│                          ││                                                                                                        ││                        │
+│                          ││                                                                                                        ││                        │
+│                          ││                                                                                                        ││                        │
+│                          ││                                                                                                        ││                        │
+│                          ││                                                                                                        ││                        │
+│                          ││                                                                                                        ││                        │
+│                          ││                                                                                                        ││                        │
+│                          ││                                                                                                        ││                        │
+│                          ││                                                                                                        ││                        │
+│                          ││                                                                                                        ││                        │
+│                          ││                                                                                                        ││                        │
+│                          ││                                                                                                        ││                        │
+│                          ││                                                                                                        ││                        │
+│                          ││                                                                                                        ││                        │
+│                          ││                                                                                                        ││                        │
+│                          ││                                                                                                        ││                        │
+│                          ││                                                                                                        ││pivot: no index (static…│
+└──────────────────────────┘└────────────────────────────────────────────────────────────────────────────────────────────────────────┘└────────────────────────┘
+ AGENT  enter do it  c cart  q c challenge  q r reject  q a accept  q f follow up  q k keep  q w use it  q i install draft                        ▾ all actions
+ Cart 0 │ [:] palette  [ctrl+k] jump
+ NORMAL  Agent │ agent │ agent: answered · $0.0100 · c carts a hypothesis, q c challenges it │ theme mono

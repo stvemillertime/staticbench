@@ -1,0 +1,48 @@
+ fixture.dll × │ PE32+ │ x86-64 │ 2 KB
+ ◂ Back  Fwd ▸  History │ Open… │ Status !  Analysis  Rules  Agent  Queue  ⚙ │ ? Keys  Explain  Ask
+┌─ Evidence ───────────────┐┌─ Hex │ Strings │ Structures │ Functions │ Dis │ Xrefs ┃ compare Common │ Diff ─────────────────────────┐┌─ Inspector ────────────┐
+│/ search: typ┌─ Mutations · 2 strings ──────────────────────────────────────────────────────────────────────────────────────────────────────────┐─────────────│
+│STRINGS  [all│ STRINGS · one a line                               │ MUTATIONS · 65 of 113 picked  [all] [none]                                  │e.dll        │
+│ ".text"     │  1  .text                                          │ [x] YARA-X modifiers (6)                                                    │ples         │
+│ "`.rdata"   │  2  @.idata                                        │   [x] wide (UTF-16LE)                                                       │─────────────│
+│ "@.idata"   │                                                    │   [x] base64                                                                │cii · static │
+│ "krnl32.dll"│                                                    │   [x] base64wide                                                            │978b5d6fa333…│
+│ "GetProcAddr│                                                    │   [x] wide base64 (PowerShell -enc)                                         │2.dll        │
+│ "Global\{4F1│                                                    │   [x] base64url                                                             │─────────────│
+│ "cmd.exe /c │                                                    │   [x] base64 of reversed                                                    │uild (static…│
+│ "http://203.│                                                    │ [x] Rearrange (7)                                                           │─────────────│
+│ "SOFTWARE\Mi│                                                    │   [x] reverse                                                               │@0x408 +10   │
+│ "stager.dll"│                                                    │   [x] flipflop (swap byte pairs)                                            │─────────────│
+│ "VirtualAllo│                                                    │   [x] reverse each 4 bytes                                                  │cii          │
+│ "LoadLibrary│                                                    │   [x] reverse each 8 bytes                                                  │             │
+│ "kernel32.dl│                                                    │   [x] reverse, wide                                                         │             │
+│             │                                                    │   [x] UTF-16BE                                                              │             │
+│             │                                                    │   [x] swap halves                                                           │             │
+│             │                                                    │ [x] Substitution (4)                                                        │             │
+│             │                                                    │   [x] ROT13                                                                 │             │
+│             │                                                    │   [x] ROT47                                                                 │             │
+│             │                                                    │   [x] Atbash                                                                │             │
+│             │                                                    │   [x] FALLCHILL (lowercase atbash)                                          │             │
+│             │                                                    │ [ ] Caesar shifts (24)                                                      │             │
+│             │                                                    │   [ ] Caesar +1                                                             │             │
+│             │                                                    │   [ ] Caesar +2                                                             │             │
+│             │                                                    │   [ ] Caesar +3                                                             │             │
+│             │                                                    │   [ ] Caesar +4                                                             │             │
+│             │                                                    │   [ ] Caesar +5                                                             │             │
+│             │                                                    │   [ ] Caesar +6                                                             │             │
+│             ├────────────────────────────────────────────────────┴─────────────────────────────────────────────────────────────────────────────┤             │
+│             │ PREVIEW · base64                                                                                                                 │             │
+│             │  $text_b64mod = ".text" base64  // base64 of ".text"                                                                             │             │
+│             │  $idata_b64mod = "@.idata" base64  // base64 of "@.idata"                                                                        │             │
+│             │                                                                                                                                  │             │
+│             │                                                                                                                                  │             │
+│             │                                                                                                                                  │             │
+│             │                                                                                                                                  │             │
+│             │                                                                                                                                  │             │
+│             │                                                                                                                                  │             │
+│             ├──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤             │
+│             │   condition [any of them]  [ ] PE files only    135 patterns · 21 weak · 3 shared                                                │ndex (static…│
+└─────────────│   [ctrl+s make rule]  [ctrl+r add to this rule]  [esc cancel]   tab: next pane · space picks · F1 explains                       │─────────────┘
+ STRING  enter└──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘▾ all actions
+ Cart 0 │ [:] palette  [ctrl+k] jump
+ NORMAL  Strings │ str 4/13 0x408 │ mutations of 2 strings: pick how they are hidden, then Make rule │ theme mono
