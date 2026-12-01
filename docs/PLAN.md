@@ -92,7 +92,7 @@ tests). The install is a source build. The licence is Apache-2.0.
 | `oss/scrub` | Comments explain themselves without pointing at private history; `make check-public`, a leak scan in `make check` | Done |
 | `oss/docs-legal` | README, `docs/GUIDE.md`, `docs/AGENT.md`, LICENSE, NOTICE, THIRD_PARTY, SECURITY, CONTRIBUTING; this file as a public roadmap | Done |
 | `oss/ci` | A GitHub Actions check: macOS arm64 in full, Linux build, unit tests, lint and a fuzz smoke | Done; it first runs when there is a remote |
-| `oss/publish-kit` | `scripts/export-public.sh` (one clean commit, pushes nothing) and `docs/RELEASING.md` with a clean-machine test | Done; the clean-machine test, the first CI run and the publish itself are the maintainer's, by that checklist |
+| `oss/publish-kit` | This repository is the one that goes public: one history, private on GitHub for now | Done; the clean-machine test, the first CI run on GitHub and making it public are the maintainer's |
 
 ### Waiting on the maintainer
 
