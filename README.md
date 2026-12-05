@@ -46,8 +46,8 @@ The screenshots are the real program in a pseudo-terminal
 ## Where it runs
 
 macOS is the supported platform: Apple Silicon first, Intel builds. Linux
-builds and passes the unit tests, and is not supported: the scan worker has
-no sandbox there. There are no binary releases. You build it from source.
+is not supported and not checked: it built and passed the unit tests when
+last tried, and the scan worker has no sandbox there. There are no binary releases. You build it from source.
 
 It needs a terminal with 256 colours and mouse reporting.
 [docs/TERMINALS.md](docs/TERMINALS.md) has the settings for Terminal.app,

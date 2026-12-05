@@ -11,9 +11,8 @@ import "os"
 const Skip = "budget test: timed and measured without -race only; make check runs it in go test"
 
 // BudgetsEnv, set to "off", skips the budget tests where a time means
-// nothing for another reason: a shared CI runner, whose cores are fewer,
-// slower and somebody else's too (.github/workflows/check.yml sets it).
-// The budgets are the build machine's.
+// nothing for another reason: a machine whose cores are fewer, slower or
+// busy with somebody else's work. The budgets are the build machine's.
 const BudgetsEnv = "STATICBENCH_BUDGETS"
 
 // SkipBudget is why a budget test skips in this run, or "" when it runs.

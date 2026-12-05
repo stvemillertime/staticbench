@@ -15,7 +15,7 @@ PLAN.md: no build notes, gate logs or decision essays. The design is the code,
   by code in `testdata/gen/` (synthetic PE/ELF/Mach-O built by Go) or are tiny
   hand-made byte blobs.
 - Tests and tools never read from `~/.staticbench/corpora/` unless a command
-  explicitly targets it. CI runs without any corpus.
+  explicitly targets it. `make check` runs without any corpus.
 - Do not send sample bytes to any network service from tests or tooling.
 
 ## Hard constraints
@@ -227,9 +227,7 @@ pkg-config): YARA-X 1.25.0 with
 (`make bootstrap-dev`) the unpatched one into `$YARAX_PREFIX` (default
 `~/.local/yara-x`), which `make check` tests against when it is there, and
 with `--yr` (`bootstrap-dev` too) `yr` into `$YARAX_FORK_PREFIX/bin`.
-`.github/workflows/check.yml` is CI: `make check` on macOS arm64, and on
-Linux the build, unit tests, lint and a fuzz smoke; check it with
-`actionlint`.
+There is no CI: `make check` on a Mac is the gate, run before every merge.
 The binary (`make bin`, `build`, `install`) is built with `-tags yrx_fork`
 and links the library statically, so it can be copied anywhere. A bare
 `go build ./cmd/staticbench` needs `PKG_CONFIG_PATH` set to one of the

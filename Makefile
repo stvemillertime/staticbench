@@ -5,7 +5,7 @@
 # patch (third_party/yara-x), which adds yrx_scanner_iter_module_outputs,
 # into YARAX_FORK_PREFIX. `make bootstrap-dev` builds the unpatched
 # library too, into YARAX_PREFIX. The tests, vet and lint use the stock
-# library (what CI would have) when it is installed, else the patched one,
+# library (what a stock install has) when it is installed, else the patched one,
 # which is a superset; check-fork tests the patched one's own code. The
 # staticbench binary is the patched library's (build tag yrx_fork) when it
 # is installed, else the stock one: module
@@ -72,7 +72,7 @@ endif
 OUT ?= ./staticbench
 PREFIX ?= $(HOME)/.local
 
-# check is the local stand-in for CI. test runs
+# check is the gate: there is no CI. test runs
 # the budget tests; race runs everything again under the race detector,
 # where the budget tests skip (internal/racebuild).
 check: build vet lint check-public test race examples
@@ -141,7 +141,7 @@ test:
 # (racebuild.On), since the race detector's slowdown and shadow memory
 # make a time or memory budget meaningless; test has timed them.
 # RACE_TIMEOUT is one package's limit: go test's own ten minutes is not
-# enough for internal/tui on a hosted CI runner's three cores.
+# enough for internal/tui on a machine with three or four cores.
 RACE_TIMEOUT ?= 30m
 race:
 	go test -race -timeout $(RACE_TIMEOUT) $(PKGS)

@@ -37,14 +37,12 @@ make check            # what a change must pass
 (`golangci-lint`), the leak scan, the tests, the tests again under the race
 detector, and the example plugins.
 
-A pull request is checked by `.github/workflows/check.yml`: `make check`
-and `make check-fork` on an Apple Silicon Mac (set up by `make
-bootstrap-dev`), and on Linux (set up by `make bootstrap`) the build, the
-unit tests, vet, lint and every fuzz target for a few seconds. The
-performance budgets do not run there (`STATICBENCH_BUDGETS=off`): a shared
-runner's time is not the budget's. A change to a budgeted path is timed
-with `make check` on a Mac of your own. A change to the workflow is checked
-with `actionlint`.
+Nothing checks a pull request for you: there is no CI. Run `make check`
+and `make check-fork` on a Mac (set up by `make bootstrap-dev`) and say in
+the pull request that they passed; the maintainer runs them again before a
+merge. On a machine too slow or too busy to time on,
+`STATICBENCH_BUDGETS=off` skips the performance budgets, but a change to a
+budgeted path is timed with them on.
 
 Other targets:
 
@@ -64,8 +62,8 @@ cgo at the YARA-X library and links it statically.
 The `gate*` targets and the `bench/gate_*_test.go` tests measure the real
 thing: a real home with real corpora, an index of several gigabytes and
 named real files. They are driven by `STATICBENCH_GATE_*` environment
-variables and **skip when those are not set**, which is the case for you
-and for CI. You are not expected to run them. If your change needs one
+variables and **skip when those are not set**, which is the case for you.
+You are not expected to run them. If your change needs one
 re-run, say so in the pull request.
 
 ## What a change needs

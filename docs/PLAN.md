@@ -55,8 +55,8 @@ Not built: capa, and the triage report (see the roadmap).
 - **Strings.** Wide-string tables in little-endian data that do not rise,
   and tables that happen to end at a zero unit, are still listed. The XOR
   scan does not find UTF-16 text or bare names under longer keys.
-- **Linux.** It builds and passes the unit tests. The scan worker has no
-  sandbox there.
+- **Linux.** Not supported and not checked: it built and passed the unit
+  tests when last tried. The scan worker has no sandbox there.
 
 ## Decided against
 
@@ -81,8 +81,8 @@ followed by `make build`.
 
 ### For other people: macOS and open-source preparation
 
-macOS is the supported platform (Linux only builds and runs the unit
-tests). The install is a source build. The licence is Apache-2.0.
+macOS is the supported platform (Linux built and ran the unit tests when
+last tried, and nothing checks it). The install is a source build. The licence is Apache-2.0.
 
 | Branch | What | State |
 | --- | --- | --- |
@@ -91,8 +91,8 @@ tests). The install is a source build. The licence is Apache-2.0.
 | `oss/macos-hardening` | The scan worker's sandbox is deny-default; `corpus analyze` runs one worker per performance core; no action has an alt key alone; `docs/TERMINALS.md` | Done; the hand walk of the terminals is open |
 | `oss/scrub` | Comments explain themselves without pointing at private history; `make check-public`, a leak scan in `make check` | Done |
 | `oss/docs-legal` | README, `docs/GUIDE.md`, `docs/AGENT.md`, LICENSE, NOTICE, THIRD_PARTY, SECURITY, CONTRIBUTING; this file as a public roadmap | Done |
-| `oss/ci` | A GitHub Actions check: macOS arm64 in full, Linux build, unit tests, lint and a fuzz smoke | Done; it first runs when there is a remote |
-| `oss/publish-kit` | This repository is the one that goes public: one history, private on GitHub for now | Done; the clean-machine test, the first CI run on GitHub and making it public are the maintainer's |
+| `oss/ci` | A GitHub Actions check | Removed: there is no CI, and `make check` on a Mac is the gate |
+| `oss/publish-kit` | This repository is the one that goes public: one history, private on GitHub for now | Done; the clean-machine test and making it public are the maintainer's |
 
 ### Waiting on the maintainer
 
