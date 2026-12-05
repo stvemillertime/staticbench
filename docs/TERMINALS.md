@@ -61,8 +61,9 @@ Terminal.app and for WezTerm as installed:
 - A key to the end of its frame in Hex, 160×48: p50 3.5 ms, p95 4.8 ms,
   the slowest of 300 10.8 ms (the budget is 16 ms).
 
-**Not yet done: the walk by hand in each terminal's own window.** It
-needs somebody at the keyboard. Until a row below is filled in, that
+**Not done, and not planned: the walk by hand in each terminal's own
+window.** It needs somebody at the keyboard, and a filled-in row is a
+welcome contribution. Until a row below is filled in, that
 terminal's line in the table above is its documentation's word, not
 something seen. Ten minutes a terminal:
 

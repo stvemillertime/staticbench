@@ -27,7 +27,10 @@ Not built: capa, and the triage report (see the roadmap).
 - **capa.** Not built. Evidence shows `capa: not enabled`.
 - **Terminals not walked by hand.** The table in
   [TERMINALS.md](TERMINALS.md) is from each terminal's documentation and a
-  pseudo-terminal run, not yet from each terminal's own window.
+  pseudo-terminal run, not from each terminal's own window. A walk is
+  welcome as a contribution; none is planned.
+- **Install tried on one Mac.** The source build has not been run on a
+  second, clean macOS machine.
 - **FLOSS 4 tags.** The 4.0.0a2 wheel on PyPI ships Git LFS pointers for
   its tag data, so a pip install gives no tags until the data files are
   fetched. Decoder candidates and timings are kept for the session only,
@@ -88,11 +91,11 @@ last tried, and nothing checks it). The install is a source build. The licence i
 | --- | --- | --- |
 | `oss/portable-build` | `make bootstrap` builds the YARA-X C library from source with the patch; `make install`; the binary links it statically | Done |
 | `oss/first-run` | `staticbench doctor`; start-up warnings in the ledger and on the welcome view; a new home's Status is clean; the welcome view names the whole path | Done |
-| `oss/macos-hardening` | The scan worker's sandbox is deny-default; `corpus analyze` runs one worker per performance core; no action has an alt key alone; `docs/TERMINALS.md` | Done; the hand walk of the terminals is open |
+| `oss/macos-hardening` | The scan worker's sandbox is deny-default; `corpus analyze` runs one worker per performance core; no action has an alt key alone; `docs/TERMINALS.md` | Done; the terminals are not walked by hand (a known gap) |
 | `oss/scrub` | Comments explain themselves without pointing at private history; `make check-public`, a leak scan in `make check` | Done |
 | `oss/docs-legal` | README, `docs/GUIDE.md`, `docs/AGENT.md`, LICENSE, NOTICE, THIRD_PARTY, SECURITY, CONTRIBUTING; this file as a public roadmap | Done |
 | `oss/ci` | A GitHub Actions check | Removed: there is no CI, and `make check` on a Mac is the gate |
-| `oss/publish-kit` | This repository is the one that goes public: one history, private on GitHub for now | Done; the clean-machine test and making it public are the maintainer's |
+| `oss/publish-kit` | This repository is the one that goes public: one history, private on GitHub for now | Done; making it public is the maintainer's |
 
 ### Waiting on the maintainer
 
